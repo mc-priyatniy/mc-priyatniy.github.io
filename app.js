@@ -35,9 +35,9 @@
       return '<a href="' + esc(c.link) + '"' + ext + "><span>" + esc(c.text) + "</span>" + icon("M3 13L13 3M5 3h8v8", 24) + "</a>";
     }).join("") + "</nav></footer>";
   }
-  // большое фото сначала нарисовано крупными пикселями, а после наведения становится обычным
-  var PIXELS = 18;        // сколько квадратиков по ширине: меньше число = крупнее пиксели
-  var revealed = false;   // после наведения фото остается обычным, пока страницу не перезагрузят
+  // большое фото сначала нарисовано крупными пикселями, а после клика становится обычным
+  var PIXELS = 12;        // сколько квадратиков по ширине: меньше число = крупнее пиксели
+  var revealed = false;   // после клика фото остается обычным, пока страницу не перезагрузят
   function pixelate() {
     var canvas = app.querySelector(".pix canvas");
     if (!canvas) return;
@@ -57,7 +57,8 @@
     revealed = true;
     box.classList.add("on");
   }
-  ["pointerover", "click", "focusin"].forEach(function (name) { app.addEventListener(name, reveal); });
+  app.addEventListener("click", reveal);
+  app.addEventListener("keydown", function (e) { if (e.key === "Enter") reveal(e); });
   function home() {
     return header() + '<main class="home"><section class="side">' +
       '<div class="pix' + (revealed ? " on" : "") + '" tabindex="0"><img class="photo" src="' + src(SITE.photo) + '" alt="' + t(SITE, "name") + '">' +
