@@ -35,9 +35,33 @@
       return '<a href="' + esc(c.link) + '"' + ext + "><span>" + esc(c.text) + "</span>" + icon("M3 13L13 3M5 3h8v8", 24) + "</a>";
     }).join("") + "</nav></footer>";
   }
+  // большое фото сначала нарисовано крупными пикселями, а после наведения становится обычным
+  var PIXELS = 18;        // сколько квадратиков по ширине: меньше число = крупнее пиксели
+  var revealed = false;   // после наведения фото остается обычным, пока страницу не перезагрузят
+  function pixelate() {
+    var canvas = app.querySelector(".pix canvas");
+    if (!canvas) return;
+    var img = canvas.parentNode.querySelector("img");
+    function draw() {
+      var side = Math.min(img.naturalWidth, img.naturalHeight);
+      canvas.width = canvas.height = PIXELS;
+      var ctx = canvas.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, PIXELS, PIXELS);
+    }
+    if (img.complete && img.naturalWidth) draw(); else img.addEventListener("load", draw);
+  }
+  function reveal(e) {
+    var box = e.target.closest(".pix");
+    if (!box) return;
+    revealed = true;
+    box.classList.add("on");
+  }
+  ["pointerover", "click", "focusin"].forEach(function (name) { app.addEventListener(name, reveal); });
   function home() {
     return header() + '<main class="home"><section class="side">' +
-      '<img class="photo" src="' + src(SITE.photo) + '" alt="' + t(SITE, "name") + '">' +
+      '<div class="pix' + (revealed ? " on" : "") + '" tabindex="0"><img class="photo" src="' + src(SITE.photo) + '" alt="' + t(SITE, "name") + '">' +
+      '<canvas aria-hidden="true"></canvas></div>' +
       '<div class="about">' + [].concat(SITE["about_" + lang]).map(function (p) { return "<p>" + esc(typo(p)) + "</p>"; }).join("") + "</div>" +
       '</section><div class="grid">' +
       SITE.cases.map(function (c, i) {
@@ -61,6 +85,7 @@
     var i = m ? Number(m[1]) - 1 : -1;
     var isCase = !!SITE.cases[i];
     app.innerHTML = isCase ? casePage(i) : home();
+    pixelate();
     document.documentElement.lang = lang;
     document.title = (isCase ? SITE.cases[i]["title_" + lang] + " · " : "") + SITE["name_" + lang];
   }

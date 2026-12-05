@@ -62,3 +62,8 @@ h2{font-size:var(--mid)}
   .row{grid-template-columns:minmax(0,1fr)}
   .head{padding-top:40px}
 }
+
+/* пиксельное фото */
+.pix{position:relative;flex-shrink:0;line-height:0;border-radius:50%;cursor:pointer}
+.pix canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;image-rendering:pixelated;transition:opacity .3s}
+.pix.on canvas{opacity:0;pointer-events:none}
