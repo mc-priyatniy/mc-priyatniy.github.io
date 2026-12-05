@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 /* размеры из макета Figma (ширина 1700): на экранах уже они плавно уменьшаются */
-:root{--pad:clamp(20px,3.53vw,60px);--text:#424242;--link:#0b64a3;--line:#c4c4c4;--tile:#ebebeb;--dark:#262626;
+:root{--pad:clamp(20px,3.53vw,60px);--text:#262626;--link:#0b64a3;--line:#c4c4c4;--tile:#ebebeb;--dark:#262626;
   --big:clamp(20px,2.353vw,40px);--mid:clamp(18px,1.765vw,30px);--small:clamp(17px,1.412vw,24px);--gap:clamp(48px,6.12vw,104px)}
 body{background:#fff;color:var(--text);font:400 18px/1.4 "Onest",Arial,sans-serif;overflow-wrap:break-word}
 #app{max-width:1700px;margin:0 auto}
