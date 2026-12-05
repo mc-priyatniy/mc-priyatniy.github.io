@@ -15,14 +15,14 @@ h2{font-size:var(--mid)}
 .bar{position:sticky;top:0;z-index:10;background:#fff;margin:0 var(--pad);padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
 .me{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:clamp(16px,1.18vw,20px);line-height:1.3;letter-spacing:-.03em}
 .avatar,.photo{border-radius:50%;object-fit:cover;flex-shrink:0}
-.avatar{width:40px;height:40px}
+.avatar{width:30px;height:30px}
 .menu{display:flex;align-items:center;gap:16px}
 .menu a,.menu button{display:flex;align-items:center;gap:4px;background:none;border:0;padding:8px 0;font:400 clamp(14px,.88vw,15px)/1.3 "Onest",Arial,sans-serif;letter-spacing:-.03em;color:var(--link);text-decoration:none;cursor:pointer}
 .menu svg{width:.18px;height:.18px}
 /* обо мне */
 .home{padding:var(--gap) var(--pad)}
 .side{display:flex;align-items:flex-start;gap:clamp(24px,4.06vw,69px);margin-bottom:var(--gap)}
-.photo{width:clamp(96px,10.47vw,178px);height:clamp(96px,10.47vw,178px)}
+.photo{width:clamp(80px,10.47vw,178px);height:clamp(80px,10.47vw,178px)}
 .about{font-size:var(--big);line-height:1.3;letter-spacing:-.03em;text-wrap:pretty}
 .about p+p{margin-top:1.3em}
 /* кейсы */
