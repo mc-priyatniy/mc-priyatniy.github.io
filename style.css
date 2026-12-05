@@ -18,7 +18,7 @@ h2{font-size:var(--mid)}
 .avatar{width:30px;height:30px}
 .menu{display:flex;align-items:center;gap:16px}
 .menu a,.menu button{display:flex;align-items:center;gap:4px;background:none;border:0;padding:8px 0;font:400 clamp(14px,.88vw,15px)/1.3 "Onest",Arial,sans-serif;letter-spacing:-.03em;color:var(--link);text-decoration:none;cursor:pointer}
-.menu svg{width:12px;height:12px}
+.menu svg{width:16px;height:16px}
 /* обо мне */
 .home{padding:var(--gap) var(--pad)}
 .side{display:flex;align-items:flex-start;gap:clamp(20px,2vw,34px);margin-bottom:var(--gap)}
@@ -26,7 +26,7 @@ h2{font-size:var(--mid)}
 .about{font-size:var(--big);line-height:1.3;letter-spacing:-.03em;text-wrap:pretty}
 .about p+p{margin-top:1.3em}
 /* кейсы */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap) clamp(5px,.59vw,20px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap) clamp(5px,.59vw,40px)}
 .case{display:block;text-decoration:none}
 .tile{aspect-ratio:773/646;background:var(--tile);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:background-color .15s}
 .tile img{width:100%;height:100%;object-fit:contain;padding:6%}
