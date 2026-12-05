@@ -18,7 +18,7 @@ h2{font-size:var(--mid)}
 .avatar{width:40px;height:40px}
 .menu{display:flex;align-items:center;gap:16px}
 .menu a,.menu button{display:flex;align-items:center;gap:4px;background:none;border:0;padding:8px 0;font:400 clamp(14px,.88vw,15px)/1.3 "Onest",Arial,sans-serif;letter-spacing:-.03em;color:var(--link);text-decoration:none;cursor:pointer}
-.menu svg{width:.8em;height:.8em}
+.menu svg{width:.18em;height:.18em}
 /* обо мне */
 .home{padding:var(--gap) var(--pad)}
 .side{display:flex;align-items:flex-start;gap:clamp(24px,4.06vw,69px);margin-bottom:var(--gap)}
