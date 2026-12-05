@@ -33,7 +33,7 @@ h2{font-size:var(--mid)}
 @media (hover:hover){.case:hover .tile{background:var(--dark)}}
 .case:focus-visible .tile{background:var(--dark)}
 .caption{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:clamp(10px,.94vw,16px);font-size:clamp(14px,1.06vw,18px);line-height:1.4}
-.caption h2{font-size:inherit;line-height:inherit;letter-spacing:0;max-width:23em;text-wrap:balance}
+.caption h2{font-size:inherit;line-height:inherit;letter-spacing:0;}
 .year{color:#a2a2a2}
 /* ссылки внизу */
 .contacts-wrap{margin:0 var(--pad);padding:40px 0;border-top:1px solid var(--line)}
