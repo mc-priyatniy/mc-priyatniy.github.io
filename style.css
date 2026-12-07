@@ -57,7 +57,7 @@ h2{font-size:var(--mid)}
 @media (max-width:800px){
   .bar{padding:12px 0}
   .side{flex-direction:column}
-  .grid{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr);row-gap:24px}
   .contacts{display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between}
   .row{grid-template-columns:minmax(0,1fr)}
   .head{padding-top:40px}
