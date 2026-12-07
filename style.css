@@ -37,7 +37,12 @@ h2{font-size:var(--mid)}
 .year{color:#a2a2a2}
 /* ссылки внизу */
 .contacts-wrap{margin:0 var(--pad);padding:40px 0;border-top:1px solid var(--line)}
-.contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px clamp(32px,5.9vw,100px)}
+.contacts{display:flex;flex-direction:column;gap:clamp(40px,5vw,80px);overflow:clip}
+.contacts a{width:max-content;position:relative}
+/* лесенка по диагонали: каждая следующая ссылка сдвинута правее */
+.contacts a:nth-child(2){left:33.333%;transform:translateX(-33.333%)}
+.contacts a:nth-child(3){left:66.667%;transform:translateX(-66.667%)}
+.contacts a:nth-child(4){left:100%;transform:translateX(-100%)}
 .contacts a{display:flex;align-items:center;gap:4px;color:var(--link);font-weight:500;font-size:var(--mid);letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
 .contacts span{text-decoration:underline 1px transparent;text-underline-offset:6px}
 .contacts a:hover span{text-decoration-color:currentColor}
@@ -59,7 +64,7 @@ h2{font-size:var(--mid)}
   .side{flex-direction:column}
   .about{text-wrap:wrap;font-size:19px}
   .grid{grid-template-columns:minmax(0,1fr);row-gap:24px}
-  .contacts{display:grid;grid-template-columns:auto;justify-content:start;gap:28px}
+  .contacts{gap:40px}
   .row{grid-template-columns:minmax(0,1fr)}
   .head{padding-top:40px}
 }
