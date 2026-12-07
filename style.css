@@ -63,7 +63,8 @@ h2{font-size:var(--mid)}
   .bar{padding:12px 0}
   .side{flex-direction:column}
   .about{text-wrap:wrap;font-size:19px}
-  .menu svg path{stroke:#fff;stroke-width:.9}
+  .menu svg[fill="none"]{stroke-width:1}
+  .menu svg[fill="currentColor"] path{stroke:#fff;stroke-width:.5}
   .grid{grid-template-columns:minmax(0,1fr);row-gap:24px}
   .contacts{gap:40px}
   .row{grid-template-columns:minmax(0,1fr)}
