@@ -73,7 +73,7 @@ const SITE = {
           title_ru: "Контекст", title_en: "Context",
           blocks: [
             { type: "text", text_ru: "ВебЗайм — финтех-сервис онлайн-кредитования с мобильным приложением и личным кабинетом, в котором клиенты оформляют, погашают и продлевают займы.", text_en: "WebZaim is a fintech online lending service with a mobile app and a personal account where customers apply for, repay and extend loans." },
-            { type: "text", text_ru: "У компании около 4 млн активных клиентов, 15% из которых — нерезиденты РФ: граждане Таджикистана, Узбекистана, Казахстана, Кыргызстана и Азербайджана.", text_en: "The company has about 4 million active customers, 15% of whom are non-residents of the Russian Federation: citizens of Tajikistan, Uzbekistan, Kazakhstan, Kyrgyzstan and Azerbaijan." },
+            { type: "text", text_ru: "У компании около 4 млн активных клиентов, 10% из которых — нерезиденты РФ: граждане Таджикистана, Узбекистана, Казахстана, Кыргызстана и Азербайджана.", text_en: "The company has about 4 million active customers, 10% of whom are non-residents of the Russian Federation: citizens of Tajikistan, Uzbekistan, Kazakhstan, Kyrgyzstan and Azerbaijan." },
             { type: "text", text_ru: "Регистрация — один из ключевых пользовательских сценариев и первая точка взаимодействия с продуктом. От того, насколько понятным и удобным будет этот процесс, зависит не только конверсия в оформление займа, но и первое впечатление о сервисе.", text_en: "Registration is one of the key user journeys and the first point of contact with the product. How clear and convenient this process is affects not only the conversion to a loan application but also the first impression of the service." }
           ]
         },
