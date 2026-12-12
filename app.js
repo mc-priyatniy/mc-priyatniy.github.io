@@ -81,7 +81,7 @@
   function items(arr) { return (arr || []).map(function (x) { return "<li>" + F(x) + "</li>"; }).join(""); }
   function fig(it) {
     var cap = L(it, "caption");
-    return '<figure style="--w:' + (it.w || 902) + '"><img' + (it.shadow ? ' class="shadow"' : "") + ' src="' + src(it.src) + '" alt="">' +
+    return '<figure style="--w:' + (it.w || 902) + '">' + (it.scroll ? '<div class="scr">' : "") + '<img' + (it.shadow ? ' class="shadow"' : "") + ' src="' + src(it.src) + '" alt="">' + (it.scroll ? "</div>" : "") +
       (cap ? "<figcaption>" + F(cap) + "</figcaption>" : "") + "</figure>";
   }
   function block(b) {
