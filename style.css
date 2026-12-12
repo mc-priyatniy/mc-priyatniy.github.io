@@ -104,8 +104,9 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
 @media (max-width:800px){
   .cp{--u:1px;--fs:17px;--cap:14px;padding-top:32px;padding-bottom:64px}
   .cp-title{margin-bottom:32px}
-  .cp h1{font-size:28px}
-  .cp .year{font-size:14px}
+  .cp-title{display:block}
+  .cp h1{display:inline;font-size:24px}
+  .cp .year{display:inline;font-size:24px;margin-left:.3em}
   .sec{grid-template-columns:minmax(0,1fr);gap:20px}
   .sec+.sec{margin-top:40px;padding-top:40px}
   .sec h2{font-size:22px}
