@@ -77,7 +77,7 @@
   // текст на нужном языке; если английского нет, берется русский
   function L(o, k) { var v = o[k + "_" + lang]; return (v == null || v === "") ? o[k + "_ru"] : v; }
   // **жирный** и переносы строк внутри абзаца
-  function F(x) { return esc(typo(x)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>"); }
+  function F(x) { return esc(typo(x)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, " <br>"); }
   function items(arr) { return (arr || []).map(function (x) { return "<li>" + F(x) + "</li>"; }).join(""); }
   function fig(it) {
     var cap = L(it, "caption");
