@@ -121,6 +121,8 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   .sec-body>p+ul{margin-top:-18px}
   .scr{overflow-x:auto;margin-right:calc(-1 * var(--pad));padding-right:var(--pad)}
   .scr img{width:calc(var(--w) * (100vw - var(--pad)) / 726);max-width:none}
+  .scr{scrollbar-width:none}
+  .scr::-webkit-scrollbar{display:none}
   }
 .cp+.foot{margin:0 var(--pad);padding-left:0;padding-right:0;padding-top:12px;border-top:0}
 .sec-body>p+ul{margin-top:calc(-24 * var(--u))}
