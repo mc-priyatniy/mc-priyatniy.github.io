@@ -106,7 +106,7 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   .cp-title{margin-bottom:32px}
   .cp-title{display:block}
   .cp h1{display:inline;font-size:30px}
-  .cp .year{display:inline;font-size:20px;margin-left:.3em}
+  .cp .year{display:inline;font-size:24px;margin-left:.3em}
   .sec{grid-template-columns:minmax(0,1fr);gap:20px}
   .sec+.sec{margin-top:40px;padding-top:40px}
   .sec h2{font-size:22px}
