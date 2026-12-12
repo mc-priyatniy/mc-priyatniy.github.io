@@ -157,7 +157,8 @@ const SITE = {
             { type: "text", text_ru: "Дальше — добавление адреса регистрации, он общий у всех. Для нерезидентов подписываем «в РФ», потому что некоторые респонденты не до конца понимали, что писать (адрес в родной стране или адрес в РФ).\n\nАдрес можно определить автоматически, вплоть до дома, квартиру придётся вписать вручную.", text_en: "Next is the registration address, which is the same for everyone. For non-residents we add “in the RF” to the label, because some respondents weren’t sure what to enter (an address in their home country or in Russia).\n\nThe address can be detected automatically down to the building; the apartment number has to be entered manually." },
             { type: "img", src: "reg-13.png", w: 610 },
             { type: "text", text_ru: "Последний шаг (четвёртый — для резов, пятый — для нерезов) также общий.", text_en: "The last step (the fourth for residents, the fifth for non-residents) is also shared." },
-            { type: "img", src: "reg-14.png", w: 610 }
+                        { type: "img", src: "reg-14.png", w: 610 },
+            { type: "text", text_ru: "Дальше пользователь попадает на экран с расчётом займа и переходит в сценарий оформления.", text_en: "Next, the user lands on the loan calculation screen and moves on to the application flow." }
           ]
         },
         {
