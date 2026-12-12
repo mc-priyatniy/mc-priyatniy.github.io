@@ -118,5 +118,5 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .metric b{font-size:26px}
   .metric b small{display:block;margin:2px 0 0}
-  .cp+.foot{margin:0 var(--pad);padding-left:0;padding-right:0}
+  .cp+.foot{margin:0 var(--pad);padding-left:0;padding-right:0;border-top:0}
 }
