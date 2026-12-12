@@ -77,7 +77,7 @@
   // текст на нужном языке; если английского нет, берется русский
   function L(o, k) { var v = o[k + "_" + lang]; return (v == null || v === "") ? o[k + "_ru"] : v; }
   // **жирный** и переносы строк внутри абзаца
-  function F(x) { return esc(typo(x)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, " <br>"); }
+  function F(x) { return esc(typo(x)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n\n/g, "\u0001").replace(/\n/g, " <br class=\"s\">").replace(/\u0001/g, "<br><br>"); }
   function items(arr) { return (arr || []).map(function (x) { return "<li>" + F(x) + "</li>"; }).join(""); }
   function fig(it) {
     var cap = L(it, "caption");
@@ -98,20 +98,20 @@
     if (b.type === "metrics") {
       return '<div class="metrics">' + b.items.map(function (m) {
         var unit = L(m, "unit");
-        return '<div class="metric"><b>' + esc(m.value) + (unit ? "<small>" + esc(unit) + "</small>" : "") + "</b><span>" + F(L(m, "label")) + "</span></div>";
+        return '<div class="metric"><b>' + esc(m["value_" + lang] || m.value) + (unit ? "<small>" + esc(unit) + "</small>" : "") + "</b><span>" + F(L(m, "label")) + "</span></div>";
       }).join("") + "</div>";
     }
     return "";
   }
-  function sectionsPage(c) {
+  function sectionsPage(c, next) {
     return header() + '<main class="cp"><div class="cp-title"><h1>' + t(c, "title") + '</h1><span class="year">' + esc(c.year) + "</span></div>" +
       c.sections.map(function (s) {
         return '<section class="sec"><h2>' + esc(L(s, "title")) + '</h2><div class="sec-body">' + s.blocks.map(block).join("") + "</div></section>";
-      }).join("") + "</main>";
+      }).join("") + '</main><footer class="foot"><a class="btn" href="#case-' + (next + 1) + '">' + UI[lang].next + "</a></footer>";
   }
   function casePage(i) {
     var c = SITE.cases[i], u = UI[lang], next = (i + 1) % SITE.cases.length;
-    if (c.sections) return sectionsPage(c);
+    if (c.sections) return sectionsPage(c, next);
     return header() + "<main>" +
       '<div class="head"><h1>' + t(c, "title") + "</h1><p>" + t(c, "summary") + "</p></div>" +
       ["role", "task", "solution", "result"].map(function (k) {
