@@ -78,7 +78,7 @@ h2{font-size:var(--mid)}
 .cp{--u:calc((min(100vw,1700px) - 2 * var(--pad)) / 1580);padding:calc(64 * var(--u)) var(--pad) calc(32 * var(--u));--fs:max(17px,calc(24 * var(--u)));--cap:max(14px,calc(17 * var(--u)))}
 .cp-title{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:calc(64 * var(--u))}
 .cp h1{font-size:max(28px,calc(48 * var(--u)));line-height:1.25;font-weight:600;letter-spacing:0}
-.cp .year{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:max(14px,calc(24 * var(--u)));color:#a2a2a2;flex-shrink:0}
+.cp .year{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:max(14px,calc(32 * var(--u)));color:#a2a2a2;flex-shrink:0}
 .sec{display:grid;grid-template-columns:calc(339 * var(--u)) minmax(0,1fr)}
 .sec+.sec{margin-top:calc(64 * var(--u));padding-top:calc(64 * var(--u));border-top:1px solid var(--line)}
 .sec h2{font-size:max(20px,calc(32 * var(--u)));line-height:1.25;font-weight:600;letter-spacing:-.03em}
