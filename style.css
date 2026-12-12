@@ -82,7 +82,7 @@ h2{font-size:var(--mid)}
 .sec{display:grid;grid-template-columns:calc(339 * var(--u)) minmax(0,1fr)}
 .sec+.sec{margin-top:calc(64 * var(--u));padding-top:calc(64 * var(--u));border-top:1px solid var(--line)}
 .sec h2{font-size:max(20px,calc(32 * var(--u)));line-height:1.25;font-weight:600;letter-spacing:-.03em}
-.sec-body{display:flex;flex-direction:column;gap:calc(80 * var(--u));min-width:0;font-size:var(--fs);font-weight:300;line-height:1.42}
+.sec-body{display:flex;flex-direction:column;gap:calc(40 * var(--u));min-width:0;font-size:var(--fs);font-weight:300;line-height:1.42}
 .sec-body>p,.sec-body>ul,.sec-body>ol,.box{max-width:calc(902 * var(--u))}
 .sec-body ul,.sec-body ol{padding-left:1.5em}
 .sec-body li+li{margin-top:.2em}
