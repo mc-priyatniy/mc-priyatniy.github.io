@@ -19,6 +19,8 @@
   }
   function t(obj, key) { return esc(typo(obj[key + "_" + lang])); }
   function src(name) { return esc((window.ASSETS || {})[name] || name); }
+  // иконка скачивания из Figma (залитая, цвет берется от текста)
+  var DOWNLOAD_ICON = '<svg viewBox="0 2 24 20" fill="currentColor" aria-hidden="true"><path d="M0 13.7647H2.4V19.6471H21.6V13.7647H24V19.6471C24 20.9529 22.932 22 21.6 22H2.4C1.08 22 0 20.9529 0 19.6471V13.7647ZM12 17.2941L17.78 11.7193C18.2615 11.255 18.2633 10.4844 17.784 10.0178C17.3234 9.56941 16.5893 9.57012 16.1296 10.0194L13.2 12.8824V3.2C13.2 2.53726 12.6627 2 12 2C11.3373 2 10.8 2.53726 10.8 3.2V12.8824L7.88764 10.0271C7.4257 9.57422 6.6863 9.57422 6.22436 10.0271C5.74657 10.4955 5.74972 11.2659 6.23133 11.7304L12 17.2941Z"/></svg>';
   function icon(d, size) {
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
@@ -26,7 +28,7 @@
     var other = lang === "ru" ? "en" : "ru";
     var file = SITE["cv_" + lang];
     return '<header class="bar"><a class="me" href="#"><img class="avatar" src="' + src(SITE.photo) + '" alt="">' + t(SITE, "name") + "</a>" +
-      '<nav class="menu"><a href="' + src(file) + '" download="Zakhar-Petrov-CV-' + lang.toUpperCase() + '.pdf">CV' + icon("M8 2v9M4 7.5l4 4 4-4M3 14h10", 24) + '</a>' +
+      '<nav class="menu"><a href="' + src(file) + '" download="Zakhar-Petrov-CV-' + lang.toUpperCase() + '.pdf">CV' + DOWNLOAD_ICON + '</a>' +
       '<button type="button" data-lang="' + other + '">' + other.toUpperCase() + "</button></nav></header>";
   }
   function contacts() {
@@ -71,8 +73,45 @@
           '<div class="caption"><h2>' + t(c, "title") + '</h2><span class="year">' + esc(c.year) + "</span></div></a>";
       }).join("") + "</div></main>" + contacts();
   }
+  // ---- страница кейса из блоков (sections в content.js) ----
+  // текст на нужном языке; если английского нет, берется русский
+  function L(o, k) { var v = o[k + "_" + lang]; return (v == null || v === "") ? o[k + "_ru"] : v; }
+  // **жирный** и переносы строк внутри абзаца
+  function F(x) { return esc(typo(x)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>"); }
+  function items(arr) { return (arr || []).map(function (x) { return "<li>" + F(x) + "</li>"; }).join(""); }
+  function fig(it) {
+    var cap = L(it, "caption");
+    return '<figure style="--w:' + (it.w || 902) + '"><img' + (it.shadow ? ' class="shadow"' : "") + ' src="' + src(it.src) + '" alt="">' +
+      (cap ? "<figcaption>" + F(cap) + "</figcaption>" : "") + "</figure>";
+  }
+  function block(b) {
+    if (b.type === "text") return "<p>" + F(L(b, "text")) + "</p>";
+    if (b.type === "list") return "<ul>" + items(L(b, "items")) + "</ul>";
+    if (b.type === "nlist") return "<ol>" + items(L(b, "items")) + "</ol>";
+    if (b.type === "box") {
+      return '<div class="box"><p><strong>' + F(L(b, "title")) + "</strong></p>" +
+        (L(b, "text") ? "<p>" + F(L(b, "text")) + "</p>" : "") +
+        (L(b, "items") ? "<ul>" + items(L(b, "items")) + "</ul>" : "") + "</div>";
+    }
+    if (b.type === "img") return fig(b);
+    if (b.type === "imgs") return '<div class="imgs">' + b.items.map(fig).join("") + "</div>";
+    if (b.type === "metrics") {
+      return '<div class="metrics">' + b.items.map(function (m) {
+        var unit = L(m, "unit");
+        return '<div class="metric"><b>' + esc(m.value) + (unit ? "<small>" + esc(unit) + "</small>" : "") + "</b><span>" + F(L(m, "label")) + "</span></div>";
+      }).join("") + "</div>";
+    }
+    return "";
+  }
+  function sectionsPage(c) {
+    return header() + '<main class="cp"><div class="cp-title"><h1>' + t(c, "title") + '</h1><span class="year">' + esc(c.year) + "</span></div>" +
+      c.sections.map(function (s) {
+        return '<section class="sec"><h2>' + esc(L(s, "title")) + '</h2><div class="sec-body">' + s.blocks.map(block).join("") + "</div></section>";
+      }).join("") + "</main>";
+  }
   function casePage(i) {
     var c = SITE.cases[i], u = UI[lang], next = (i + 1) % SITE.cases.length;
+    if (c.sections) return sectionsPage(c);
     return header() + "<main>" +
       '<div class="head"><h1>' + t(c, "title") + "</h1><p>" + t(c, "summary") + "</p></div>" +
       ["role", "task", "solution", "result"].map(function (k) {
