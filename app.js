@@ -29,6 +29,7 @@
     var file = SITE["cv_" + lang];
     return '<header class="bar"><a class="me" href="#"><img class="avatar" src="' + src(SITE.photo) + '" alt="">' + t(SITE, "name") + "</a>" +
       '<nav class="menu"><a href="' + src(file) + '" download="Zakhar-Petrov-CV-' + lang.toUpperCase() + '.pdf">CV' + DOWNLOAD_ICON + '</a>' +
+      '<button type="button" class="theme" data-theme-toggle aria-label="' + (lang === "ru" ? "Тёмная тема" : "Dark mode") + '"></button>' +
       '<button type="button" data-lang="' + other + '">' + other.toUpperCase() + "</button></nav></header>";
   }
   function contacts() {
@@ -135,6 +136,13 @@
     lang = b.getAttribute("data-lang");
     try { localStorage.setItem("lang", lang); } catch (err) {}
     render();
+  });
+  // переключатель светлой и тёмной темы (выбор запоминается)
+  app.addEventListener("click", function (e) {
+    if (!e.target.closest("[data-theme-toggle]")) return;
+    var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", cur);
+    try { localStorage.setItem("theme", cur); } catch (err) {}
   });
   // переходы между страницами: работают и там, где окно просмотра не дает менять адрес
   app.addEventListener("click", function (e) {
