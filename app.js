@@ -29,8 +29,8 @@
     var file = SITE["cv_" + lang];
     return '<header class="bar"><a class="me" href="#"><img class="avatar" src="' + src(SITE.photo) + '" alt="">' + t(SITE, "name") + "</a>" +
       '<nav class="menu"><a href="' + src(file) + '" download="Zakhar-Petrov-CV-' + lang.toUpperCase() + '.pdf">CV' + DOWNLOAD_ICON + '</a>' +
-      '<button type="button" class="theme" data-theme-toggle aria-label="' + (lang === "ru" ? "Тёмная тема" : "Dark mode") + '"></button>' +
-      '<button type="button" data-lang="' + other + '">' + other.toUpperCase() + "</button></nav></header>";
+      '<button type="button" data-lang="' + other + '">' + other.toUpperCase() + "</button>" +
+      '<button type="button" class="theme" data-theme-toggle aria-label="' + (lang === "ru" ? "Тёмная тема" : "Dark mode") + '"></button></nav></header>';
   }
   function contacts() {
     return '<footer class="contacts-wrap"><nav class="contacts">' + SITE.contacts.map(function (c) {
