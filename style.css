@@ -131,4 +131,3 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
 /* переключатель темы */
 .menu button.theme{position:relative;width:14px;height:14px;padding:0;border-radius:50%;background:var(--dark);flex-shrink:0}
 .menu button.theme::after{content:"";position:absolute;inset:-12px}
-:root[data-theme="dark"] figure img{filter:brightness(.82)}
