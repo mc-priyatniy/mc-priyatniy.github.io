@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 /* размеры из макета Figma (ширина 1700): на экранах уже они плавно уменьшаются */
-:root{--pad:clamp(20px,3.53vw,60px);--text:#262626;--link:#0b64a3;--line:#c4c4c4;--tile:#ebebeb;--dark:#262626;--bg:#fff;--on-dark:#fff;--muted:#a2a2a2;--card:#f3f3f3;--card-line:#cbcbcb;--accent:#6a6a6a;color-scheme:light;
+:root{--pad:clamp(20px,3.53vw,60px);--text:#424242;--link:#0b64a3;--line:#c4c4c4;--tile:#ebebeb;--dark:#262626;--bg:#fff;--on-dark:#fff;--muted:#a2a2a2;--card:#f3f3f3;--card-line:#cbcbcb;--accent:#6a6a6a;color-scheme:light;
   --big:clamp(20px,2.353vw,40px);--mid:clamp(18px,1.765vw,30px);--small:clamp(17px,1.412vw,24px);--gap:clamp(48px,6.12vw,104px)}
 :root[data-theme="dark"]{--bg:#141414;--text:#e6e6e6;--link:#6db3ee;--line:#3a3a3a;--tile:#232323;--dark:#e6e6e6;--on-dark:#141414;--muted:#8a8a8a;--card:#1f1f1f;--card-line:#3a3a3a;--accent:#8a8a8a;color-scheme:dark}
 body{background:var(--bg);color:var(--text);font:400 18px/1.4 -apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;overflow-wrap:break-word}
@@ -84,7 +84,7 @@ h2{font-size:var(--mid)}
 .sec{display:grid;grid-template-columns:calc(339 * var(--u)) minmax(0,1fr)}
 .sec+.sec{margin-top:calc(64 * var(--u));padding-top:calc(64 * var(--u));border-top:1px solid var(--line)}
 .sec h2{font-size:max(20px,calc(32 * var(--u)));line-height:1.25;font-weight:600;letter-spacing:-.03em}
-.sec-body{display:flex;flex-direction:column;gap:calc(40 * var(--u));min-width:0;font-size:var(--fs);font-weight:300;line-height:1.42}
+.sec-body{display:flex;flex-direction:column;gap:calc(40 * var(--u));min-width:0;font-size:var(--fs);font-weight:250;line-height:1.42}
 .sec-body>p,.sec-body>ul,.sec-body>ol,.box{max-width:calc(902 * var(--u))}
 .sec-body ul,.sec-body ol{padding-left:1.5em}
 .sec-body li+li{margin-top:.2em}
@@ -107,12 +107,12 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   .cp{--u:1px;--fs:17px;--cap:14px;padding-top:32px;padding-bottom:20px}
   .cp-title{margin-bottom:32px}
   .cp-title{display:block}
-  .cp h1{display:inline;font-size:30px}
-  .cp .year{display:inline;font-size:24px;margin-left:.3em}
+  .cp h1{display:inline;font-size:26px}
+  .cp .year{display:inline;font-size:21px;margin-left:.3em}
   .sec{grid-template-columns:minmax(0,1fr);gap:20px}
   .sec+.sec{margin-top:40px;padding-top:40px}
   .sec h2{font-size:22px}
-  .sec-body{gap:28px}
+  .sec-body{gap:28px;font-weight:300}
   figcaption br{display:none}
   .imgs{gap:12px}
   .imgs figure{flex:1 1 0;width:auto;min-width:0}
@@ -131,3 +131,7 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
 /* переключатель темы */
 .menu button.theme{position:relative;width:14px;height:14px;padding:0;border-radius:50%;background:var(--dark);flex-shrink:0}
 .menu button.theme::after{content:"";position:absolute;inset:-12px}
+.cp{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* стрелки → */
+.ar{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;margin:0 .08em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.metric b .ar{width:.95em;height:.95em;stroke-width:2.3;vertical-align:-.1em}

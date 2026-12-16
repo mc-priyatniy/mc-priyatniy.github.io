@@ -21,6 +21,9 @@
   function src(name) { return esc((window.ASSETS || {})[name] || name); }
   // иконка скачивания из Figma (залитая, цвет берется от текста)
   var DOWNLOAD_ICON = '<svg viewBox="0 2 24 20" fill="currentColor" aria-hidden="true"><path d="M0 13.7647H2.4V19.6471H21.6V13.7647H24V19.6471C24 20.9529 22.932 22 21.6 22H2.4C1.08 22 0 20.9529 0 19.6471V13.7647ZM12 17.2941L17.78 11.7193C18.2615 11.255 18.2633 10.4844 17.784 10.0178C17.3234 9.56941 16.5893 9.57012 16.1296 10.0194L13.2 12.8824V3.2C13.2 2.53726 12.6627 2 12 2C11.3373 2 10.8 2.53726 10.8 3.2V12.8824L7.88764 10.0271C7.4257 9.57422 6.6863 9.57422 6.22436 10.0271C5.74657 10.4955 5.74972 11.2659 6.23133 11.7304L12 17.2941Z"/></svg>';
+  // стрелка → рисуется картинкой, чтобы выглядела одинаково на любом устройстве
+  var ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M14.5 5.5L21 12l-6.5 6.5"/></svg>';
+  function arrows(h) { return h.replace(/[\u2192\u27F6]/g, ARROW); }
   function icon(d, size) {
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="' + d + '"/></svg>';
   }
@@ -78,7 +81,7 @@
   // текст на нужном языке; если английского нет, берется русский
   function L(o, k) { var v = o[k + "_" + lang]; return (v == null || v === "") ? o[k + "_ru"] : v; }
   // **жирный** и переносы строк внутри абзаца
-  function F(x) { return esc(typo(x)).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n\n/g, "\u0001").replace(/\n/g, " <br class=\"s\">").replace(/\u0001/g, "<br><br>"); }
+  function F(x) { return arrows(esc(typo(x))).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n\n/g, "\u0001").replace(/\n/g, " <br class=\"s\">").replace(/\u0001/g, "<br><br>"); }
   function items(arr) { return (arr || []).map(function (x) { return "<li>" + F(x) + "</li>"; }).join(""); }
   function fig(it) {
     var cap = L(it, "caption");
@@ -99,7 +102,7 @@
     if (b.type === "metrics") {
       return '<div class="metrics">' + b.items.map(function (m) {
         var unit = L(m, "unit");
-        return '<div class="metric"><b>' + esc(m["value_" + lang] || m.value) + (unit ? "<small>" + esc(unit) + "</small>" : "") + "</b><span>" + F(L(m, "label")) + "</span></div>";
+        return '<div class="metric"><b>' + arrows(esc(m["value_" + lang] || m.value)) + (unit ? "<small>" + esc(unit) + "</small>" : "") + "</b><span>" + F(L(m, "label")) + "</span></div>";
       }).join("") + "</div>";
     }
     return "";
