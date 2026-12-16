@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 /* размеры из макета Figma (ширина 1700): на экранах уже они плавно уменьшаются */
-:root{--pad:clamp(20px,3.53vw,60px);--text:#424242;--link:#0b64a3;--line:#c4c4c4;--tile:#ebebeb;--dark:#262626;--bg:#fff;--on-dark:#fff;--muted:#a2a2a2;--card:#f3f3f3;--card-line:#cbcbcb;--accent:#6a6a6a;color-scheme:light;
+:root{--pad:clamp(20px,3.53vw,60px);--text:#262626;--link:#0b64a3;--line:#c4c4c4;--tile:#ebebeb;--dark:#262626;--bg:#fff;--on-dark:#fff;--muted:#a2a2a2;--card:#f3f3f3;--card-line:#cbcbcb;--accent:#6a6a6a;color-scheme:light;
   --big:clamp(20px,2.353vw,40px);--mid:clamp(18px,1.765vw,30px);--small:clamp(17px,1.412vw,24px);--gap:clamp(48px,6.12vw,104px)}
 :root[data-theme="dark"]{--bg:#141414;--text:#e6e6e6;--link:#6db3ee;--line:#3a3a3a;--tile:#232323;--dark:#e6e6e6;--on-dark:#141414;--muted:#8a8a8a;--card:#1f1f1f;--card-line:#3a3a3a;--accent:#8a8a8a;color-scheme:dark}
 body{background:var(--bg);color:var(--text);font:400 18px/1.4 -apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;overflow-wrap:break-word}
@@ -107,7 +107,7 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   .cp{--u:1px;--fs:17px;--cap:14px;padding-top:32px;padding-bottom:20px}
   .cp-title{margin-bottom:32px}
   .cp-title{display:block}
-  .cp h1{display:inline;font-size:24px}
+  .cp h1{display:inline;font-size:26px}
   .cp .year{display:inline;font-size:20px;margin-left:.3em}
   .sec{grid-template-columns:minmax(0,1fr);gap:20px}
   .sec+.sec{margin-top:40px;padding-top:40px}
