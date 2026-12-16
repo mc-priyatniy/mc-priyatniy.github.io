@@ -138,7 +138,7 @@ const SITE = {
             { type: "text", text_ru: "Логика драг’н’дропа:", text_en: "Drag-and-drop logic:" },
             { type: "list", items_ru: [
               "0 фотографий — «Прикрепить 3 фотографии».",
-              "1—2 фотографии — отображаем загруженные файлы и кнопку «Добавить фотографию».",
+              "1-2 фотографии — отображаем загруженные файлы и кнопку «Добавить фотографию».",
               "3 фотографии — отображаем все файлы, кнопку добавления скрываем.",
               "Удалили одну — область добавления снова появляется.",
               "Текст области загрузки должен динамически отражать количество фотографий, которое пользователь ещё может добавить.",
@@ -146,7 +146,7 @@ const SITE = {
             ],
             items_en: [
               "0 photos: “Attach 3 photos”.",
-              "1–2 photos: show the uploaded files and the “Add photo” button.",
+              "1-2 photos: show the uploaded files and the “Add photo” button.",
               "3 photos: show all files, hide the add button.",
               "If one is deleted, the upload area appears again.",
               "The upload area text must dynamically reflect how many photos the user can still add.",
