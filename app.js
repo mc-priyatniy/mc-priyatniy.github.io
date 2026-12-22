@@ -92,7 +92,7 @@
   function fig(it) {
     var cap = L(it, "caption");
     var dim = it.h ? ' width="' + (it.w || 902) + '" height="' + it.h + '" loading="lazy" decoding="async"' : "";
-    return '<figure style="--w:' + (it.w || 902) + '">' + (it.scroll ? '<div class="scr">' : "") + '<img' + (it.shadow ? ' class="shadow"' : "") + dim + ' src="' + src(it.src) + '" alt="">' + (it.scroll ? "</div>" : "") +
+    return '<figure' + (it.phone ? ' class="ph"' : "") + ' style="--w:' + (it.w || 902) + '">' + (it.scroll ? '<div class="scr">' : "") + '<img' + (it.shadow ? ' class="shadow"' : "") + dim + ' src="' + src(it.src) + '" alt="">' + (it.scroll ? "</div>" : "") +
       (cap ? "<figcaption>" + F(cap) + "</figcaption>" : "") + "</figure>";
   }
   function block(b) {
