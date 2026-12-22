@@ -163,6 +163,8 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   .foot{flex-wrap:nowrap;gap:8px}
   .foot .btn{flex:1 1 0;min-width:0;text-align:center;padding:10px 6px;font-size:15px;white-space:nowrap}
 }
-/* раздел с увеличенным отступом между блоками (wide: true в content.js) */
-.sec.wide .sec-body{gap:calc(80 * var(--u))}
-@media (max-width:800px){.sec.wide .sec-body{gap:40px}}
+/* номера в нумерованных списках такие же жирные, как текст */
+.sec-body ol li::marker{font-weight:600}
+/* иконки Behance и Figma */
+.links .ico{color:#424242}
+:root[data-theme="dark"] .links .ico{color:#e6e6e6}
