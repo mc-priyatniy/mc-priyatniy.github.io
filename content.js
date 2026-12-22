@@ -192,21 +192,136 @@ const SITE = {
     },
 
     {
-      title_ru: "Разработка мобильного приложения и редизайн личного кабинета МФО",
-      title_en: "Mobile app development and customer account redesign for a microfinance company",
+      title_ru: "Редизайн мобильного приложения и личного кабинета веб-версии сервиса онлайн-кредитования",
+      title_en: "Redesign of the mobile app and web customer account of an online lending service",
       year: "2026",
-      summary_ru: "Коротко: что за продукт и чего удалось добиться.",
-      summary_en: "In short: what the product is and what you achieved.",
       cover: "cover-mfo.png",
-      role_ru: "Ваша роль в проекте",
-      role_en: "Your role",
-      task_ru: "Какая была проблема и задача.",
-      task_en: "What the problem and the goal were.",
-      solution_ru: "Что вы сделали и почему именно так.",
-      solution_en: "What you did and why.",
-      result_ru: "Что получилось. Лучше с цифрами.",
-      result_en: "The outcome, ideally with numbers.",
-      images: ["case-mfo.jpg"],  // картинки внутри кейса
+      images: ["case-mfo.jpg"],
+      sections: [
+        {
+          title_ru: "Контекст", title_en: "Context",
+          blocks: [
+            { type: "text", text_ru: "ВебЗайм — финтех-сервис онлайн-кредитования, работающий на рынке более 10 лет. Компания обслуживает около 4 млн активных клиентов, среди которых жители крупных городов России и граждане стран СНГ.", text_en: "WebZaim is a fintech online lending service that has been on the market for more than 10 years. The company serves about 4 million active customers, including residents of Russia’s major cities and citizens of CIS countries." },
+            { type: "text", text_ru: "Мобильное приложение — основной канал взаимодействия клиентов с сервисом. Через него пользователи оформляют и погашают займы, управляют платежами, продлевают срок займа, работают с персональными данными.", text_en: "The mobile app is the main channel through which customers interact with the service. Through it, users apply for and repay loans, manage payments, extend loan terms and work with their personal data." },
+            { type: "img", src: "mfo-01.png", w: 899, h: 528 }
+          ]
+        },
+        {
+          title_ru: "Проблема", title_en: "Problem",
+          blocks: [
+            { type: "text", text_ru: "Приложение вышло на рынок 8 лет назад и требовало комплексного пересмотра. Сценарии были перегружены действиями и сложными формулировками, отдельные процессы требовали упрощения, а функциональность приложения — расширения.", text_en: "The app launched 8 years ago and needed a comprehensive rethink. Its flows were overloaded with actions and complicated wording, some processes needed simplifying, and the functionality needed to be extended." },
+            { type: "text", text_ru: "Надо было пересмотреть логику взаимодействия с продуктом: оптимизировать сценарии, упростить коммуникацию с пользователем, сделать интерфейс более последовательным и интуитивно понятным.", text_en: "We had to rethink how people interact with the product: optimise the flows, simplify communication with the user and make the interface more consistent and intuitive." }
+          ]
+        },
+        {
+          title_ru: "Цель", title_en: "Goal",
+          blocks: [
+            { type: "list", items_ru: [
+              "переработать основные сценарии визуально и логически",
+              "сделать приложение более «человечным», переписать основной массив текстов интерфейса",
+              "добавить чат с поддержкой, разделы обращений, акций и партнёров",
+              "реализовать функционал продления займа, создать дополнительный канал маркетинговой коммуникации с клиентами",
+              "обновить визуальный стиль приложения, включая иллюстрации и 3D-графику"
+            ],
+            items_en: [
+              "rework the main flows, both visually and logically",
+              "make the app feel more “human” and rewrite most of the interface copy",
+              "add a support chat and sections for requests, promotions and partners",
+              "implement loan extension and create an additional marketing communication channel with customers",
+              "update the app’s visual style, including illustrations and 3D graphics"
+            ] }
+          ]
+        },
+        {
+          title_ru: "Процесс", title_en: "Process", wide: true,
+          blocks: [
+            { type: "text", text_ru: "Анализ конкурентов особой пользы не принёс, интерфейс — не сильная сторона в этой нише, плюс зарегистрироваться это ещё полбеды, а вот брать по-настоящему заём на себя не хотелось. Пошли в отдел саппорта, немного покопали в аналитику, выяснили, что юзеры спотыкаются на сценарии регистрации, не понимают условий продления, часто пишут в поддержку по общим вопросам, которые мог бы закрывать faq. При этом чат работал на базе стороннего провайдера, а сам процесс взаимодействия с поддержкой был недостаточно прозрачным.", text_en: "Competitor analysis wasn’t very useful: interface is not a strong suit in this niche, and besides, registering is only half the battle, while none of us wanted to take out a real loan. We went to the support team and dug a little into the analytics, and found that users stumble on the registration flow, don’t understand the extension terms and often write to support with general questions that an FAQ could handle. On top of that, the chat ran on a third-party provider, and the support process itself was not transparent enough." },
+            { type: "text", text_ru: "Провели аудит и про себя отметили, что нет онбординга и единого визуального стиля, зато есть непрозрачный сценарий добавления способа получения денег, а также множество неучтённых корнер-кейсов: не были предусмотрены состояния, в которых заявка на заём отклонена, находится на рассмотрении или ожидает подтверждения, отсутствовал ряд технических экранов, не было консистентности в отображении модальных окон.", text_en: "We ran an audit and noted to ourselves that there was no onboarding and no unified visual style, but there was an opaque flow for adding a payout method, along with many unaccounted corner cases: states where a loan application is rejected, under review or awaiting confirmation were not covered, a number of technical screens were missing, and modal windows were displayed inconsistently." },
+            { type: "img", src: "mfo-02.png", w: 902, h: 492 },
+            { type: "text", text_ru: "Дальше превратили наблюдения в гипотезы и job stories, причём специально искали конфликт, а не гладкие сценарии. Например: «когда заём оформлен, а деньги приходят не сразу, хочу понимать, сколько ждать, чтобы не писать в поддержку». Или: «когда в заявке поменялись условия, хочу быстро понять, что изменилось и почему».", text_en: "Then we turned the observations into hypotheses and job stories, deliberately looking for conflict rather than smooth flows. For example: “When the loan is approved but the money doesn’t arrive right away, I want to know how long to wait so I don’t have to write to support.” Or: “When the terms of my application have changed, I want to quickly understand what changed and why.”" },
+            { type: "img", src: "mfo-03.png", w: 902, h: 505 },
+            { type: "text", text_ru: "Гипотезы касались дополнительных услуг (включённые по умолчанию кнопки «Добавлено» воспринимаются как манипуляция и обрывают оформление), непонятных формулировок и непрозрачных платежей после выдачи.", text_en: "The hypotheses concerned additional services (pre-selected “Added” buttons are perceived as manipulation and make people abandon the application), unclear wording and opaque payments after the loan is issued." },
+            { type: "img", src: "mfo-04.png", w: 902, h: 472 },
+            { type: "text", text_ru: "Показали процесс оформления четырём респондентам, собрали их реакции и сгруппировали в четыре темы: непонятность, недоверие, высокое усилие и срочность. Главный вывод: отказ чаще всего происходит не из-за условий займа, а из-за ощущения, что интерфейс что-то скрывает. Больше всего барьеров сосредоточено вокруг доверия: навязанные услуги, неочевидные галочки и непрозрачная переплата.", text_en: "We showed the application process to four respondents, collected their reactions and grouped them into four themes: confusion, distrust, high effort and urgency. The main conclusion: people most often drop off not because of the loan terms but because of the feeling that the interface is hiding something. Most of the barriers are around trust: imposed services, hard-to-notice checkboxes and an opaque overpayment." },
+            { type: "img", src: "mfo-05.png", w: 902, h: 415 },
+            { type: "text", text_ru: "По двум историям нарисовали scenario map и развернули её в CJM: действия, эмоции, барьеры, точки контакта, бизнес-метрики шага и точки роста. На карте сошлись два критических момента. Первый — финальный экран с допуслугами и итоговыми условиями: человек думает «где подвох» и уходит к конкурентам, не начав процесс оформления. Второй — личный кабинет после выдачи, где неочевидны даты и суммы платежей.", text_en: "From two stories we drew a scenario map and expanded it into a CJM: actions, emotions, barriers, touchpoints, step business metrics and growth opportunities. Two critical moments came out on the map. The first is the final screen with additional services and the final terms: the person thinks “where’s the catch” and goes to competitors without starting the application. The second is the personal account after the loan is issued, where payment dates and amounts are not obvious." },
+            { type: "img", src: "mfo-06.png", w: 902, h: 595 },
+            { type: "text", text_ru: "Из этого получились приоритеты редизайна: прозрачный выбор допуслуг и итоговая сумма, полный набор состояний заявки, онбординг и сторис, чат с FAQ и раздел обращений внутри приложения, переработанные способы получения и оплаты, сценарии продления, просрочки и цессии.", text_en: "This gave us the redesign priorities: a transparent choice of additional services and the final amount, a complete set of application states, onboarding and stories, a chat with an FAQ and a requests section inside the app, reworked payout and payment methods, and flows for extension, overdue payments and debt assignment." },
+            { type: "img", src: "mfo-07.png", w: 902, h: 476 },
+            { type: "text", text_ru: "Основной сценарий — взятие денег и последующее погашение. Всё начинается с авторизации/регистрации, после чего клиент попадает на главный экран, откуда получает доступ к основным функциям управления займом и личной информации. Можно зарегистрироваться через проверенных провайдеров или просто загрузить фотографию паспорта, чтобы система сама распознала данные.", text_en: "The main scenario is taking the money and repaying it later. It all starts with authorisation / registration, after which the customer lands on the home screen, from where they get access to the main loan management functions and their personal information. You can register through trusted providers or simply upload a photo of your passport so the system recognises the data itself." },
+            { type: "img", src: "mfo-08.png", w: 1241, h: 594, scroll: true },
+            { type: "text", text_ru: "Процесс оформления начинается с калькулятора, где выбирается сумма и срок займа, виден график платежей при выборе тех или иных параметров. Сразу после этого клиент видит основные условия: процентную ставку, дату возврата, может применить промокод.", text_en: "The application process starts with a calculator where the amount and term of the loan are chosen, and the payment schedule is visible as you change the parameters. Right after that the customer sees the main terms: the interest rate, the return date, and can apply a promo code." },
+            { type: "img", src: "mfo-09.png", w: 924, h: 594, scroll: true },
+            { type: "video", id: "1203273072" },
+            { type: "text", text_ru: "Мы переработали блоки допуслуг на этапе оформления. Они должны быть подключены по умолчанию — такова позиция бизнеса. Нам удалось упростить отказ от услуг до одного клика, сделать кнопку однозначной и понятной, чтобы у клиента не было ощущения, что ему что-то навязывают или намеренно скрывают.", text_en: "We reworked the additional services blocks at the application stage. They have to be enabled by default, which is the business’s position. We managed to make declining services a one-click action and to make the button unambiguous and clear, so the customer doesn’t feel that something is being imposed on them or deliberately hidden." },
+            { type: "img", src: "mfo-10.png", w: 292, h: 595 },
+            { type: "stack", items: [
+              { type: "text", text_ru: "После отправки заявки система её какое-то время рассматривает.", text_en: "After the application is submitted, the system reviews it for a while." },
+              { type: "img", src: "mfo-11.png", w: 262, h: 49 },
+              { type: "text", text_ru: "Если всё в порядке и заём одобрен, то деньги переводятся на банковскую карту, добавленную на этапе оформления,...", text_en: "If everything is fine and the loan is approved, the money is transferred to the bank card added during the application,..." }
+            ] },
+            { type: "video", id: "1203274276" },
+            { type: "text", text_ru: "...а клиент попадает на главный экран, где есть вся инфа о займе, сроке погашения, графике платежей, виден объём допуслуг, история займов, доступны необходимые документы. С этого момента меняется основная задача пользователя: теперь ему важно не получить деньги, а контролировать задолженность и своевременно её погасить.", text_en: "...and the customer lands on the home screen, which has all the information about the loan, the repayment date and the payment schedule, shows the volume of additional services and the loan history, and gives access to the necessary documents. From this moment the user’s main task changes: now what matters is not getting the money but keeping track of the debt and repaying it on time." },
+            { type: "img", src: "mfo-12.png", w: 902, h: 486 },
+            { type: "text", text_ru: "Когда подходит срок погашения, система рассказывает, как продлить заём.", text_en: "When the repayment date approaches, the system explains how to extend the loan." },
+            { type: "video", id: "1203274809" },
+            { type: "text", text_ru: "Заявка может долго рассматриваться, могут быть запрошены дополнительные документы перед выдачей, наконец, она может быть не одобрена. На этапе выдачи может подключаться сценарий долимитирования, после выдачи при неуплате или длительной просрочке долг клиента могут продать, а при своевременном погашении могут возникнуть ошибки при списании средств или подтверждении платежа, платёж может не пройти или поступить с задержкой.", text_en: "An application can be under review for a long time, additional documents may be requested before issuing, and finally it may be rejected. At the issuing stage a limit-increase scenario may kick in; after issuing, in case of non-payment or a long delay the customer’s debt may be sold, and with timely repayment there may be errors when charging funds or confirming a payment, or a payment may fail or arrive with a delay." },
+            { type: "img", src: "mfo-13.png", w: 924, h: 594, scroll: true },
+            { type: "text", text_ru: "На всё это предусмотрены отдельные экраны, состояния системы, тексты и уведомления, которые помогают пользователю понимать, что происходит с его заявкой и какие действия ему доступны на каждом этапе.", text_en: "Separate screens, system states, texts and notifications are provided for all of this; they help the user understand what is happening with their application and which actions are available at each stage." },
+            { type: "img", src: "mfo-14.png", w: 924, h: 594, scroll: true },
+            { type: "text", text_ru: "В приложении множество сценариев со своими подсценариями, у которых, в свою очередь, есть свои микросценарии, и в рамках одного кейса показать всю проделанную работу довольно сложно. Поэтому можно заглянуть в [Фигму](https://www.figma.com/design/Xz7THXVnU997oJSI0FFGaV/WZ_mob_app--Zakhar-?node-id=0-1) и посмотреть кейс на [Бехансе](https://www.behance.net/gallery/249381715/Loan-Management-Platform).", text_en: "The app has many scenarios with their own sub-scenarios, which in turn have their own micro-scenarios, and it is quite hard to show all the work done within a single case study. So you can take a look at [Figma](https://www.figma.com/design/Xz7THXVnU997oJSI0FFGaV/WZ_mob_app--Zakhar-?node-id=0-1) and see the case on [Behance](https://www.behance.net/gallery/249381715/Loan-Management-Platform)." },
+            { type: "text", text_ru: "Чтобы повысить вовлечённость за пределами основных сценариев, на главный экран добавили сториз, чтобы знакомить пользователей с возможностями сервиса, продвигать новые продукты и предложения, рассказывать о преимуществах, своевременно доносить важную информацию.", text_en: "To increase engagement beyond the main flows, we added stories to the home screen to introduce users to the service’s features, promote new products and offers, talk about the benefits and deliver important information in a timely way." },
+            { type: "img", src: "mfo-15.png", w: 924, h: 594, scroll: true },
+            { type: "text", text_ru: "Чтобы снизить нагрузку на саппорт, раздел поддержки начинается с faq. Если пользователь не находит нужную информацию, он может связаться с оператором и отправить файлы в чате.", text_en: "To reduce the load on support, the support section starts with an FAQ. If the user doesn’t find the information they need, they can contact an operator and send files in the chat." },
+            { type: "img", src: "mfo-16.png", w: 608, h: 594 },
+            { type: "text", text_ru: "Чат создали свой, чтобы не зависеть от ограничений стороннего сервиса.", text_en: "We built our own chat so as not to depend on the limitations of a third-party service." },
+            { type: "img", src: "mfo-17.png", w: 1240, h: 594, scroll: true },
+            { type: "text", text_ru: "Здесь же находится раздел обращений. Он нужен для решения спорных вопросов, которые требуют дополнительной проверки, участия других подразделений или предоставления документов. Запрос официально зафиксирован, статус отслеживается.", text_en: "The requests section is also here. It is needed for resolving disputes that require additional review, involvement of other departments or provision of documents. The request is officially recorded and its status is tracked." },
+            { type: "img", src: "mfo-18.png", w: 1240, h: 594, scroll: true },
+            { type: "text", text_ru: "В «Ещё» живут история займов, документы, акции, новости, контакты и настройки. Есть возможность оценить приложение, дать обратную связь.", text_en: "“More” holds the loan history, documents, promotions, news, contacts and settings. You can rate the app and leave feedback." },
+            { type: "img", src: "mfo-19.png", w: 902, h: 581 },
+            { type: "video", id: "1203278164" },
+            { type: "text", text_ru: "Также был разработан редизайн десктопной версии сервиса и адаптивная мобильная веб-версия. Необходимо было привести интерфейс к единой визуальной системе, упростить навигацию и сделать взаимодействие с основными функциями более понятным и последовательным. Для этого пересмотрели сетку и структуру страниц, обновили блоки и меню, типографику, цветовую палитру и набор иконок. Особое внимание уделили текстам и иерархии информации: важные действия и данные стали заметнее, а расположение элементов — логичнее. Это должно облегчить пользователям поиск нужных функций и работу с сервисом на разных устройствах. На данный момент макеты переданы в разработку.", text_en: "We also redesigned the desktop version of the service and built an adaptive mobile web version. The interface had to be brought into a single visual system, the navigation simplified and interaction with the main functions made clearer and more consistent. To do this we revisited the grid and page structure, and updated the blocks and menu, typography, colour palette and icon set. We paid special attention to the copy and the information hierarchy: important actions and data became more noticeable, and the layout of elements more logical. This should make it easier for users to find the functions they need and to use the service on different devices. The designs have now been handed over to development." },
+            { type: "img", src: "mfo-20.png", w: 902, h: 560 },
+            { type: "stack", items: [
+              { type: "img", src: "mfo-21.png", w: 902, h: 554 },
+              { type: "img", src: "mfo-22.png", w: 902, h: 496 }
+            ] },
+            { type: "links", items: [
+              { href: "https://www.behance.net/zahariy_p", icon: "behance", pre_ru: "Больше картинок на", pre_en: "More images on", text_ru: "Бехансе", text_en: "Behance" },
+              { href: "https://www.figma.com/design/Xz7THXVnU997oJSI0FFGaV/WZ_mob_app--Zakhar-?node-id=0-1&t=xeK8e3JoxU0Z4dqs-1", icon: "figma", pre_ru: "Больше экранов в", pre_en: "More screens in", text_ru: "Фигме", text_en: "Figma" }
+            ] }
+          ]
+        },
+        {
+          title_ru: "Результат", title_en: "Result",
+          blocks: [
+            { type: "text", text_ru: "Задача начиналась с обновления интерфейса, но переросла в пересмотр архитектуры всего продукта: от логики оформления займа до навигации, текстов и запуска единого визуального языка на вебе и в приложении.", text_en: "The task began as an interface update but grew into a rethink of the architecture of the whole product: from the loan application logic to navigation, copy and the launch of a unified visual language on the web and in the app." },
+            { type: "nlist", items_ru: [
+              "**Переработали ключевые разделы и сценарии приложения.** Обновили регистрацию и авторизацию, оформление займа, главный экран, профиль, платежи и продление, обращения, поддержку и раздел «Ещё». Проработали системные состояния: рассмотрение заявки, одобрение, отказ, подтверждение, другие нестандартные ситуации.",
+              "**Пересмотрели структуру и навигацию приложения.** Вынесли ключевые действия (оформление, оплату и продление займа) в раздел «Мой заём», отдельно выделили «Профиль» и «Поддержку», а второстепенные настройки, документы и историю операций собрали в разделе «Ещё».",
+              "**Пересмотрели tone of voice и избавились от канцеляризмов.** Упростили формулировки по всему приложению, заменили юридические термины на понятные условия, вывели на первый план сумму, дату платежа и статус заявки.",
+              "**Разработали дополнительные инструменты взаимодействия с клиентами.** На главном экране появился канал коммуникации в формате сториз для публикации финансовых советов, новостей, акций и предложений партнёров. Также проработали раздел поддержки с faq, чатом с оператором и возможностью прикреплять файлы, а также систему официальных обращений с тематическими категориями и загрузкой документов.",
+              "**Обновили визуальный язык продукта.** Пересмотрели типографику, цветовую схему, графику и иллюстрации, добавили новые тултипы, тосты, уведомления, модальные окна привели к единому стилю, собрали единый UI-кит и заложили основу для будущей дизайн-системы.",
+              "**Расширили проект на другие платформы.** Параллельно с мобильным приложением разработали обновлённую десктопную версию личного кабинета и адаптивную мобильную веб-версию."
+            ],
+            items_en: [
+              "**Reworked the key sections and flows of the app.** Updated registration and authorisation, loan application, the home screen, profile, payments and extension, requests and support, and the “More” section. Worked through system states: application under review, approval, rejection, confirmation and other edge cases.",
+              "**Rethought the app’s structure and navigation.** Moved the key actions (applying for, paying and extending a loan) into the “My loan” section, separated “Profile” and “Support”, and collected secondary settings, documents and operation history in the “More” section.",
+              "**Reviewed the tone of voice and got rid of bureaucratic language.** Simplified wording across the app, replaced legal terms with plain conditions, and brought the amount, payment date and application status to the foreground.",
+              "**Built additional tools for interacting with customers.** The home screen now has a communication channel in the form of stories for publishing financial tips, news, promotions and partner offers. We also designed a support section with an FAQ, an operator chat with the ability to attach files, and a system of official requests with thematic categories and document upload.",
+              "**Updated the product’s visual language.** Reworked typography, the colour scheme, graphics and illustrations, added new tooltips, toasts and notifications, brought modal windows to a single style, assembled a unified UI kit and laid the foundation for a future design system.",
+              "**Extended the project to other platforms.** In parallel with the mobile app, we developed an updated desktop version of the personal account and an adaptive mobile web version."
+            ] },
+            { type: "text", text_ru: "Через 2 месяца после релиза узнали результаты работы. Обновление навигации и запуск FAQ помогли пользователям чаще решать вопросы самостоятельно. На конверсию в повторный заём также влияли маркетинговые рассылки, акции в сториз и условия скоринга.", text_en: "Two months after the release we learned the results. The updated navigation and the FAQ launch helped users resolve issues on their own more often. Repeat-loan conversion was also affected by marketing mailings, promotions in stories and scoring conditions." },
+            { type: "metrics", items: [
+              { value: "+4%", label_ru: "Конверсия в повторный заём в приложении", label_en: "Repeat-loan conversion in the app" },
+              { value: "7%", label_ru: "CTR сториз на главном экране", label_en: "Story CTR on the home screen" },
+              { value: "−10%", label_ru: "Обращений в поддержку (на 1000 активных пользователей)", label_en: "Support requests (per 1,000 active users)" }
+            ] }
+          ]
+        }
+      ],
     },
 
     {

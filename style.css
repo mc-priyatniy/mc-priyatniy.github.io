@@ -135,3 +135,34 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
 /* стрелки → */
 .ar{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em;margin:0 .08em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .metric b .ar{width:.95em;height:.95em;stroke-width:2.3;vertical-align:-.1em}
+/* ссылки внутри текста: [слово](адрес) */
+.sec-body a.tl{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:.15em}
+/* группа блоков с отступом 24 (например, текст + картинка + текст) */
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:calc(24 * var(--u));min-width:0;max-width:100%}
+.stack>p{max-width:calc(902 * var(--u))}
+/* видео Vimeo: ширина как у текста (902) */
+.vid{width:min(100%,calc(902 * var(--u)));aspect-ratio:16/9;background:var(--card)}
+.vid iframe{display:block;width:100%;height:100%;border:0}
+/* строка «Больше картинок на Бехансе | Больше экранов в Фигме» */
+.links{display:flex;align-items:stretch;justify-content:center;gap:calc(54 * var(--u));width:min(100%,calc(902 * var(--u)));min-height:calc(173 * var(--u))}
+.links a{display:flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.links a+a{border-left:1px solid var(--line);padding-left:calc(54 * var(--u))}
+.links .ico{width:max(28px,calc(40 * var(--u)));height:max(28px,calc(40 * var(--u)));flex-shrink:0}
+.links b{font-weight:inherit;color:var(--link)}
+.links a:hover b{text-decoration:underline;text-underline-offset:.15em}
+/* кнопки внизу кейса */
+.foot{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:transparent;color:var(--dark)}
+.btn.ghost:hover{background:var(--dark);color:var(--bg)}
+@media (max-width:800px){
+  figure img[height]{width:min(100%,calc(var(--w) * 1px))}
+  figure .scr img[height]{width:calc(var(--w) * (100vw - var(--pad)) / 726)}
+  .links{flex-direction:column;align-items:center;gap:16px;min-height:0;padding:12px 0}
+  .links a+a{border-left:0;padding-left:0}
+  .metric:last-child:nth-child(odd){grid-column:1/-1}
+  .foot{flex-wrap:nowrap;gap:8px}
+  .foot .btn{flex:1 1 0;min-width:0;text-align:center;padding:10px 6px;font-size:15px;white-space:nowrap}
+}
+/* раздел с увеличенным отступом между блоками (wide: true в content.js) */
+.sec.wide .sec-body{gap:calc(80 * var(--u))}
+@media (max-width:800px){.sec.wide .sec-body{gap:40px}}
