@@ -186,6 +186,7 @@ figure.bl{margin:calc(var(--bt) * -1 * var(--u)) 0 calc(var(--bb) * -1 * var(--u
 figure picture{display:block}
 /* номера в нумерованных списках такие же жирные, как текст */
 .sec-body ol li::marker{font-weight:600}
+.sec-body ol.plain li::marker{font-weight:400}
 /* иконки Behance и Figma */
 .links .ico{color:#424242}
 :root[data-theme="dark"] .links .ico{color:#e6e6e6}

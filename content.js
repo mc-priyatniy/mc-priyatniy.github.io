@@ -362,8 +362,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Спроектировать интерфейс модуля AntiFraud, где человек и ИИ работают в связке. Сложность была в поиске баланса. Интерфейс должен быть быстрым и простым для потоковой работы, но при этом давать оператору контекст для осознанного решения.",
-              "text_en": "Design the interface of the AntiFraud module, where a human and AI work together. The difficulty was in finding a balance. The interface had to be fast and simple for high-volume work, while still giving the operator the context to make an informed decision."
+              "text_ru": "Спроектировать MVP интерфейса модуля AntiFraud, где человек и ИИ работают в связке. Сложность была в поиске баланса. Интерфейс должен быть быстрым и простым для потоковой работы, но при этом давать оператору контекст для осознанного решения.",
+              "text_en": "Design the MVP interface of the AntiFraud module, where a human and AI work together. The difficulty was in finding a balance. The interface had to be fast and simple for high-volume work, while still giving the operator the context to make an informed decision."
             }
           ]
         },
@@ -382,7 +382,7 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "Экран поделен на две части: слева — скан документа с зумом, справа — панель с выводами системы. Вся информация работает по принципу «от общего к частному». Сначала оператор видит главный статус, а если есть вопросы, то раскрывает нужные блоки и идёт смотреть детали.",
+              "text_ru": "Экран поделён на две части: слева — скан документа с зумом, справа — панель с выводами системы. Вся информация работает по принципу «от общего к частному». Сначала оператор видит главный статус, а если есть вопросы, то раскрывает нужные блоки и идёт смотреть детали.",
               "text_en": "The screen is split into two parts: on the left, the document scan with zoom, on the right, a panel with the system’s findings. All information follows the “from general to specific” principle. First the operator sees the main status, and if they have questions, they expand the blocks they need and go look at the details."
             },
             {
@@ -390,6 +390,7 @@ const SITE = {
               "text_ru": "Всего у сервиса восемь критериев, которые я разбил на две группы: нейросетевые (тип документа, качество и источник фото, признаки фотошопа) и алгоритмические (метаданные файла, согласованность данных и проверка подлинности). Каждый критерий можно раскрыть, а взгляд сам цепляется за проблемные места за счёт цветовой индикации.",
               "text_en": "In total, the service has eight criteria, which I split into two groups: neural network checks (document type, photo quality and source, signs of Photoshop) and algorithmic checks (file metadata, data consistency and authenticity verification). Each criterion can be expanded, and the eye is drawn to problem areas by itself thanks to colour coding."
             },
+            {"type": "img", "src": "dbrain-02.jpg", "w": 902, "h": 564},
             {
               "type": "text",
               "text_ru": "Важно было разделить реальное мошенничество и ситуации, когда алгоритму просто не хватило данных (фото размыто), поэтому я проработал пять статусов: документ подлинный, есть сомнения, обнаружена подделка, плохое качество (проверка невозможна), неподходящий документ. Если система находит проблему, вверху появляется саммари — сразу понятно, на что смотреть.",
@@ -397,8 +398,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "Если нейросеть заметила цифровое вмешательство, оператор может в один клик подсветить подозрительную зону прямо на скане, приблизить её и оценить глазами.",
-              "text_en": "If the neural network notices digital tampering, the operator can highlight the suspicious area right on the scan in one click, zoom in and judge it by eye."
+              "text_ru": "Если нейросеть заметила цифровое вмешательство, оператор может подсветить подозрительную зону прямо на скане, приблизить её и оценить глазами.",
+              "text_en": "If the neural network notices digital tampering, the operator can highlight the suspicious area right on the scan, zoom in and judge it by eye."
             },
             {
               "type": "video",
@@ -452,31 +453,22 @@ const SITE = {
               "text_en": "We ended up with a clear working tool that translates the complex findings of neural networks into human language and helps operators work faster."
             },
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "text",
-                  "text_ru": "Что в итоге:",
-                  "text_en": "The outcome:"
-                },
-                {
-                  "type": "nlist",
-                  "items_ru": [
-                    "Спроектировал весь путь от загрузки скана до финального вердикта.",
-                    "Проработал логику статусов, визуализацию ошибок на документе и систему подсказок.",
-                    "Сделал онбординг, чтобы сотрудники быстрее вливались в работу.",
-                    "Передал в разработку, а логика интерфейса заложила фундамент для дальнейшего развития модуля.",
-                    "Собрал презентацию для команды продаж, чтобы сейлзы использовали этот проект на встречах с потенциальными клиентами."
-                  ],
-                  "items_en": [
-                    "Designed the whole journey from uploading a scan to the final verdict.",
-                    "Worked out the status logic, the visualisation of errors on the document and the tooltip system.",
-                    "Built onboarding so that employees get up to speed faster.",
-                    "Handed it over to development, and the interface logic laid the foundation for the module’s further development.",
-                    "Put together a presentation for the sales team so that salespeople could use this project in meetings with potential clients."
-                  ]
-                }
-              ]
+              "type": "nlist",
+              "items_ru": [
+                "Спроектировал весь путь от загрузки скана до финального вердикта.",
+                "Проработал логику статусов, визуализацию ошибок на документе и систему подсказок.",
+                "Сделал онбординг, чтобы сотрудники быстрее вливались в работу.",
+                "Передал в разработку, а логика интерфейса заложила фундамент для дальнейшего развития модуля.",
+                "Собрал презентацию для команды продаж, чтобы сейлзы использовали этот проект на встречах с потенциальными клиентами."
+              ],
+              "items_en": [
+                "Designed the whole journey from uploading a scan to the final verdict.",
+                "Worked out the status logic, the visualisation of errors on the document and the tooltip system.",
+                "Built onboarding so that employees get up to speed faster.",
+                "Handed it over to development, and the interface logic laid the foundation for the module’s further development.",
+                "Put together a presentation for the sales team so that salespeople could use this project in meetings with potential clients."
+              ],
+              "plain": true
             }
           ]
         }

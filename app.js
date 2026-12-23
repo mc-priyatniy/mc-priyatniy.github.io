@@ -103,7 +103,7 @@
   function block(b) {
     if (b.type === "text") return "<p>" + F(L(b, "text")) + "</p>";
     if (b.type === "list") return "<ul>" + items(L(b, "items")) + "</ul>";
-    if (b.type === "nlist") return "<ol>" + items(L(b, "items")) + "</ol>";
+    if (b.type === "nlist") return "<ol" + (b.plain ? ' class="plain"' : "") + ">" + items(L(b, "items")) + "</ol>";
     if (b.type === "box") {
       return '<div class="box"><p><strong>' + F(L(b, "title")) + "</strong></p>" +
         (L(b, "text") ? "<p>" + F(L(b, "text")) + "</p>" : "") +
