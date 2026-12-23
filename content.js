@@ -312,9 +312,9 @@ const SITE = {
             ] },
             { type: "text", text_ru: "Через 2 месяца после релиза узнали результаты работы. Обновление навигации и запуск FAQ помогли пользователям чаще решать вопросы самостоятельно. На конверсию в повторный заём также влияли маркетинговые рассылки, акции в сториз и условия скоринга.", text_en: "Two months after the release we learned the results. The updated navigation and the FAQ launch helped users resolve issues on their own more often. Repeat-loan conversion was also affected by marketing mailings, promotions in stories and scoring conditions." },
             { type: "metrics", items: [
-              { value: "+4%", label_ru: "Конверсия в повторный заём в приложении", label_en: "Repeat-loan conversion in the app" },
+              { value: "+4%", label_ru: "Конверсия в повторный заём в приложении", label_en: "Repeat-loan conversion in the app", label_m_ru: "Конверсия в повторный заём", label_m_en: "Repeat-loan conversion" },
               { value: "7%", label_ru: "CTR сториз на главном экране", label_en: "Story CTR on the home screen" },
-              { value: "−10%", label_ru: "Обращений в поддержку (на 1000 активных пользователей)", label_en: "Support requests (per 1,000 active users)" }
+              { value: "−10%", label_ru: "Обращений в поддержку (на 1000 активных пользователей)", label_en: "Support requests (per 1,000 active users)", label_m_ru: "Обращений в поддержку (на 1к клиентов)", label_m_en: "Support requests (per 1K clients)" }
             ] }
           ]
         }

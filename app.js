@@ -124,7 +124,7 @@
     if (b.type === "metrics") {
       return '<div class="metrics">' + b.items.map(function (m) {
         var unit = L(m, "unit");
-        return '<div class="metric"><b>' + arrows(esc(m["value_" + lang] || m.value)) + (unit ? "<small>" + esc(unit) + "</small>" : "") + "</b><span>" + F(L(m, "label")) + "</span></div>";
+        return '<div class="metric"><b>' + arrows(esc(m["value_" + lang] || m.value)) + (unit ? "<small>" + esc(unit) + "</small>" : "") + "</b><span>" + (L(m, "label_m") ? '<i class="dk">' + F(L(m, "label")) + '</i><i class="mb">' + F(L(m, "label_m")) + "</i>" : F(L(m, "label"))) + "</span></div>";
       }).join("") + "</div>";
     }
     return "";
