@@ -117,7 +117,7 @@
         'muted=1&amp;loop=1&amp;playsinline=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
     }
     if (b.type === "links") {
-      return '<div class="links">' + b.items.map(function (m) {
+      return '<div class="links' + (b.items.length < 2 ? " one" : "") + '">' + b.items.map(function (m) {
         return '<a href="' + esc(m.href) + '" target="_blank" rel="noopener"><span>' + esc(typo(L(m, "pre"))) + "</span>" + (ICONS[m.icon] || "") + "<b>" + esc(L(m, "text")) + "</b></a>";
       }).join("") + "</div>";
     }
