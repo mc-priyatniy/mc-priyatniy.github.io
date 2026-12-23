@@ -174,7 +174,8 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
 @media (max-width:800px){.metric .dk{display:none}.metric .mb{display:inline}}
 /* увеличение картинки по клику (десктоп) */
 .zoom{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
-.zoom img{max-width:96vw;max-height:96vh;width:auto;height:auto}
+.zoom{gap:2vw}
+.zoom img{max-width:calc((96vw - (var(--n,1) - 1) * 2vw) / var(--n,1));max-height:96vh;width:auto;height:auto}
 .zoom-x{position:fixed;top:20px;right:var(--pad);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--text);cursor:pointer;padding:0}
 .zoom-x:hover{opacity:.6}
 @media (min-width:801px){.sec-body figure:not(.nz):not(.bl) img{cursor:zoom-in}}

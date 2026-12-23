@@ -241,7 +241,10 @@
     closeBig();
     big = document.createElement("div");
     big.className = "zoom";
-    big.innerHTML = '<button class="zoom-x" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg></button><img src="' + im.currentSrc + '" alt="">';
+    var row = im.closest(".imgs");
+    var list = row ? [].slice.call(row.querySelectorAll("img")) : [im];
+    big.style.setProperty("--n", list.length);
+    big.innerHTML = '<button class="zoom-x" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg></button>' + list.map(function (x) { return '<img src="' + x.currentSrc + '" alt="">'; }).join("");
     big.addEventListener("click", closeBig);
     document.body.appendChild(big);
   });
