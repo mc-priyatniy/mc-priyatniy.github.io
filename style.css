@@ -166,7 +166,14 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   .foot .btn{flex:none;width:100%;text-align:center;padding:14px 12px;font-size:16px}
   figure.dm img[height]{width:75%;height:auto;aspect-ratio:760/1551;display:block;margin:0 auto}
   .sec.nohr{border-top:0;padding-top:0;margin-top:48px}
+  figure.mw img{width:calc(var(--mw) * 1%);display:block;margin:0 auto}
 }
+/* увеличение картинки по клику (десктоп) */
+.zoom{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.zoom img{max-width:96vw;max-height:96vh;width:auto;height:auto}
+.zoom-x{position:fixed;top:20px;right:var(--pad);width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--text);cursor:pointer;padding:0}
+.zoom-x:hover{opacity:.6}
+@media (min-width:801px){.sec-body figure:not(.nz):not(.bl) img{cursor:zoom-in}}
 figure.bl{margin:calc(var(--bt) * -1 * var(--u)) 0 calc(var(--bb) * -1 * var(--u)) calc(var(--bl) * -1 * var(--u))}
 figure picture{display:block}
 /* номера в нумерованных списках такие же жирные, как текст */

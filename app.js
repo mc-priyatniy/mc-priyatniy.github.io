@@ -92,11 +92,12 @@
   function fig(it) {
     var cap = L(it, "caption");
     var dim = it.h ? ' width="' + (it.w || 902) + '" height="' + it.h + '" loading="lazy" decoding="async"' : "";
-    var cls = (it.phone ? " ph" : "") + (it.bleed ? " bl" : "") + (it.src_m ? " dm" : "");
+    var cls = (it.phone ? " ph" : "") + (it.bleed ? " bl" : "") + (it.src_m ? " dm" : "") + (it.mw ? " mw" : "") + (it.nozoom ? " nz" : "");
+    var mw = it.mw ? ";--mw:" + it.mw : "";
     var bl = it.bleed ? ";--bl:" + it.bleed[0] + ";--bt:" + it.bleed[1] + ";--bb:" + it.bleed[2] : "";
     var im = '<img' + (it.shadow ? ' class="shadow"' : "") + dim + ' src="' + src(it.src) + '" alt="">';
     if (it.src_m) im = '<picture><source media="(max-width:800px)" srcset="' + src(it.src_m) + '" width="' + it.dim_m[0] + '" height="' + it.dim_m[1] + '">' + im + "</picture>";
-    return '<figure' + (cls ? ' class="' + cls.trim() + '"' : "") + ' style="--w:' + (it.w || 902) + bl + '">' + (it.scroll ? '<div class="scr">' : "") + im + (it.scroll ? "</div>" : "") +
+    return '<figure' + (cls ? ' class="' + cls.trim() + '"' : "") + ' style="--w:' + (it.w || 902) + bl + mw + '">' + (it.scroll ? '<div class="scr">' : "") + im + (it.scroll ? "</div>" : "") +
       (cap ? "<figcaption>" + F(cap) + "</figcaption>" : "") + "</figure>";
   }
   function block(b) {
@@ -231,6 +232,21 @@
       a.timer = setTimeout(function () { label.textContent = a.dataset.label; }, 2000);
     });
   });
+  /* клик по картинке на десктопе: показать на весь экран */
+  var big = null;
+  function closeBig() { if (big) { big.remove(); big = null; } }
+  app.addEventListener("click", function (e) {
+    var im = e.target.closest(".sec-body figure:not(.nz):not(.bl) img");
+    if (!im || !window.matchMedia("(min-width:801px)").matches) return;
+    closeBig();
+    big = document.createElement("div");
+    big.className = "zoom";
+    big.innerHTML = '<button class="zoom-x" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg></button><img src="' + im.currentSrc + '" alt="">';
+    big.addEventListener("click", closeBig);
+    document.body.appendChild(big);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBig(); });
+  window.addEventListener("popstate", function () { closeBig(); });
   window.addEventListener("popstate", function () { route = location.hash; render(); window.scrollTo(0, 0); });
   render();
 })();
