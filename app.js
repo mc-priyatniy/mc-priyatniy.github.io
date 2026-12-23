@@ -264,8 +264,12 @@
     var shift = 0, bs = document.querySelectorAll(".foot .btn");
     if (show && bs.length && window.matchMedia("(max-width:800px)").matches) {
       var y = Math.min.apply(null, [].map.call(bs, function (x) { return x.getBoundingClientRect().top; }));
+      /* отступ как между последним блоком кейса (например, карточкой) и кнопками */
+      var last = document.querySelector(".sec:last-of-type .sec-body"); last = last && last.lastElementChild;
+      var gap = last ? y - last.getBoundingClientRect().bottom : 16;
+      if (!(gap > 0)) gap = 16;
       var bottomEdge = window.innerHeight - 24;
-      if (y - 16 < bottomEdge) shift = bottomEdge - (y - 16);
+      if (y - gap < bottomEdge) shift = bottomEdge - (y - gap);
     }
     top.style.transform = shift ? "translateY(-" + shift + "px)" : "";
   }
