@@ -258,7 +258,7 @@
   document.body.appendChild(top);
   function topUpdate() {
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
-    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.5;
+    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.2;
     top.classList.toggle("on", show);
   }
   window.addEventListener("scroll", topUpdate, { passive: true });
