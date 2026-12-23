@@ -196,3 +196,7 @@ figure picture{display:block}
 .totop.on{opacity:1;visibility:visible}
 .totop:active{background:var(--bg);color:var(--dark)}
 @media (hover:hover){.totop:hover{background:var(--bg);color:var(--dark)}}
+/* стрелки в кнопках: убираем пустое поле внутри значка, чтобы отступы слева и справа были равны */
+.foot .btn .ar.l{margin-left:-.1375em}
+.foot .btn .ar:not(.l){margin-right:-.092em}
+.foot .btn.ghost{padding-right:15px}
