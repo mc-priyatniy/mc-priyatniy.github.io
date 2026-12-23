@@ -205,3 +205,9 @@ figure picture{display:block}
 
 /* подзаголовок внутри раздела кейса */
 .sec-body h3{font-size:inherit;line-height:inherit;font-weight:600;letter-spacing:inherit}
+
+/* цвет названия кейса */
+.cp h1{color:#BD7C56}
+/* одиночная ссылка в конце раздела: отступ снизу = отступу сверху */
+.sec-body>.links.one:last-child{margin-bottom:calc(-24 * var(--u))}
+@media (max-width:800px){.sec-body>.links.one:last-child{margin-bottom:-12px}}
