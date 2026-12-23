@@ -322,8 +322,8 @@ const SITE = {
     },
 
     {
-      title_ru: "Dbrain Anti-Fraud — сервис автоматизированной проверки документов",
-      title_en: "Dbrain Anti-Fraud — an automated document verification service",
+      title_ru: "Создание сервиса автоматизированной проверки документов, Dbrain AntiFraud",
+      title_en: "Building an automated document verification service, Dbrain AntiFraud",
       year: "2025",
       cover: "cover-docs.png",
       images: ["cover-docs.png"],
@@ -334,8 +334,14 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Dbrain — это B2B-платформа на базе ИИ, которая распознает и обрабатывает документы для банков, страховых и МФО. Одно из направлений продукта — модуль Anti-Fraud. Он не просто вытаскивает текст из сканов, а ищет подделки, несоответствия и признаки мошенничества.",
-              "text_en": "Dbrain is an AI-based B2B platform that recognises and processes documents for banks, insurers and microfinance companies. One of the product’s areas is the Anti-Fraud module. It doesn’t just extract text from scans, it looks for forgeries, inconsistencies and signs of fraud."
+              "text_ru": "Dbrain — это B2B-платформа на базе ИИ, которая распознаёт и обрабатывает документы для банков, страховых и МФО. Одно из направлений продукта — модуль AntiFraud. Он не просто вытаскивает текст из сканов, а ищет подделки, несоответствия и признаки мошенничества.",
+              "text_en": "Dbrain is an AI-based B2B platform that recognises and processes documents for banks, insurers and microfinance companies. One of the product’s areas is the AntiFraud module. It doesn’t just extract text from scans, it looks for forgeries, inconsistencies and signs of fraud."
+            },
+            {
+              "type": "img",
+              "src": "dbrain-01.jpg",
+              "w": 902,
+              "h": 502
             }
           ]
         },
@@ -345,13 +351,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Каждый день финансовые компании сталкиваются с попытками обмана: чужими паспортами, фотошопом в датах, нечитаемыми фото. ИИ помогает находить такие вещи в разы быстрее человека, но здесь возникает новая проблема — доверие и интерпретация. Оператору нужно не просто увидеть вердикт «Подделка», а понять, почему система так решила.",
-              "text_en": "Every day, financial companies face attempts at fraud: other people’s passports, Photoshopped dates, unreadable photos. AI helps find such things many times faster than a human, but a new problem appears here: trust and interpretation. An operator doesn’t just need to see the verdict “Forgery”, they need to understand why the system decided so."
-            },
-            {
-              "type": "text",
-              "text_ru": "И вторая боль — рутина. Сотрудник проверяет сотни документов в день. Интерфейс должен помогать ему быстро принимать решения, а не превращаться в перегруженный пульт управления самолетом.",
-              "text_en": "The second pain is routine. An employee checks hundreds of documents a day. The interface should help them make decisions quickly, not turn into an overloaded aircraft control panel."
+              "text_ru": "Каждый день финансовые компании сталкиваются с попытками обмана: чужими паспортами, фотошопом в датах, нечитаемыми фото. ИИ помогает находить такие вещи в разы быстрее человека, но оператору нужно не просто увидеть вердикт «Подделка», а понять, почему система так решила. А ещё интерфейс должен помогать быстро принимать решения и не превращаться в пульт управления самолётом.",
+              "text_en": "Every day, financial companies face attempts at fraud: other people’s passports, Photoshopped dates, unreadable photos. AI helps find such things many times faster than a human, but the operator doesn’t just need to see the verdict “Forgery”, they need to understand why the system decided so. On top of that, the interface should help make decisions quickly and not turn into an aircraft control panel."
             }
           ]
         },
@@ -361,8 +362,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Спроектировать интерфейс модуля Anti-Fraud, где человек и ИИ работают в связке. Главный челлендж — найти баланс: оставить интерфейс быстрым и легким для потоковой работы, но при этом дать оператору всю фактуру для осознанного решения.",
-              "text_en": "Design the interface of the Anti-Fraud module, where a human and AI work together. The main challenge was to find a balance: keep the interface fast and light for high-volume work, while still giving the operator all the evidence needed to make an informed decision."
+              "text_ru": "Спроектировать интерфейс модуля AntiFraud, где человек и ИИ работают в связке. Сложность была в поиске баланса. Интерфейс должен быть быстрым и простым для потоковой работы, но при этом давать оператору контекст для осознанного решения.",
+              "text_en": "Design the interface of the AntiFraud module, where a human and AI work together. The difficulty was in finding a balance. The interface had to be fast and simple for high-volume work, while still giving the operator the context to make an informed decision."
             }
           ]
         },
@@ -371,198 +372,73 @@ const SITE = {
           "title_en": "How it works",
           "blocks": [
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "h",
-                  "text_ru": "Загрузка и распознавание в один шаг",
-                  "text_en": "Upload and recognition in one step"
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Так как документы загружают по сто раз на дню, я сделал это максимально гибким: файл можно выбрать на компьютере, перетащить мышкой или просто вставить из буфера обмена.",
-                  "text_en": "Since documents are uploaded a hundred times a day, I made this as flexible as possible: a file can be chosen on the computer, dragged with the mouse or simply pasted from the clipboard."
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Мы объединили загрузку и распознавание в один экран. Оператору не нужно следить за техническими этапами — он сразу видит свой документ и живой прогресс проверки. Как только ИИ закончил анализ, интерфейс сам открывает результаты без лишних кликов.",
-                  "text_en": "We combined upload and recognition on a single screen. The operator doesn’t have to follow technical stages: they immediately see their document and the live progress of the check. As soon as the AI finishes the analysis, the interface opens the results by itself, with no extra clicks."
-                }
-              ]
+              "type": "text",
+              "text_ru": "Так как документы загружают помногу раз в день, я сделал загрузку и распознавание в один шаг: файл можно выбрать в проводнике, перетащить мышкой или вставить из буфера. Оператору не нужно следить за техническими этапами, он сразу видит документ и живой прогресс проверки. Как только анализ закончен, интерфейс сам открывает результат.",
+              "text_en": "Since documents are uploaded many times a day, I made upload and recognition a single step: a file can be picked in the file explorer, dragged with the mouse or pasted from the clipboard. The operator doesn’t have to follow technical stages, they immediately see the document and the live progress of the check. As soon as the analysis is finished, the interface opens the result by itself."
             },
             {
               "type": "video",
               "id": "1059333195"
             },
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "h",
-                  "text_ru": "Рабочее пространство без перегруза",
-                  "text_en": "A workspace without overload"
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Экран поделен на две логичные части: слева — скан документа с удобным зумом, справа — панель с выводами системы.",
-                  "text_en": "The screen is split into two logical parts: on the left, the document scan with convenient zoom, on the right, a panel with the system’s findings."
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Вся информация работает по принципу «от общего к частному». Сначала оператор видит главный статус, а если есть вопросы — раскрывает нужные блоки и идет в детали, никуда не уходя с экрана.",
-                  "text_en": "All information follows the “from general to specific” principle. First the operator sees the main status, and if they have questions, they expand the blocks they need and go into the details without leaving the screen."
-                }
-              ]
+              "type": "text",
+              "text_ru": "Экран поделен на две части: слева — скан документа с зумом, справа — панель с выводами системы. Вся информация работает по принципу «от общего к частному». Сначала оператор видит главный статус, а если есть вопросы, то раскрывает нужные блоки и идёт смотреть детали.",
+              "text_en": "The screen is split into two parts: on the left, the document scan with zoom, on the right, a panel with the system’s findings. All information follows the “from general to specific” principle. First the operator sees the main status, and if they have questions, they expand the blocks they need and go look at the details."
             },
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "h",
-                  "text_ru": "Два уровня проверки",
-                  "text_en": "Two levels of verification"
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Под капотом у сервиса восемь критериев, которые я разбил на две понятные группы:",
-                  "text_en": "Under the hood, the service has eight criteria, which I split into two clear groups:"
-                },
-                {
-                  "type": "list",
-                  "items_ru": [
-                    "**Нейросетевые** — тип документа, качество и источник фото, признаки фотошопа.",
-                    "**Алгоритмические** — метаданные файла, согласованность данных и проверка подлинности."
-                  ],
-                  "items_en": [
-                    "**Neural network checks:** document type, photo quality and source, signs of Photoshop.",
-                    "**Algorithmic checks:** file metadata, data consistency and authenticity verification."
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Каждый критерий — это раскрывающийся блок. Цветовая индикация работает как светофор: взгляд сам цепляется за проблемные места.",
-                  "text_en": "Each criterion is an expandable block. The colour coding works like a traffic light: the eye is drawn to the problem areas by itself."
-                }
-              ]
+              "type": "text",
+              "text_ru": "Всего у сервиса восемь критериев, которые я разбил на две группы: нейросетевые (тип документа, качество и источник фото, признаки фотошопа) и алгоритмические (метаданные файла, согласованность данных и проверка подлинности). Каждый критерий можно раскрыть, а взгляд сам цепляется за проблемные места за счёт цветовой индикации.",
+              "text_en": "In total, the service has eight criteria, which I split into two groups: neural network checks (document type, photo quality and source, signs of Photoshop) and algorithmic checks (file metadata, data consistency and authenticity verification). Each criterion can be expanded, and the eye is drawn to problem areas by itself thanks to colour coding."
             },
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "h",
-                  "text_ru": "Пять состояний вместо простого «Да / Нет»",
-                  "text_en": "Five states instead of a simple “Yes / No”"
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Критически важно было разделить реальное мошенничество и ситуации, когда ИИ просто не хватило данных (например, фото размыто). Поэтому я проработал пять статусов:",
-                  "text_en": "It was critically important to separate real fraud from situations where the AI simply didn’t have enough data (for example, the photo is blurry). So I designed five statuses:"
-                },
-                {
-                  "type": "nlist",
-                  "items_ru": [
-                    "Документ подлинный.",
-                    "Есть сомнения.",
-                    "Обнаружена подделка.",
-                    "Плохое качество (проверка невозможна).",
-                    "Неподходящий документ."
-                  ],
-                  "items_en": [
-                    "The document is genuine.",
-                    "There are doubts.",
-                    "A forgery was detected.",
-                    "Poor quality (verification is impossible).",
-                    "Unsuitable document."
-                  ]
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Если система находит проблему, в самом верху панели появляется короткое саммари — сразу понятно, на что смотреть.",
-                  "text_en": "If the system finds a problem, a short summary appears at the very top of the panel, so it’s immediately clear what to look at."
-                }
-              ]
+              "type": "text",
+              "text_ru": "Важно было разделить реальное мошенничество и ситуации, когда алгоритму просто не хватило данных (фото размыто), поэтому я проработал пять статусов: документ подлинный, есть сомнения, обнаружена подделка, плохое качество (проверка невозможна), неподходящий документ. Если система находит проблему, вверху появляется саммари — сразу понятно, на что смотреть.",
+              "text_en": "It was important to separate real fraud from situations where the algorithm simply didn’t have enough data (the photo is blurry), so I designed five statuses: the document is genuine, there are doubts, a forgery was detected, poor quality (verification is impossible), unsuitable document. If the system finds a problem, a summary appears at the top, so it’s immediately clear what to look at."
             },
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "h",
-                  "text_ru": "Подсветка проблем прямо на документе",
-                  "text_en": "Highlighting problems right on the document"
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Если нейросеть заметила цифровое вмешательство, оператор может в один клик подсветить подозрительную зону прямо на скане, приблизить ее и оценить своими глазами. Больше не нужно играть в «найди 10 отличий» и выискивать кривой шрифт вручную.",
-                  "text_en": "If the neural network notices digital tampering, the operator can highlight the suspicious area right on the scan in one click, zoom in and judge it with their own eyes. There’s no need to play “spot 10 differences” and hunt for a crooked font by hand anymore."
-                }
-              ]
+              "type": "text",
+              "text_ru": "Если нейросеть заметила цифровое вмешательство, оператор может в один клик подсветить подозрительную зону прямо на скане, приблизить её и оценить глазами.",
+              "text_en": "If the neural network notices digital tampering, the operator can highlight the suspicious area right on the scan in one click, zoom in and judge it by eye."
             },
             {
               "type": "video",
               "id": "1059333220"
             },
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "h",
-                  "text_ru": "Объясняем, как думает ИИ",
-                  "text_en": "Explaining how the AI thinks"
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Мало сказать «здесь что-то не так» — нужно объяснить логику. Для этого я добавил контекстные подсказки прямо рядом с критериями. Они не захламляют экран, но по запросу простым языком расшифровывают, что именно нашла система и как работает проверка.",
-                  "text_en": "It’s not enough to say “something is wrong here”; the logic has to be explained. For this I added contextual tooltips right next to the criteria. They don’t clutter the screen, but on request they explain in plain language what exactly the system found and how the check works."
-                }
-              ]
+              "type": "text",
+              "text_ru": "Добавил контекстные подсказки рядом с критериями, которые простым языком говорят, что именно нашла система и как отработала проверка.",
+              "text_en": "I added contextual tooltips next to the criteria that say in plain language what exactly the system found and how the check worked."
             },
             {
               "type": "video",
               "id": "1059333250"
             },
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "h",
-                  "text_ru": "Осознанное решение вместо слепых кликов",
-                  "text_en": "An informed decision instead of blind clicks"
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Не всегда нужно сокращать путь пользователя. На этапе загрузки мы убрали лишние клики, а вот на этапе вердикта намеренно добавили легкое «трение». Кнопки «Подтвердить» и «Отклонить» стоят в самом конце списка критериев — это подталкивает оператора пробежаться глазами по фактам, прежде чем нажать на кнопку.",
-                  "text_en": "The user’s path doesn’t always need to be shortened. At the upload stage we removed unnecessary clicks, but at the verdict stage we deliberately added a little “friction”. The “Confirm” and “Reject” buttons are at the very end of the list of criteria, which nudges the operator to run their eyes over the facts before pressing a button."
-                },
-                {
-                  "type": "text",
-                  "text_ru": "После вердикта система фиксирует результат и сразу возвращает к загрузке следующего документа. Получается бесшовный рабочий цикл.",
-                  "text_en": "After the verdict, the system records the result and immediately returns to uploading the next document. The result is a seamless work cycle."
-                }
-              ]
+              "type": "text",
+              "text_ru": "Не всегда нужно сокращать путь пользователя. На этапе загрузки мы убрали лишние клики, а вот на этапе вердикта намеренно добавили лёгкое «трение». Кнопки «Подтвердить» и «Отклонить» стоят в самом конце списка критериев — это подталкивает оператора пробежаться глазами по фактам, прежде чем нажать на кнопку. После вердикта система фиксирует результат и сразу возвращает к загрузке следующего документа.",
+              "text_en": "The user’s path doesn’t always need to be shortened. At the upload stage we removed unnecessary clicks, but at the verdict stage we deliberately added a little “friction”. The “Confirm” and “Reject” buttons are at the very end of the list of criteria, which nudges the operator to run their eyes over the facts before pressing a button. After the verdict, the system records the result and immediately returns to uploading the next document."
             },
             {
-              "type": "stack",
-              "items": [
-                {
-                  "type": "h",
-                  "text_ru": "Интерактивный онбординг в бою",
-                  "text_en": "Interactive onboarding in action"
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Параметров много, и сходу в них можно потеряться. Вместо того чтобы отправлять новичков читать скучный мануал в PDF, я встроил интерактивное обучение прямо в первую проверку документа.",
-                  "text_en": "There are many parameters, and it’s easy to get lost in them at first. Instead of sending newcomers to read a boring PDF manual, I built interactive training right into the first document check."
-                },
-                {
-                  "type": "text",
-                  "text_ru": "Интерфейс подсвечивает нужные блоки на экране и по шагам объясняет, куда смотреть. Онбординг можно листать, закрыть раньше времени или запустить заново в любой момент, если нужно что-то вспомнить.",
-                  "text_en": "The interface highlights the right blocks on the screen and explains step by step where to look. The onboarding can be paged through, closed early or restarted at any moment if you need to recall something."
-                }
-              ]
+              "type": "text",
+              "text_ru": "Параметров много, поэтому решили сделать онбординг при первой проверке документа. Интерфейс подсвечивает нужные блоки на экране и по шагам объясняет, куда смотреть.",
+              "text_en": "There are many parameters, so we decided to add onboarding for the first document check. The interface highlights the right blocks on the screen and explains step by step where to look."
             },
             {
               "type": "video",
               "id": "1059333268"
+            },
+            {
+              "type": "links",
+              "items": [
+                {
+                  "href": "https://www.behance.net/gallery/219929249/Passport-Recognition-Service-Interface",
+                  "icon": "behance",
+                  "pre_ru": "Кейс на",
+                  "pre_en": "Case study on",
+                  "text_ru": "Бехансе",
+                  "text_en": "Behance"
+                }
+              ]
             }
           ]
         },
@@ -572,8 +448,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "У нас получился понятный рабочий инструмент, который переводит сложные выводы нейросетей на человеческий язык и помогает операторам работать быстрее без потери качества.",
-              "text_en": "We ended up with a clear working tool that translates the complex findings of neural networks into human language and helps operators work faster without losing quality."
+              "text_ru": "У нас получился понятный рабочий инструмент, который переводит сложные выводы нейросетей на человеческий язык и помогает операторам работать быстрее.",
+              "text_en": "We ended up with a clear working tool that translates the complex findings of neural networks into human language and helps operators work faster."
             },
             {
               "type": "stack",
@@ -586,18 +462,18 @@ const SITE = {
                 {
                   "type": "nlist",
                   "items_ru": [
-                    "Спроектировал весь путь пользователя — от загрузки скана до финального вердикта.",
-                    "Проработал сложную логику статусов, визуализацию ошибок на документе и систему подсказок.",
-                    "Сделал интерактивный онбординг, чтобы новые сотрудники быстрее вливались в работу.",
-                    "Передал проект в разработку — архитектура интерфейса заложила фундамент для дальнейшего развития модуля.",
-                    "Собрал презентацию для команды продаж — сейлзы активно использовали этот проект и мои визуалы на встречах с потенциальными клиентами, чтобы наглядно показать, как работает наш Anti-Fraud."
+                    "Спроектировал весь путь от загрузки скана до финального вердикта.",
+                    "Проработал логику статусов, визуализацию ошибок на документе и систему подсказок.",
+                    "Сделал онбординг, чтобы сотрудники быстрее вливались в работу.",
+                    "Передал в разработку, а логика интерфейса заложила фундамент для дальнейшего развития модуля.",
+                    "Собрал презентацию для команды продаж, чтобы сейлзы использовали этот проект на встречах с потенциальными клиентами."
                   ],
                   "items_en": [
-                    "Designed the whole user journey, from uploading a scan to the final verdict.",
-                    "Worked out the complex logic of statuses, the visualisation of errors on the document and the tooltip system.",
-                    "Built interactive onboarding so that new employees get up to speed faster.",
-                    "Handed the project over to development: the interface architecture laid the foundation for the module’s further development.",
-                    "Put together a presentation for the sales team: the salespeople actively used this project and my visuals in meetings with potential clients to show clearly how our Anti-Fraud works."
+                    "Designed the whole journey from uploading a scan to the final verdict.",
+                    "Worked out the status logic, the visualisation of errors on the document and the tooltip system.",
+                    "Built onboarding so that employees get up to speed faster.",
+                    "Handed it over to development, and the interface logic laid the foundation for the module’s further development.",
+                    "Put together a presentation for the sales team so that salespeople could use this project in meetings with potential clients."
                   ]
                 }
               ]
