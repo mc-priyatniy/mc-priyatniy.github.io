@@ -109,6 +109,7 @@
         (L(b, "text") ? "<p>" + F(L(b, "text")) + "</p>" : "") +
         (L(b, "items") ? "<ul>" + items(L(b, "items")) + "</ul>" : "") + "</div>";
     }
+    if (b.type === "h") return "<h3>" + F(L(b, "text")) + "</h3>";
     if (b.type === "img") return fig(b);
     if (b.type === "stack") return '<div class="stack">' + b.items.map(block).join("") + "</div>";
     if (b.type === "video") {

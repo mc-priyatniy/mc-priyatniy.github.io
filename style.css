@@ -140,7 +140,7 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
 .sec-body a.tl:hover{text-decoration:underline;text-underline-offset:.15em}
 /* группа блоков с отступом 24 (например, текст + картинка + текст) */
 .stack{display:flex;flex-direction:column;align-items:stretch;gap:calc(24 * var(--u));min-width:0;max-width:100%}
-.stack>p{max-width:calc(902 * var(--u))}
+.stack>p,.stack>ul,.stack>ol,.stack>h3{max-width:calc(902 * var(--u))}
 /* видео Vimeo: ширина как у текста (902) */
 .vid{width:min(100%,calc(902 * var(--u)));aspect-ratio:16/9;background:var(--card)}
 .vid iframe{display:block;width:100%;height:100%;border:0}
@@ -200,3 +200,6 @@ figure picture{display:block}
 .foot .btn .ar.l{margin-left:-.1375em}
 .foot .btn .ar:not(.l){margin-right:-.092em}
 @media (min-width:801px){.foot .btn{width:220px;padding:10px 0;text-align:center}}
+
+/* подзаголовок внутри раздела кейса */
+.sec-body h3{font-size:inherit;line-height:inherit;font-weight:600;letter-spacing:inherit}
