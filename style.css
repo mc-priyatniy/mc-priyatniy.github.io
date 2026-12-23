@@ -153,7 +153,7 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
 .links a:hover b{text-decoration:underline;text-underline-offset:.15em}
 /* кнопки внизу кейса */
 .foot{display:flex}
-.pair{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+.pair{display:flex;gap:12px}
 .pair .btn{text-align:center}
 .btn.ghost{background:transparent;color:var(--dark)}
 .btn.ghost:hover{background:var(--dark);color:var(--bg)}
@@ -199,4 +199,4 @@ figure picture{display:block}
 /* стрелки в кнопках: убираем пустое поле внутри значка, чтобы отступы слева и справа были равны */
 .foot .btn .ar.l{margin-left:-.1375em}
 .foot .btn .ar:not(.l){margin-right:-.092em}
-.foot .btn.ghost{padding-right:15px}
+@media (min-width:801px){.foot .btn{width:220px;padding:10px 0;text-align:center}}
