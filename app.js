@@ -250,6 +250,20 @@
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBig(); });
   window.addEventListener("popstate", function () { closeBig(); });
+  /* кнопка «наверх» на страницах кейсов: появляется после половины страницы */
+  var top = document.createElement("button");
+  top.className = "totop"; top.type = "button"; top.setAttribute("aria-label", "Наверх / Back to top");
+  top.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V4M5 11l7-7 7 7"/></svg>';
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  document.body.appendChild(top);
+  function topUpdate() {
+    var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
+    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.5;
+    top.classList.toggle("on", show);
+  }
+  window.addEventListener("scroll", topUpdate, { passive: true });
+  window.addEventListener("hashchange", topUpdate);
+  window.addEventListener("resize", topUpdate);
   window.addEventListener("popstate", function () { route = location.hash; render(); window.scrollTo(0, 0); });
   render();
 })();
