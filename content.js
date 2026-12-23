@@ -203,11 +203,11 @@ const SITE = {
           blocks: [
             { type: "text", text_ru: "ВебЗайм — финтех-сервис онлайн-кредитования, работающий на рынке более 10 лет. Компания обслуживает около 4 млн активных клиентов, среди которых жители крупных городов России и граждане стран СНГ.", text_en: "WebZaim is a fintech online lending service that has been on the market for more than 10 years. The company serves about 4 million active customers, including residents of Russia’s major cities and citizens of CIS countries." },
             { type: "text", text_ru: "Мобильное приложение — основной канал взаимодействия клиентов с сервисом. Через него пользователи оформляют и погашают займы, управляют платежами, продлевают срок займа, работают с персональными данными.", text_en: "The mobile app is the main channel through which customers interact with the service. Through it, users apply for and repay loans, manage payments, extend loan terms and work with their personal data." },
-            { type: "img", src: "mfo-01.png", w: 899, h: 528 }
+            { type: "img", src: "mfo-01.png", w: 899, h: 528, src_m: "mfo-01m.png", dim_m: [378, 771] }
           ]
         },
         {
-          title_ru: "Проблема", title_en: "Problem",
+          title_ru: "Проблема", title_en: "Problem", nohr: true,
           blocks: [
             { type: "text", text_ru: "Приложение вышло на рынок 8 лет назад и требовало комплексного пересмотра. Сценарии были перегружены действиями и сложными формулировками, отдельные процессы требовали упрощения, а функциональность приложения — расширения.", text_en: "The app launched 8 years ago and needed a comprehensive rethink. Its flows were overloaded with actions and complicated wording, some processes needed simplifying, and the functionality needed to be extended." },
             { type: "text", text_ru: "Надо было пересмотреть логику взаимодействия с продуктом: оптимизировать сценарии, упростить коммуникацию с пользователем, сделать интерфейс более последовательным и интуитивно понятным.", text_en: "We had to rethink how people interact with the product: optimise the flows, simplify communication with the user and make the interface more consistent and intuitive." }
@@ -257,12 +257,12 @@ const SITE = {
             { type: "img", src: "mfo-10.png", w: 292, h: 595, phone: true },
             { type: "stack", items: [
               { type: "text", text_ru: "После отправки заявки система её какое-то время рассматривает.", text_en: "After the application is submitted, the system reviews it for a while." },
-              { type: "img", src: "mfo-11.png", w: 262, h: 49 },
+              { type: "img", src: "mfo-11.png", w: 310, h: 97, bleed: [24, 16, 32] },
               { type: "text", text_ru: "Если всё в порядке и заём одобрен, то деньги переводятся на банковскую карту, добавленную на этапе оформления,...", text_en: "If everything is fine and the loan is approved, the money is transferred to the bank card added during the application,..." }
             ] },
             { type: "video", id: "1203274276" },
             { type: "text", text_ru: "...а клиент попадает на главный экран, где есть вся инфа о займе, сроке погашения, графике платежей, виден объём допуслуг, история займов, доступны необходимые документы. С этого момента меняется основная задача пользователя: теперь ему важно не получить деньги, а контролировать задолженность и своевременно её погасить.", text_en: "...and the customer lands on the home screen, which has all the information about the loan, the repayment date and the payment schedule, shows the volume of additional services and the loan history, and gives access to the necessary documents. From this moment the user’s main task changes: now what matters is not getting the money but keeping track of the debt and repaying it on time." },
-            { type: "img", src: "mfo-12.png", w: 902, h: 486 },
+            { type: "img", src: "mfo-12.png", w: 292, h: 595, phone: true },
             { type: "text", text_ru: "Когда подходит срок погашения, система рассказывает, как продлить заём.", text_en: "When the repayment date approaches, the system explains how to extend the loan." },
             { type: "video", id: "1203274809" },
             { type: "text", text_ru: "Заявка может долго рассматриваться, могут быть запрошены дополнительные документы перед выдачей, наконец, она может быть не одобрена. На этапе выдачи может подключаться сценарий долимитирования, после выдачи при неуплате или длительной просрочке долг клиента могут продать, а при своевременном погашении могут возникнуть ошибки при списании средств или подтверждении платежа, платёж может не пройти или поступить с задержкой.", text_en: "An application can be under review for a long time, additional documents may be requested before issuing, and finally it may be rejected. At the issuing stage a limit-increase scenario may kick in; after issuing, in case of non-payment or a long delay the customer’s debt may be sold, and with timely repayment there may be errors when charging funds or confirming a payment, or a payment may fail or arrive with a delay." },
@@ -281,16 +281,13 @@ const SITE = {
             { type: "text", text_ru: "В «Ещё» живут история займов, документы, акции, новости, контакты и настройки. Есть возможность оценить приложение, дать обратную связь.", text_en: "“More” holds the loan history, documents, promotions, news, contacts and settings. You can rate the app and leave feedback." },
             { type: "img", src: "mfo-19.png", w: 902, h: 581 },
             { type: "video", id: "1203278164" },
-            { type: "text", text_ru: "Также был разработан редизайн десктопной версии сервиса и адаптивная мобильная веб-версия. Необходимо было привести интерфейс к единой визуальной системе, упростить навигацию и сделать взаимодействие с основными функциями более понятным и последовательным. Для этого пересмотрели сетку и структуру страниц, обновили блоки и меню, типографику, цветовую палитру и набор иконок. Особое внимание уделили текстам и иерархии информации: важные действия и данные стали заметнее, а расположение элементов — логичнее. Это должно облегчить пользователям поиск нужных функций и работу с сервисом на разных устройствах. На данный момент макеты переданы в разработку.", text_en: "We also redesigned the desktop version of the service and built an adaptive mobile web version. The interface had to be brought into a single visual system, the navigation simplified and interaction with the main functions made clearer and more consistent. To do this we revisited the grid and page structure, and updated the blocks and menu, typography, colour palette and icon set. We paid special attention to the copy and the information hierarchy: important actions and data became more noticeable, and the layout of elements more logical. This should make it easier for users to find the functions they need and to use the service on different devices. The designs have now been handed over to development." },
+            { type: "text", text_ru: "Также был разработан редизайн десктопной версии сервиса и адаптивная мобильная веб-версия. Необходимо было привести интерфейс к единой визуальной системе, упростить навигацию и сделать взаимодействие с основными функциями более понятным и последовательным. Для этого пересмотрели сетку и структуру страниц, обновили блоки и меню, типографику, цветовую палитру и набор иконок. Особое внимание уделили текстам и иерархии информации: важные действия и данные стали заметнее, а расположение элементов — логичнее. На данный момент макеты переданы в разработку.", text_en: "We also redesigned the desktop version of the service and built an adaptive mobile web version. The interface had to be brought into a single visual system, the navigation simplified and interaction with the main functions made clearer and more consistent. To do this we revisited the grid and page structure, and updated the blocks and menu, typography, colour palette and icon set. We paid special attention to the copy and the information hierarchy: important actions and data became more noticeable, and the layout of elements more logical. The designs have now been handed over to development." },
             { type: "img", src: "mfo-20.png", w: 902, h: 560 },
-            { type: "stack", items: [
-              { type: "img", src: "mfo-21.png", w: 902, h: 554 },
-              { type: "img", src: "mfo-22.png", w: 902, h: 496 }
-            ] },
             { type: "links", items: [
               { href: "https://www.behance.net/zahariy_p", icon: "behance", pre_ru: "Больше картинок на", pre_en: "More images on", text_ru: "Бехансе", text_en: "Behance" },
               { href: "https://www.figma.com/design/Xz7THXVnU997oJSI0FFGaV/WZ_mob_app--Zakhar-?node-id=0-1&t=xeK8e3JoxU0Z4dqs-1", icon: "figma", pre_ru: "Больше экранов в", pre_en: "More screens in", text_ru: "Фигме", text_en: "Figma" }
-            ] }
+            ] },
+            { type: "img", src: "mfo-21.png", w: 902, h: 554 }
           ]
         },
         {

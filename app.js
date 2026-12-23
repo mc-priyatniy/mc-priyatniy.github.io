@@ -92,7 +92,11 @@
   function fig(it) {
     var cap = L(it, "caption");
     var dim = it.h ? ' width="' + (it.w || 902) + '" height="' + it.h + '" loading="lazy" decoding="async"' : "";
-    return '<figure' + (it.phone ? ' class="ph"' : "") + ' style="--w:' + (it.w || 902) + '">' + (it.scroll ? '<div class="scr">' : "") + '<img' + (it.shadow ? ' class="shadow"' : "") + dim + ' src="' + src(it.src) + '" alt="">' + (it.scroll ? "</div>" : "") +
+    var cls = (it.phone ? " ph" : "") + (it.bleed ? " bl" : "") + (it.src_m ? " dm" : "");
+    var bl = it.bleed ? ";--bl:" + it.bleed[0] + ";--bt:" + it.bleed[1] + ";--bb:" + it.bleed[2] : "";
+    var im = '<img' + (it.shadow ? ' class="shadow"' : "") + dim + ' src="' + src(it.src) + '" alt="">';
+    if (it.src_m) im = '<picture><source media="(max-width:800px)" srcset="' + src(it.src_m) + '" width="' + it.dim_m[0] + '" height="' + it.dim_m[1] + '">' + im + "</picture>";
+    return '<figure' + (cls ? ' class="' + cls.trim() + '"' : "") + ' style="--w:' + (it.w || 902) + bl + '">' + (it.scroll ? '<div class="scr">' : "") + im + (it.scroll ? "</div>" : "") +
       (cap ? "<figcaption>" + F(cap) + "</figcaption>" : "") + "</figure>";
   }
   function block(b) {
@@ -133,7 +137,7 @@
   function sectionsPage(c, i) {
     return header() + '<main class="cp"><div class="cp-title"><h1>' + t(c, "title") + '</h1><span class="year">' + esc(c.year) + "</span></div>" +
       c.sections.map(function (s) {
-        return '<section class="sec' + (s.wide ? " wide" : "") + '"><h2>' + esc(L(s, "title")) + '</h2><div class="sec-body">' + s.blocks.map(block).join("") + "</div></section>";
+        return '<section class="sec' + (s.wide ? " wide" : "") + (s.nohr ? " nohr" : "") + '"><h2>' + esc(L(s, "title")) + '</h2><div class="sec-body">' + s.blocks.map(block).join("") + "</div></section>";
       }).join("") + "</main>" + pager(i);
   }
   function casePage(i) {
