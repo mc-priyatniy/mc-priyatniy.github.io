@@ -260,6 +260,14 @@
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
     var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.2;
     top.classList.toggle("on", show);
+    /* не заезжать на кнопки «Следующий/Предыдущий кейс»: останавливаться над ними */
+    var shift = 0, bs = document.querySelectorAll(".foot .btn");
+    if (show && bs.length) {
+      var y = Math.min.apply(null, [].map.call(bs, function (x) { return x.getBoundingClientRect().top; }));
+      var bottomEdge = window.innerHeight - 24;
+      if (y - 16 < bottomEdge) shift = bottomEdge - (y - 16);
+    }
+    top.style.transform = shift ? "translateY(-" + shift + "px)" : "";
   }
   window.addEventListener("scroll", topUpdate, { passive: true });
   window.addEventListener("hashchange", topUpdate);
