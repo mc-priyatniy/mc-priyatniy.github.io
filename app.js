@@ -262,7 +262,7 @@
     top.classList.toggle("on", show);
     /* не заезжать на кнопки «Следующий/Предыдущий кейс»: останавливаться над ними */
     var shift = 0, bs = document.querySelectorAll(".foot .btn");
-    if (show && bs.length) {
+    if (show && bs.length && window.matchMedia("(max-width:800px)").matches) {
       var y = Math.min.apply(null, [].map.call(bs, function (x) { return x.getBoundingClientRect().top; }));
       var bottomEdge = window.innerHeight - 24;
       if (y - 16 < bottomEdge) shift = bottomEdge - (y - 16);
