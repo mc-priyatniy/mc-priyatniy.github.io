@@ -132,8 +132,8 @@
   // кнопки внизу: «Предыдущий кейс» (кроме самого первого) и «Следующий кейс»
   function pager(i) {
     var next = (i + 1) % SITE.cases.length;
-    return '<footer class="foot">' + (i > 0 ? '<a class="btn ghost" href="#case-' + i + '">' + arrows(UI[lang].prev) + "</a>" : "") +
-      '<a class="btn" href="#case-' + (next + 1) + '">' + arrows(UI[lang].next) + "</a></footer>";
+    return '<footer class="foot"><div class="pair">' + (i > 0 ? '<a class="btn ghost" href="#case-' + i + '">' + arrows(UI[lang].prev) + "</a>" : "") +
+      '<a class="btn" href="#case-' + (next + 1) + '">' + arrows(UI[lang].next) + "</a></div></footer>";
   }
   function sectionsPage(c, i) {
     return header() + '<main class="cp"><div class="cp-title"><h1>' + t(c, "title") + '</h1><span class="year">' + esc(c.year) + "</span></div>" +

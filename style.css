@@ -152,7 +152,9 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
 .links b{font-weight:600;color:var(--link)}
 .links a:hover b{text-decoration:underline;text-underline-offset:.15em}
 /* кнопки внизу кейса */
-.foot{display:flex;flex-wrap:wrap;gap:12px}
+.foot{display:flex}
+.pair{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
+.pair .btn{text-align:center}
 .btn.ghost{background:transparent;color:var(--dark)}
 .btn.ghost:hover{background:var(--dark);color:var(--bg)}
 @media (max-width:800px){
@@ -162,7 +164,8 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   .links a+a{border-left:0;padding-left:0}
   .links .ico{width:20px;height:20px}
   figure.ph img[height]{width:calc(var(--w) / 608 * 100%)}
-  .foot{flex-direction:column-reverse;flex-wrap:nowrap;gap:12px}
+  .foot{display:block}
+  .pair{display:flex;flex-direction:column-reverse;gap:12px}
   .foot .btn{flex:none;width:100%;text-align:center;padding:14px 12px;font-size:16px}
   figure.dm img[height]{width:75%;height:auto;aspect-ratio:760/1551;display:block;margin:0 auto}
   .sec.nohr{border-top:0;padding-top:0;margin-top:48px}
