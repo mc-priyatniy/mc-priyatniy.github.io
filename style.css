@@ -164,7 +164,7 @@ figcaption{margin-top:calc(16 * var(--u));font-size:var(--cap);font-weight:300;l
   figure.ph img[height]{width:calc(var(--w) / 608 * 100%)}
   .foot{flex-direction:column-reverse;flex-wrap:nowrap;gap:12px}
   .foot .btn{flex:none;width:100%;text-align:center;padding:14px 12px;font-size:16px}
-  figure.dm img[height]{width:100%;height:auto;aspect-ratio:378/771;display:block;margin:0 auto}
+  figure.dm img[height]{width:75%;height:auto;aspect-ratio:760/1551;display:block;margin:0 auto}
   .sec.nohr{border-top:0;padding-top:0;margin-top:48px}
 }
 figure.bl{margin:calc(var(--bt) * -1 * var(--u)) 0 calc(var(--bb) * -1 * var(--u)) calc(var(--bl) * -1 * var(--u))}
