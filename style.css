@@ -214,6 +214,6 @@ figure picture{display:block}
 
 /* время чтения под названием кейса */
 .cp-title.hasread{margin-bottom:calc(24 * var(--u))}
-.read{display:flex;align-items:center;gap:6px;margin-bottom:calc(24 * var(--u));color:var(--text);font-size:max(12px,calc(10 * var(--u)));line-height:1.4}
+.read{display:flex;align-items:center;gap:6px;margin-bottom:calc(24 * var(--u));color:var(--text);font-size:max(14px,calc(10 * var(--u)));line-height:1.4}
 .read svg{width:1.1em;height:1.1em;flex-shrink:0}
-@media (max-width:800px){.cp-title.hasread{margin-bottom:13px}.read{margin-bottom:16px;font-size:12px}}
+@media (max-width:800px){.cp-title.hasread{margin-bottom:13px}.read{margin-bottom:16px;font-size:14px}}
