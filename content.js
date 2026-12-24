@@ -334,8 +334,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Dbrain — это B2B-платформа на базе ИИ, которая распознаёт и обрабатывает документы для банков, страховых и МФО. Одно из направлений продукта — модуль AntiFraud. Он не просто вытаскивает текст из сканов, а ищет подделки, несоответствия и признаки мошенничества.",
-              "text_en": "Dbrain is an AI-based B2B platform that recognises and processes documents for banks, insurers and microfinance companies. One of the product’s areas is the AntiFraud module. It doesn’t just extract text from scans, it looks for forgeries, inconsistencies and signs of fraud."
+              "text_ru": "Dbrain — это B2B-платформа на базе машинного обучения, которая распознаёт и обрабатывает документы для банков, страховых и МФО. Одно из направлений продукта — модуль AntiFraud. Он не просто вытаскивает текст из сканов, а ищет подделки, несоответствия и признаки мошенничества.",
+              "text_en": "Dbrain is an ML-based B2B platform that recognises and processes documents for banks, insurers and microfinance companies. One of the product’s areas is the AntiFraud module. It doesn’t just extract text from scans, it looks for forgeries, inconsistencies and signs of fraud."
             },
             {
               "type": "img",
