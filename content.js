@@ -221,7 +221,7 @@ const SITE = {
               "сделать приложение более «человечным», переписать основной массив текстов интерфейса",
               "добавить чат с поддержкой, разделы обращений, акций и партнёров",
               "реализовать функционал продления займа, создать дополнительный канал маркетинговой коммуникации с клиентами",
-              "обновить визуальный стиль приложения, включая иллюстрации и 3D-графику"
+              "обновить визуальный стиль приложения, включая иллюстрации и 3D-графику"помогает
             ],
             items_en: [
               "rework the main flows, both visually and logically",
@@ -351,8 +351,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Каждый день финансовые компании сталкиваются с попытками обмана: чужими паспортами, фотошопом в датах, нечитаемыми фото. ИИ помогает находить такие вещи в разы быстрее человека, но оператору нужно не просто увидеть вердикт «Подделка», а понять, почему система так решила. А ещё интерфейс должен помогать быстро принимать решения и не превращаться в пульт управления самолётом.",
-              "text_en": "Every day, financial companies face attempts at fraud: other people’s passports, Photoshopped dates, unreadable photos. AI helps find such things many times faster than a human, but the operator doesn’t just need to see the verdict “Forgery”, they need to understand why the system decided so. On top of that, the interface should help make decisions quickly and not turn into an aircraft control panel."
+              "text_ru": "Каждый день финансовые компании сталкиваются с попытками обмана: чужими паспортами, фотошопом в датах, нечитаемыми фото. Алгоритм помогает находить такие вещи в разы быстрее человека, но оператору нужно не просто увидеть вердикт «Подделка», а понять, почему система так решила. А ещё интерфейс должен помогать быстро принимать решения и не превращаться в пульт управления самолётом.",
+              "text_en": "Every day, financial companies face attempts at fraud: other people’s passports, Photoshopped dates, unreadable photos. The algorithm helps find things like this several times faster than a human can, but the operator doesn’t just need to see the verdict “Forgery”, they need to understand why the system decided so. On top of that, the interface should help make decisions quickly and not turn into an aircraft control panel."
             }
           ]
         },
@@ -362,8 +362,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Спроектировать MVP интерфейса модуля AntiFraud, где человек и ИИ работают в связке. Сложность была в поиске баланса. Интерфейс должен быть быстрым и простым для потоковой работы, но при этом давать оператору контекст для осознанного решения.",
-              "text_en": "Design the MVP interface of the AntiFraud module, where a human and AI work together. The difficulty was in finding a balance. The interface had to be fast and simple for high-volume work, while still giving the operator the context to make an informed decision."
+              "text_ru": "Спроектировать MVP интерфейса модуля AntiFraud, где человек и модель работают в связке. Сложность была в поиске баланса. Интерфейс должен быть быстрым и простым для потоковой работы, но при этом давать оператору контекст для осознанного решения.",
+              "text_en": "Design the MVP interface of the AntiFraud module, where a human and a model work together. The difficulty was in finding a balance. The interface had to be fast and simple for high-volume work, while still giving the operator the context to make an informed decision."
             }
           ]
         },
@@ -398,8 +398,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "Если нейросеть заметила цифровое вмешательство, оператор может подсветить подозрительную зону прямо на скане, приблизить её и оценить глазами.",
-              "text_en": "If the neural network notices digital tampering, the operator can highlight the suspicious area right on the scan, zoom in and judge it by eye."
+              "text_ru": "Если модель заметила цифровое вмешательство, оператор может подсветить подозрительную зону прямо на скане, приблизить её и оценить глазами.",
+              "text_en": "If the model notices digital tampering, the operator can highlight the suspicious area right on the scan, zoom in and judge it by eye."
             },
             {
               "type": "video",
