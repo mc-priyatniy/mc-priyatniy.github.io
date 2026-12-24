@@ -211,3 +211,9 @@ figure picture{display:block}
 /* одиночная ссылка в конце раздела: отступ снизу = отступу сверху */
 .sec-body>.links.one:last-child{margin-bottom:calc(-24 * var(--u))}
 @media (max-width:800px){.sec-body>.links.one:last-child{margin-bottom:-12px}}
+
+/* время чтения под названием кейса */
+.cp-title.hasread{margin-bottom:calc(20 * var(--u))}
+.read{display:flex;align-items:center;gap:8px;margin-bottom:calc(64 * var(--u));color:var(--muted);font-size:max(15px,calc(20 * var(--u)))}
+.read svg{width:1.1em;height:1.1em;flex-shrink:0}
+@media (max-width:800px){.cp-title.hasread{margin-bottom:12px}.read{margin-bottom:32px}}

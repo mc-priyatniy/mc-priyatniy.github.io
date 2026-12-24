@@ -137,7 +137,10 @@
       '<a class="btn" href="#case-' + (next + 1) + '">' + arrows(UI[lang].next) + "</a></div></footer>";
   }
   function sectionsPage(c, i) {
-    return header() + '<main class="cp"><div class="cp-title"><h1>' + t(c, "title") + '</h1><span class="year">' + esc(c.year) + "</span></div>" +
+    var rd = L(c, "read");
+    var clock = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+    return header() + '<main class="cp"><div class="cp-title' + (rd ? " hasread" : "") + '"><h1>' + t(c, "title") + '</h1><span class="year">' + esc(c.year) + "</span></div>" +
+      (rd ? '<div class="read">' + clock + "<span>" + esc(rd) + "</span></div>" : "") +
       c.sections.map(function (s) {
         return '<section class="sec' + (s.wide ? " wide" : "") + (s.nohr ? " nohr" : "") + '"><h2>' + esc(L(s, "title")) + '</h2><div class="sec-body">' + s.blocks.map(block).join("") + "</div></section>";
       }).join("") + "</main>" + pager(i);

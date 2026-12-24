@@ -50,7 +50,7 @@ const SITE = {
     {
       title_ru: "Оптимизация сценария регистрации",
       title_en: "Registration flow optimisation",
-      year: "2027",
+      year: "2027", read_ru: "6 мин", read_en: "6 min",
       summary_ru: "Коротко: что за продукт и чего удалось добиться.",
       summary_en: "In short: what the product is and what you achieved.",
       cover: "cover-reg.png",              // картинка на главной
@@ -194,7 +194,7 @@ const SITE = {
     {
       title_ru: "Редизайн мобильного приложения и личного кабинета веб-версии сервиса онлайн-кредитования",
       title_en: "Redesign of the mobile app and web customer account of an online lending service",
-      year: "2026",
+      year: "2026", read_ru: "8 мин", read_en: "8 min",
       cover: "cover-mfo.png",
       images: ["case-mfo.jpg"],
       sections: [
@@ -324,7 +324,7 @@ const SITE = {
     {
       title_ru: "Создание сервиса автоматизированной проверки документов, Dbrain AntiFraud",
       title_en: "Building an automated document verification service, Dbrain AntiFraud",
-      year: "2025",
+      year: "2025", read_ru: "4 мин", read_en: "4 min",
       cover: "cover-docs.png",
       images: ["cover-docs.png"],
       sections: [
