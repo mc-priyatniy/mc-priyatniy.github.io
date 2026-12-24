@@ -373,8 +373,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Так как документы загружают помногу раз в день, я сделал загрузку и распознавание в один шаг: файл можно выбрать в проводнике, перетащить мышкой или вставить из буфера. Оператору не нужно следить за техническими этапами, он сразу видит документ и живой прогресс проверки. Как только анализ закончен, интерфейс сам открывает результат.",
-              "text_en": "Since documents are uploaded many times a day, I made upload and recognition a single step: a file can be picked in the file explorer, dragged with the mouse or pasted from the clipboard. The operator doesn’t have to follow technical stages, they immediately see the document and the live progress of the check. As soon as the analysis is finished, the interface opens the result by itself."
+              "text_ru": "Так как документы загружают помногу раз в день, мы сделали загрузку и распознавание в один шаг: файл можно выбрать в проводнике, перетащить мышкой или вставить из буфера. Оператору не нужно следить за техническими этапами, он сразу видит документ и живой прогресс проверки. Как только анализ закончен, интерфейс сам открывает результат.",
+              "text_en": "Since documents are uploaded many times a day, we made upload and recognition a single step: a file can be picked in the file explorer, dragged with the mouse or pasted from the clipboard. The operator doesn’t have to follow technical stages, they immediately see the document and the live progress of the check. As soon as the analysis is finished, the interface opens the result by itself."
             },
             {
               "type": "video",
@@ -387,14 +387,14 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "Всего у сервиса восемь критериев, которые я разбил на две группы: нейросетевые (тип документа, качество и источник фото, признаки фотошопа) и алгоритмические (метаданные файла, согласованность данных и проверка подлинности). Каждый критерий можно раскрыть, а взгляд сам цепляется за проблемные места за счёт цветовой индикации.",
-              "text_en": "In total, the service has eight criteria, which I split into two groups: neural network checks (document type, photo quality and source, signs of Photoshop) and algorithmic checks (file metadata, data consistency and authenticity verification). Each criterion can be expanded, and the eye is drawn to problem areas by itself thanks to colour coding."
+              "text_ru": "Всего у сервиса восемь критериев, которые мы разбили на две группы: нейросетевые (тип документа, качество и источник фото, признаки фотошопа) и алгоритмические (метаданные файла, согласованность данных и проверка подлинности). Каждый критерий можно раскрыть, а взгляд сам цепляется за проблемные места за счёт цветовой индикации.",
+              "text_en": "In total, the service has eight criteria, which we split into two groups: neural network checks (document type, photo quality and source, signs of Photoshop) and algorithmic checks (file metadata, data consistency and authenticity verification). Each criterion can be expanded, and the eye is drawn to problem areas by itself thanks to colour coding."
             },
             {"type": "img", "src": "dbrain-02.jpg", "w": 902, "h": 564},
             {
               "type": "text",
-              "text_ru": "Важно было разделить реальное мошенничество и ситуации, когда алгоритму просто не хватило данных (фото размыто), поэтому я проработал пять статусов: документ подлинный, есть сомнения, обнаружена подделка, плохое качество (проверка невозможна), неподходящий документ. Если система находит проблему, вверху появляется саммари — сразу понятно, на что смотреть.",
-              "text_en": "It was important to separate real fraud from situations where the algorithm simply didn’t have enough data (the photo is blurry), so I designed five statuses: the document is genuine, there are doubts, a forgery was detected, poor quality (verification is impossible), unsuitable document. If the system finds a problem, a summary appears at the top, so it’s immediately clear what to look at."
+              "text_ru": "Важно было разделить реальное мошенничество и ситуации, когда алгоритму просто не хватило данных (фото размыто), поэтому проработали пять статусов: документ подлинный, есть сомнения, обнаружена подделка, плохое качество (проверка невозможна), неподходящий документ. Если система находит проблему, вверху появляется саммари — сразу понятно, на что смотреть.",
+              "text_en": "It was important to separate real fraud from situations where the algorithm simply didn’t have enough data (the photo is blurry), so we designed five statuses: the document is genuine, there are doubts, a forgery was detected, poor quality (verification is impossible), unsuitable document. If the system finds a problem, a summary appears at the top, so it’s immediately clear what to look at."
             },
             {
               "type": "text",
@@ -407,8 +407,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "Добавил контекстные подсказки рядом с критериями, которые простым языком говорят, что именно нашла система и как отработала проверка.",
-              "text_en": "I added contextual tooltips next to the criteria that say in plain language what exactly the system found and how the check worked."
+              "text_ru": "Добавили контекстные подсказки рядом с критериями, которые простым языком говорят, что именно нашла система и как отработала проверка.",
+              "text_en": "We added contextual tooltips next to the criteria that say in plain language what exactly the system found and how the check worked."
             },
             {
               "type": "video",
