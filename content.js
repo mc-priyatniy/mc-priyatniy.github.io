@@ -449,8 +449,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "У нас получился понятный рабочий инструмент, который переводит сложные выводы нейросетей на человеческий язык и помогает операторам работать быстрее.",
-              "text_en": "We ended up with a clear working tool that translates the complex findings of neural networks into human language and helps operators work faster."
+              "text_ru": "У нас получился понятный рабочий инструмент, который переводит выводы алгоритма на человеческий язык и помогает операторам работать быстрее.",
+              "text_en": "We ended up with a clear working tool that translates the complex findings of the algorithm into human language and helps operators work faster."
             },
             {
               "type": "nlist",
