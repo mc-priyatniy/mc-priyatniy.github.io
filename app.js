@@ -17,6 +17,12 @@
     s = String(s == null ? "" : s);
     return s.replace(SHORT, "$1$2\u00a0").replace(SHORT, "$1$2\u00a0").replace(/ —/g, "\u00a0—");
   }
+  // значки в тексте «обо мне»: {pen} {lens} {cap}
+  function icons(h) {
+    var G = function (n) { return '<span class="gi gi-' + n + '" aria-hidden="true"></span>'; };
+    return h.replace(/\{(pen|lens)\}(\S+)/g, function (m, n, w) { return '<span class="nw">' + G(n) + w + "</span>"; })
+            .replace(/(\S+)\{cap\}/g, function (m, w) { return '<span class="nw">' + w + G("cap") + "</span>"; });
+  }
   function t(obj, key) { return esc(typo(obj[key + "_" + lang])); }
   function src(name) { return esc((window.ASSETS || {})[name] || name); }
   // иконка скачивания из Figma (залитая, цвет берется от текста)
@@ -99,7 +105,7 @@
     return header() + '<main class="home"><section class="side">' +
       '<div class="pix' + (revealed ? " on" : "") + '" tabindex="0"><img class="photo" src="' + src(SITE.photo) + '" alt="' + t(SITE, "name") + '">' +
       '<canvas aria-hidden="true"></canvas></div>' +
-      '<div class="about">' + [].concat(SITE["about_" + lang]).map(function (p) { return "<p>" + esc(typo(p)) + "</p>"; }).join("") + "</div>" +
+      '<div class="about">' + [].concat(SITE["about_" + lang]).map(function (p) { return "<p>" + icons(esc(typo(p))) + "</p>"; }).join("") + "</div>" +
       '</section><div class="grid">' +
       SITE.cases.map(function (c, i) {
         var img = c.cover ? '<img src="' + src(c.cover) + '" alt="">' : "";
