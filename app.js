@@ -47,9 +47,9 @@
       return '<a href="' + esc(c.link) + '"' + ext + "><span>" + esc(c.text) + "</span>" + icon("M3 13L13 3M5 3h8v8", 24) + "</a>";
     }).join("") + "</nav></footer>";
   }
-  // большое фото сначала нарисовано крупными пикселями и за 3 секунды само становится обычным (или сразу по клику)
+  // большое фото сначала нарисовано крупными пикселями и само становится обычным (или сразу по клику)
   var PIXELS = 12;        // сколько квадратиков по ширине: меньше число = крупнее пиксели
-  var ANIM_MS = 10700;     // сколько миллисекунд пиксели мельчают (ещё 0,3 с — плавное растворение, всего 3 секунды)
+  var ANIM_MS = 9700;     // сколько миллисекунд пиксели мельчают (ещё 0,3 с — плавное растворение, всего 10 секунд)
   var revealed = false;   // после клика фото остается обычным, пока страницу не перезагрузят
   function pixelate() {
     var canvas = app.querySelector(".pix canvas");
@@ -78,7 +78,7 @@
         if (!canvas.isConnected || box.classList.contains("on")) return;   // ушли со страницы или кликнули
         if (t0 === null) t0 = ts;
         var p = Math.min(1, (ts - t0) / ANIM_MS);
-        var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;      // плавный старт и финиш
+        var e = p;                                                        // равномерный ход
         draw(Math.round(PIXELS * Math.pow(target / PIXELS, e)));
         if (p < 1) requestAnimationFrame(frame);
         else { revealed = true; box.classList.add("on"); }
