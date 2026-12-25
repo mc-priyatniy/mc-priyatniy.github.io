@@ -281,10 +281,11 @@
     if (h) {
       var bar = document.querySelector(".bar"), off = (bar ? bar.offsetHeight : 0) + 24;
       var d = h.getBoundingClientRect().top - off;      /* сколько пикселей до слова «Результат» */
-      if (d <= 4) armed = false;                         /* дошли до результата — прячем */
+      var seen = h.getBoundingClientRect().top <= window.innerHeight - 160;  /* заголовок и первый абзац уже показались снизу */
+      if (seen) armed = false;                           /* результат появился — прячем */
       else if (d >= window.innerHeight) armed = true;    /* ушли от него вверх на целый экран — снова можно */
       var dd = document.documentElement, max = dd.scrollHeight - window.innerHeight;
-      show = armed && d > 4 && max > 0 && window.scrollY > max * 0.10;
+      show = armed && !seen && max > 0 && window.scrollY > max * 0.15;
     }
     down.classList.toggle("on", show);
     document.body.classList.toggle("dn", show);
@@ -292,7 +293,7 @@
   function topUpdate() {
     downUpdate();
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
-    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.10;
+    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.15;
     top.classList.toggle("on", show);
     /* не заезжать на кнопки «Следующий/Предыдущий кейс»: останавливаться над ними */
     var shift = 0, bs = document.querySelectorAll(".foot .btn");
