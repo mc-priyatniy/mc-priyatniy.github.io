@@ -224,5 +224,4 @@ figure picture{display:block}
 @media (max-width:800px){.cp-title.hasread{margin-bottom:13px}.read{margin-bottom:16px;font-size:14px}}
 
 /* когда видны обе стрелки: «вверх» стоит выше, «вниз» — под ней */
-.totop{transition:opacity .2s,visibility .2s,bottom .2s}
 body.dn .totop{bottom:84px}
