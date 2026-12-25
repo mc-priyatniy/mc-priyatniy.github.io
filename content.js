@@ -19,11 +19,11 @@ const SITE = {
   // Каждая строка в кавычках = отдельный абзац
   about_ru: [
     "Дизайнер с опытом работы над b2b и b2c продуктами. Я — адвокат пользователя, но придерживаюсь системного подхода в дизайне: решаю задачи бизнеса через проектирование логичного и интуитивного пользовательского опыта.",
-    "Текст считаю главным инструментом коммуникации, и {pen}редакторский опыт даёт прочную основу в UX-райтинге. Работа {lens}фотографом — +100 очков к насмотренности, чувству композиции и деталям. Образование социального антрополога{cap} помогает разбираться в поведении людей, развило чувство эмпатии и привило любовь к исследованиям.",
+    "Текст считаю главным инструментом коммуникации, и редакторский опыт даёт прочную основу в UX-райтинге. Работа фотографом — +100 очков к насмотренности, чувству композиции и деталям. Образование социального антрополога{cap} помогает разбираться в поведении людей, развило чувство эмпатии и привило любовь к исследованиям.",
   ],
   about_en: [
     "A designer with experience across B2B and B2C products. I see myself as a user advocate, while taking a systematic approach to design: addressing business needs by creating logical and intuitive user experiences.",
-    "I see writing as an essential tool for clear communication, and my {pen}editorial background provides a solid foundation in UX writing. {lens}Photography has sharpened my visual perception, sense of composition and attention to detail. My background in social anthropology{cap} helps me understand human behaviour, develop empathy and approach problems with curiosity and a research mindset.",
+    "I see writing as an essential tool for clear communication, and my editorial background provides a solid foundation in UX writing. Photography has sharpened my visual perception, sense of composition and attention to detail. My background in social anthropology{cap} helps me understand human behaviour, develop empathy and approach problems with curiosity and a research mindset.",
   ],
 
   photo: "photo.jpg",   // фото для аватарки и большого круга
