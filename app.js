@@ -258,7 +258,15 @@
   var top = document.createElement("button");
   top.className = "totop"; top.type = "button"; top.setAttribute("aria-label", "Наверх / Back to top");
   top.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V4M5 11l7-7 7 7"/></svg>';
-  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  var goingTop = false;   /* едем наверх: обе стрелки прячем на время прокрутки */
+  top.addEventListener("click", function () {
+    goingTop = true; topUpdate();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(function () { goingTop = false; topUpdate(); }, 4000);
+  });
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { if (goingTop) { goingTop = false; topUpdate(); } }, { passive: true });
+  });
   document.body.appendChild(top);
   /* кнопка «вниз к результату»: появляется почти сразу, исчезает у блока «Результат» */
   var down = document.createElement("button");
@@ -274,29 +282,28 @@
     window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
   });
   document.body.appendChild(down);
-  var dnTimer, armed = true;   /* можно ли показывать стрелку вниз */
-  function downUpdate() {
+  var armed = true;   /* можно ли показывать стрелку вниз */
+  function downUpdate(pastStart) {
     var h = /^#case-/.test(location.hash) ? resultHead() : null;
-    var show = false;
+    var want = false;
     if (h) {
       var bar = document.querySelector(".bar"), off = (bar ? bar.offsetHeight : 0) + 24;
       var d = h.getBoundingClientRect().top - off;      /* сколько пикселей до слова «Результат» */
       var seen = h.getBoundingClientRect().top <= window.innerHeight - 160;  /* заголовок и первый абзац уже показались снизу */
-      if (seen) armed = false;                           /* результат появился — прячем */
+      if (seen) armed = false;                           /* результат появился — стрелка вниз тает */
       else if (d >= window.innerHeight) armed = true;    /* ушли от него вверх на целый экран — снова можно */
-      var dd = document.documentElement, max = dd.scrollHeight - window.innerHeight;
-      show = armed && !seen && max > 0 && window.scrollY > max * 0.10;
+      want = armed && !seen;
     }
-    down.classList.toggle("on", show);
-    /* «вверх» опускается на место только после того, как «вниз» растаяла, чтобы они исчезали вместе */
-    clearTimeout(dnTimer);
-    if (show) document.body.classList.add("dn");
-    else dnTimer = setTimeout(function () { document.body.classList.remove("dn"); }, 250);
+    /* «вверх» стоит выше, пока «вниз» нужна; смена места плавная (см. transition в style.css) */
+    document.body.classList.toggle("dn", want);
+    down.classList.toggle("on", want && pastStart && !goingTop);
   }
   function topUpdate() {
-    downUpdate();
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
-    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.10;
+    var pastStart = max > 0 && window.scrollY > max * 0.10;   /* прокручено 10% страницы */
+    downUpdate(pastStart);
+    if (window.scrollY <= 1) goingTop = false;
+    var show = /^#case-/.test(location.hash) && pastStart && !goingTop;
     top.classList.toggle("on", show);
     /* не заезжать на кнопки «Следующий/Предыдущий кейс»: останавливаться над ними */
     var shift = 0, bs = document.querySelectorAll(".foot .btn");
@@ -312,8 +319,9 @@
     top.style.transform = shift ? "translateY(-" + shift + "px)" : "";
   }
   window.addEventListener("scroll", topUpdate, { passive: true });
-  window.addEventListener("hashchange", function () { armed = true; topUpdate(); });
+  window.addEventListener("hashchange", function () { armed = true; goingTop = false; topUpdate(); setTimeout(topUpdate, 50); });
   window.addEventListener("resize", topUpdate);
   window.addEventListener("popstate", function () { route = location.hash; render(); window.scrollTo(0, 0); });
   render();
+  topUpdate();
 })();
