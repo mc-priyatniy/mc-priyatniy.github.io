@@ -274,7 +274,7 @@
     window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
   });
   document.body.appendChild(down);
-  var armed = true;   /* можно ли показывать стрелку вниз */
+  var dnTimer, armed = true;   /* можно ли показывать стрелку вниз */
   function downUpdate() {
     var h = /^#case-/.test(location.hash) ? resultHead() : null;
     var show = false;
@@ -285,15 +285,18 @@
       if (seen) armed = false;                           /* результат появился — прячем */
       else if (d >= window.innerHeight) armed = true;    /* ушли от него вверх на целый экран — снова можно */
       var dd = document.documentElement, max = dd.scrollHeight - window.innerHeight;
-      show = armed && !seen && max > 0 && window.scrollY > max * 0.10;
+      show = armed && !seen && max > 0 && window.scrollY > max * 0.15;
     }
     down.classList.toggle("on", show);
-    document.body.classList.toggle("dn", show);
+    /* «вверх» опускается на место только после того, как «вниз» растаяла, чтобы они исчезали вместе */
+    clearTimeout(dnTimer);
+    if (show) document.body.classList.add("dn");
+    else dnTimer = setTimeout(function () { document.body.classList.remove("dn"); }, 250);
   }
   function topUpdate() {
     downUpdate();
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
-    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.10;
+    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.15;
     top.classList.toggle("on", show);
     /* не заезжать на кнопки «Следующий/Предыдущий кейс»: останавливаться над ними */
     var shift = 0, bs = document.querySelectorAll(".foot .btn");
