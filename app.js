@@ -284,7 +284,7 @@
       if (d <= 4) armed = false;                         /* дошли до результата — прячем */
       else if (d >= window.innerHeight) armed = true;    /* ушли от него вверх на целый экран — снова можно */
       var dd = document.documentElement, max = dd.scrollHeight - window.innerHeight;
-      show = armed && d > 4 && max > 0 && window.scrollY > max * 0.15;
+      show = armed && d > 4 && max > 0 && window.scrollY > max * 0.10;
     }
     down.classList.toggle("on", show);
     document.body.classList.toggle("dn", show);
@@ -292,7 +292,7 @@
   function topUpdate() {
     downUpdate();
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
-    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.15;
+    var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.10;
     top.classList.toggle("on", show);
     /* не заезжать на кнопки «Следующий/Предыдущий кейс»: останавливаться над ними */
     var shift = 0, bs = document.querySelectorAll(".foot .btn");
