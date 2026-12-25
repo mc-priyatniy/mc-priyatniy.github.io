@@ -260,7 +260,36 @@
   top.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V4M5 11l7-7 7 7"/></svg>';
   top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
   document.body.appendChild(top);
+  /* кнопка «вниз к результату»: появляется почти сразу, исчезает у блока «Результат» */
+  var down = document.createElement("button");
+  down.className = "todown"; down.type = "button"; down.setAttribute("aria-label", "К результату / To the result");
+  down.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M5 13l7 7 7-7"/></svg>';
+  function resultHead() {
+    var hs = document.querySelectorAll(".sec h2");
+    return hs.length > 1 ? hs[hs.length - 1] : null;
+  }
+  down.addEventListener("click", function () {
+    var h = resultHead(); if (!h) return;
+    var bar = document.querySelector(".bar"), off = (bar ? bar.offsetHeight : 0) + 24;
+    window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
+  });
+  document.body.appendChild(down);
+  var armed = true;   /* можно ли показывать стрелку вниз */
+  function downUpdate() {
+    var h = /^#case-/.test(location.hash) ? resultHead() : null;
+    var show = false;
+    if (h) {
+      var bar = document.querySelector(".bar"), off = (bar ? bar.offsetHeight : 0) + 24;
+      var d = h.getBoundingClientRect().top - off;      /* сколько пикселей до слова «Результат» */
+      if (d <= 4) armed = false;                         /* дошли до результата — прячем */
+      else if (d >= window.innerHeight) armed = true;    /* ушли от него вверх на целый экран — снова можно */
+      show = armed && d > 4 && window.scrollY >= window.innerHeight;
+    }
+    down.classList.toggle("on", show);
+    document.body.classList.toggle("dn", show);
+  }
   function topUpdate() {
+    downUpdate();
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
     var show = /^#case-/.test(location.hash) && max > 0 && window.scrollY > max * 0.2;
     top.classList.toggle("on", show);
@@ -278,7 +307,7 @@
     top.style.transform = shift ? "translateY(-" + shift + "px)" : "";
   }
   window.addEventListener("scroll", topUpdate, { passive: true });
-  window.addEventListener("hashchange", topUpdate);
+  window.addEventListener("hashchange", function () { armed = true; topUpdate(); });
   window.addEventListener("resize", topUpdate);
   window.addEventListener("popstate", function () { route = location.hash; render(); window.scrollTo(0, 0); });
   render();
