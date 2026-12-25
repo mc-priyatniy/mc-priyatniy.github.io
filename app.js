@@ -47,21 +47,45 @@
       return '<a href="' + esc(c.link) + '"' + ext + "><span>" + esc(c.text) + "</span>" + icon("M3 13L13 3M5 3h8v8", 24) + "</a>";
     }).join("") + "</nav></footer>";
   }
-  // большое фото сначала нарисовано крупными пикселями, а после клика становится обычным
+  // большое фото сначала нарисовано крупными пикселями и за 3 секунды само становится обычным (или сразу по клику)
   var PIXELS = 12;        // сколько квадратиков по ширине: меньше число = крупнее пиксели
+  var ANIM_MS = 2700;     // сколько миллисекунд пиксели мельчают (ещё 0,3 с — плавное растворение, всего 3 секунды)
   var revealed = false;   // после клика фото остается обычным, пока страницу не перезагрузят
   function pixelate() {
     var canvas = app.querySelector(".pix canvas");
     if (!canvas) return;
-    var img = canvas.parentNode.querySelector("img");
-    function draw() {
-      var side = Math.min(img.naturalWidth, img.naturalHeight);
-      canvas.width = canvas.height = PIXELS;
-      var ctx = canvas.getContext("2d");
+    var box = canvas.parentNode;
+    var img = box.querySelector("img");
+    var ctx = canvas.getContext("2d");
+    var side, last = 0;
+    function draw(n) {                       // рисуем фото в n×n квадратиков
+      if (n === last) return;
+      last = n;
+      canvas.width = canvas.height = n;
       ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, PIXELS, PIXELS);
+      ctx.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n);
     }
-    if (img.complete && img.naturalWidth) draw(); else img.addEventListener("load", draw);
+    function start() {
+      side = Math.min(img.naturalWidth, img.naturalHeight);
+      draw(PIXELS);
+      if (revealed) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // за ANIM_MS миллисекунд квадратиков становится всё больше (пиксели мельчают),
+      // потом пиксельный слой плавно растворяется и остается обычное фото
+      var target = Math.min(side, Math.max(64, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1))));
+      var t0 = null;
+      function frame(ts) {
+        if (!canvas.isConnected || box.classList.contains("on")) return;   // ушли со страницы или кликнули
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / ANIM_MS);
+        var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;      // плавный старт и финиш
+        draw(Math.round(PIXELS * Math.pow(target / PIXELS, e)));
+        if (p < 1) requestAnimationFrame(frame);
+        else { revealed = true; box.classList.add("on"); }
+      }
+      requestAnimationFrame(frame);
+    }
+    if (img.complete && img.naturalWidth) start(); else img.addEventListener("load", start);
   }
   function reveal(e) {
     var box = e.target.closest(".pix");
