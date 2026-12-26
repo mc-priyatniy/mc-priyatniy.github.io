@@ -93,7 +93,7 @@
   // текст на нужном языке; если английского нет, берется русский
   function L(o, k) { var v = o[k + "_" + lang]; return (v == null || v === "") ? o[k + "_ru"] : v; }
   // **жирный** и переносы строк внутри абзаца
-  function F(x) { return arrows(esc(typo(x))).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="tl" href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n\n/g, "\u0001").replace(/\n/g, " <br class=\"s\">").replace(/\u0001/g, "<br><br>"); }
+  function F(x) { return arrows(esc(typo(x))).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a class="tl" href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*([^*\s][^*]*?)\*/g, "<em>$1</em>").replace(/\n\n/g, "\u0001").replace(/\n/g, " <br class=\"s\">").replace(/\u0001/g, "<br><br>"); }
   function items(arr) { return (arr || []).map(function (x) { return "<li>" + F(x) + "</li>"; }).join(""); }
   function fig(it) {
     var cap = L(it, "caption");
@@ -111,7 +111,8 @@
     if (b.type === "list") return "<ul>" + items(L(b, "items")) + "</ul>";
     if (b.type === "nlist") return "<ol" + (b.plain ? ' class="plain"' : "") + ">" + items(L(b, "items")) + "</ol>";
     if (b.type === "box") {
-      return '<div class="box"><p><strong>' + F(L(b, "title")) + "</strong></p>" +
+      return '<div class="box">' + (L(b, "title") ? "<p><strong>" + F(L(b, "title")) + "</strong></p>" : "") +
+        (L(b, "paras") ? L(b, "paras").map(function (x) { return "<p>" + F(x) + "</p>"; }).join("") : "") +
         (L(b, "text") ? "<p>" + F(L(b, "text")) + "</p>" : "") +
         (L(b, "items") ? "<ul>" + items(L(b, "items")) + "</ul>" : "") + "</div>";
     }
@@ -140,7 +141,7 @@
   function pager(i) {
     var next = (i + 1) % SITE.cases.length;
     return '<footer class="foot"><div class="pair">' + (i > 0 ? '<a class="btn ghost" href="#case-' + i + '">' + arrows(UI[lang].prev) + "</a>" : "") +
-      '<a class="btn" href="#case-' + (next + 1) + '">' + arrows(UI[lang].next) + "</a></div></footer>";
+      (i < SITE.cases.length - 1 ? '<a class="btn" href="#case-' + (next + 1) + '">' + arrows(UI[lang].next) + "</a>" : "") + "</div></footer>";
   }
   function sectionsPage(c, i) {
     var rd = L(c, "read");
