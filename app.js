@@ -115,6 +115,7 @@
       (cap ? "<figcaption>" + F(cap) + "</figcaption>" : "") + "</figure>";
   }
   function block(b) {
+    if (b.type === "hr") return '<hr class="bhr">';
     if (b.type === "text") return "<p>" + F(L(b, "text")) + "</p>";
     if (b.type === "list") return "<ul>" + items(L(b, "items")) + "</ul>";
     if (b.type === "nlist") return "<ol" + (b.plain ? ' class="plain"' : "") + ">" + items(L(b, "items")) + "</ol>";
