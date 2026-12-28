@@ -266,3 +266,8 @@ body.dn .totop{bottom:84px}
 /* кейс 4: заключительный текст после блоков «картинка + подпись» отделён так же, как блоки между собой */
 .stack.big+p{margin-top:calc(40 * var(--u))}
 @media (max-width:800px){.stack.big+p{margin-top:28px}}
+
+/* кейс 4, «Результат»: картинка и подпись ближе друг к другу, у картинок мягкая тень (только светлая тема) */
+.stack.res{gap:calc(12 * var(--u))}
+:root:not([data-theme="dark"]) .stack.res figure img{box-shadow:0 10px 30px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.08)}
+@media (max-width:800px){.stack.res{gap:12px}}

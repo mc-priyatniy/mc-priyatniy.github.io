@@ -126,7 +126,7 @@
     }
     if (b.type === "h") return "<h3>" + F(L(b, "text")) + "</h3>";
     if (b.type === "img") return fig(b);
-    if (b.type === "stack") return '<div class="stack' + (b.big ? " big" : "") + '">' + b.items.map(block).join("") + "</div>";
+    if (b.type === "stack") return '<div class="stack' + (b.big ? " big" : "") + (b.cls ? " " + b.cls : "") + '">' + b.items.map(block).join("") + "</div>";
     if (b.type === "video") {
       return '<div class="vid"><iframe data-vimeo src="https://player.vimeo.com/video/' + esc(b.id) + "?" + (b.hash ? "h=" + esc(b.hash) + "&amp;" : "") +
         'muted=1&amp;loop=1&amp;playsinline=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
