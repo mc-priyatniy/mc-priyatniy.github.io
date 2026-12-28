@@ -254,5 +254,5 @@ body.dn .totop{bottom:84px}
 .caption .ca{display:none}
 @media (max-width:800px){
   .caption .tt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-  .caption .ca{display:inline-block;width:1em;height:1em;margin-left:.3em;vertical-align:-.14em}
+  .caption .ca{display:inline-block;width:1em;height:1em;margin-left:.3em;vertical-align:-.14em;color:var(--link)}
 }

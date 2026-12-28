@@ -83,7 +83,7 @@
     var k = x.lastIndexOf(" ");
     var head = k < 0 ? "" : x.slice(0, k + 1), last = k < 0 ? x : x.slice(k + 1);
     return (head ? '<span class="tt">' + head + "</span>" : "") + '<span class="nw"><span class="tt">' + last + "</span>" +
-      '<svg class="ca" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>';
+      '<svg class="ca" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg></span>';
   }
   function home() {
     return header() + '<main class="home"><section class="side">' +
