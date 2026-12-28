@@ -55,6 +55,7 @@
   }
   // большое фото сначала нарисовано крупными пикселями, а после клика становится обычным
   var PIXELS = 12;        // сколько квадратиков по ширине: меньше число = крупнее пиксели
+  var HAND = '<svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13V5.5a1.5 1.5 0 0 1 3 0V11l.3-.05a1.4 1.4 0 0 1 1.7 1l.1.05a1.4 1.4 0 0 1 1.9.9 1.4 1.4 0 0 1 1.5 1.4V16c0 3-2 5.5-5 5.5H11c-1.7 0-2.6-.7-3.5-1.9L4.6 15.8a1.3 1.3 0 0 1 2-1.6L8.5 16z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>';
   var revealed = false;   // после клика фото остается обычным, пока страницу не перезагрузят
   function pixelate() {
     var canvas = app.querySelector(".pix canvas");
@@ -80,7 +81,7 @@
   function home() {
     return header() + '<main class="home"><section class="side">' +
       '<div class="pix' + (revealed ? " on" : "") + '" tabindex="0"><img class="photo" src="' + src(SITE.photo) + '" alt="' + t(SITE, "name") + '">' +
-      '<canvas aria-hidden="true"></canvas></div>' +
+      '<canvas aria-hidden="true"></canvas>' + HAND + '</div>' +
       '<div class="about">' + [].concat(SITE["about_" + lang]).map(function (p) { return "<p>" + icons(esc(typo(p))) + "</p>"; }).join("") + "</div>" +
       '</section><div class="grid">' +
       SITE.cases.map(function (c, i) {
@@ -118,7 +119,7 @@
     }
     if (b.type === "h") return "<h3>" + F(L(b, "text")) + "</h3>";
     if (b.type === "img") return fig(b);
-    if (b.type === "stack") return '<div class="stack">' + b.items.map(block).join("") + "</div>";
+    if (b.type === "stack") return '<div class="stack' + (b.big ? " big" : "") + '">' + b.items.map(block).join("") + "</div>";
     if (b.type === "video") {
       return '<div class="vid"><iframe data-vimeo src="https://player.vimeo.com/video/' + esc(b.id) + "?" + (b.hash ? "h=" + esc(b.hash) + "&amp;" : "") +
         'muted=1&amp;loop=1&amp;playsinline=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';

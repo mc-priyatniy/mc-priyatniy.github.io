@@ -73,7 +73,10 @@ h2{font-size:var(--mid)}
 }
 
 /* пиксельное фото */
-.pix{position:relative;flex-shrink:0;line-height:0;border-radius:50%;cursor:pointer}
+.pix{position:relative;flex-shrink:0;line-height:0;border-radius:50%}
+.pix:not(.on),.pix:not(.on) *{cursor:pointer}
+.pix.on,.pix.on *{cursor:default}
+.pix .hand{display:none}
 .pix canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;image-rendering:pixelated;transition:opacity .3s}
 .pix.on canvas{opacity:0;pointer-events:none}
 /* страница кейса из блоков */
@@ -234,3 +237,19 @@ body.dn .totop{bottom:84px}
 :root[data-theme="dark"] .gi-cap{background:currentColor}
 @media (min-width:801px){.gi-cap{height:.66em;width:.94em}}
 .nw{white-space:nowrap}
+
+.stack.big+.stack.big{margin-top:calc(40 * var(--u))}
+@media (max-width:800px){.stack.big+.stack.big{margin-top:28px}}
+
+/* главная: названия кейсов (только десктоп) */
+@media (min-width:801px){
+  .caption h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .15s,text-decoration-thickness .15s}
+  .case:hover .caption h2,.case:focus-visible .caption h2{color:#BD7C56;text-decoration-thickness:3px}
+}
+/* моб: рука-подсказка на пиксельной фотке, пропадает после нажатия */
+@media (max-width:800px){
+  .pix .hand{display:block;position:absolute;right:-10px;bottom:-12px;width:30px;height:30px;pointer-events:none;transition:opacity .3s;animation:tap 1.8s ease-in-out infinite}
+  .pix.on .hand{opacity:0;animation:none}
+}
+@keyframes tap{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-4px)}}
+@media (prefers-reduced-motion:reduce){.pix .hand{animation:none!important}}

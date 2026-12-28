@@ -642,6 +642,7 @@ const SITE = {
             },
             {
               "type": "stack",
+              "big": true,
               "items": [
                 {
                   "type": "img",
@@ -657,6 +658,7 @@ const SITE = {
             },
             {
               "type": "stack",
+              "big": true,
               "items": [
                 {
                   "type": "img",
@@ -672,6 +674,7 @@ const SITE = {
             },
             {
               "type": "stack",
+              "big": true,
               "items": [
                 {
                   "type": "img",
@@ -687,6 +690,7 @@ const SITE = {
             },
             {
               "type": "stack",
+              "big": true,
               "items": [
                 {
                   "type": "img",
@@ -702,6 +706,7 @@ const SITE = {
             },
             {
               "type": "stack",
+              "big": true,
               "items": [
                 {
                   "type": "img",
