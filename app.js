@@ -78,6 +78,13 @@
   }
   app.addEventListener("click", reveal);
   app.addEventListener("keydown", function (e) { if (e.key === "Enter") reveal(e); });
+  // название кейса: подчёркивание только на тексте, стрелка в конце (на мобиле) остаётся без линии
+  function caseTitle(x) {
+    var k = x.lastIndexOf(" ");
+    var head = k < 0 ? "" : x.slice(0, k + 1), last = k < 0 ? x : x.slice(k + 1);
+    return (head ? '<span class="tt">' + head + "</span>" : "") + '<span class="nw"><span class="tt">' + last + "</span>" +
+      '<svg class="ca" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>';
+  }
   function home() {
     return header() + '<main class="home"><section class="side">' +
       '<div class="pix' + (revealed ? " on" : "") + '" tabindex="0"><img class="photo" src="' + src(SITE.photo) + '" alt="' + t(SITE, "name") + '">' +
@@ -86,8 +93,8 @@
       '</section><div class="grid">' +
       SITE.cases.map(function (c, i) {
         var img = c.cover ? '<img src="' + src(c.cover) + '" alt="">' : "";
-        return '<a class="case" href="#case-' + (i + 1) + '"><div class="tile">' + img + '<span class="go">' + icon("M3 13L13 3M5 3h8v8", 26) + "</span></div>" +
-          '<div class="caption"><h2>' + t(c, "title") + '</h2><span class="year">' + esc(c.year) + "</span></div></a>";
+        return '<a class="case" href="#case-' + (i + 1) + '"><div class="tile">' + img + "</div>" +
+          '<div class="caption"><h2>' + caseTitle(t(c, "title")) + '</h2><span class="year">' + esc(c.year) + "</span></div></a>";
       }).join("") + "</div></main>" + contacts();
   }
   // ---- страница кейса из блоков (sections в content.js) ----

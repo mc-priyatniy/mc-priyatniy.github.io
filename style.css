@@ -232,7 +232,7 @@ body.dn .totop{bottom:84px}
 
 /* значки внутри текста «обо мне» (цвет как у текста) */
 .gi{display:inline-block;height:.82em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;vertical-align:-.04em}
-.gi-cap{--ic:url(icon-cap.png);width:1.17em;margin-left:.24em;background:#2E2D2D}
+.gi-cap{--ic:url(icon-cap.png);width:1.17em;margin-left:.24em;background:#565656}
 :root[data-theme="dark"] .gi-cap{background:currentColor}
 @media (min-width:801px){.gi-cap{height:.66em;width:.94em}}
 .nw{white-space:nowrap}
@@ -250,8 +250,9 @@ body.dn .totop{bottom:84px}
 @media (max-width:800px){.pix .cur-hand{display:block;left:68%;top:74%;width:28px;height:auto}}
 :root[data-theme="dark"] .pix .cur-arrow{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
 
-/* моб: квадрат со стрелкой в правом верхнем углу карточки */
-.tile .go{display:none}
-@media (max-width:800px){.tile .go{display:flex;position:absolute;top:0;right:0;width:32px;height:32px;align-items:center;justify-content:center;background:var(--dark);color:var(--on-dark)}}
-
-@media (max-width:800px){.tile .go svg{width:18px;height:18px}}
+/* главная, моб: названия кейсов подчёркнуты тонко, в конце стрелка вправо (без подчёркивания) */
+.caption .ca{display:none}
+@media (max-width:800px){
+  .caption .tt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .caption .ca{display:inline-block;width:1em;height:1em;margin-left:.3em;vertical-align:-.14em}
+}
