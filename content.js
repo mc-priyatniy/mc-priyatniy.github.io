@@ -488,7 +488,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Страница платежей — это главный рабочий инструмент, куда заходят предприниматели, бухгалтеры и представители компаний каждый день, чтобы управлять счетами, отправлять деньги и следить за операциями."
+              "text_ru": "Страница платежей — это главный рабочий инструмент, куда заходят предприниматели, бухгалтеры и представители компаний каждый день, чтобы управлять счетами, отправлять деньги и следить за операциями.",
+              "text_en": "The payments page is the main working tool that entrepreneurs, accountants and company representatives open every day to manage accounts, send money and keep track of operations."
             }
           ]
         },
@@ -498,7 +499,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "На странице не хватало инструментов для повседневной работы с платежами. Поиск нужной операции, фильтрация и повторные переводы или отсутствовали вовсе, или требовали лишних действий и отнимали много времени."
+              "text_ru": "На странице не хватало инструментов для повседневной работы с платежами. Поиск нужной операции, фильтрация и повторные переводы или отсутствовали вовсе, или требовали лишних действий и отнимали много времени.",
+              "text_en": "The page lacked tools for everyday work with payments. Finding a specific operation, filtering and repeating transfers were either missing altogether or required extra steps and took a lot of time."
             },
             {
               "type": "img",
@@ -514,7 +516,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Надо было навести порядок в структуре страницы, ускорить ежедневные сценарии и сделать работу с таблицей комфортной, но при этом сохранить привычный визуальный язык банка."
+              "text_ru": "Надо было навести порядок в структуре страницы, ускорить ежедневные сценарии и сделать работу с таблицей комфортной, но при этом сохранить привычный визуальный язык банка.",
+              "text_en": "The goal was to bring order to the page structure, speed up everyday scenarios and make working with the table comfortable, while keeping the bank’s familiar visual language."
             }
           ]
         },
@@ -524,7 +527,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "**Аудит старого интерфейса**\nСначала мы разобрали текущую страницу сервиса и поняли, что в нём:"
+              "text_ru": "**Аудит старого интерфейса**\nСначала мы разобрали текущую страницу сервиса и поняли, что в нём:",
+              "text_en": "**Auditing the old interface**\nFirst, we went through the current page of the service and found that it had:"
             },
             {
               "type": "list",
@@ -536,6 +540,15 @@ const SITE = {
                 "непонятно, какое действие главное",
                 "нет шаблонов для повторяющихся платежей",
                 "слабая визуальная иерархия, взгляд не цепляется за важное"
+              ],
+              "items_en": [
+                "an overloaded sidebar",
+                "no search bar",
+                "inconvenient filters",
+                "too much clutter in the payments table",
+                "no clear main action",
+                "no templates for recurring payments",
+                "a weak visual hierarchy, so the eye doesn’t catch what matters"
               ]
             },
             {
@@ -546,7 +559,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "**Изучение отзывов**\nЧтобы не опираться только на свой взгляд, пошли читать реальные отзывы пользователей. Это подсветило проблемы, которые не видны при простом аудите: люди жаловались на сложный поиск, непонятные тексты ошибок и отсутствие подсказок, необходимость каждый раз заново вбивать реквизиты."
+              "text_ru": "**Изучение отзывов**\nЧтобы не опираться только на свой взгляд, пошли читать реальные отзывы пользователей. Это подсветило проблемы, которые не видны при простом аудите: люди жаловались на сложный поиск, непонятные тексты ошибок и отсутствие подсказок, необходимость каждый раз заново вбивать реквизиты.",
+              "text_en": "**Studying user reviews**\nTo avoid relying only on our own view, we read real user reviews. They highlighted problems that a simple audit doesn’t reveal: people complained about hard-to-use search, unclear error messages and the lack of hints, and about having to re-enter bank details every time."
             },
             {
               "type": "img",
@@ -556,7 +570,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "**Конкурентный анализ**\nПосмотрели, как те же задачи решают Альфа-банк, Т-банк, МТС Бизнес, Сбербанк, БСПБ, Точка, Kaspi. В фокусе были таблицы, фильтры, поиск, повторные платежи и то, как быстро можно увидеть остаток по счетам. Самые удачные паттерны забрали в основу гипотез."
+              "text_ru": "**Конкурентный анализ**\nПосмотрели, как те же задачи решают Альфа-банк, Т-банк, МТС Бизнес, Сбербанк, БСПБ, Точка, Kaspi. В фокусе были таблицы, фильтры, поиск, повторные платежи и то, как быстро можно увидеть остаток по счетам. Самые удачные паттерны забрали в основу гипотез.",
+              "text_en": "**Competitor analysis**\nWe looked at how the same tasks are solved by Alfa-Bank, T-Bank, MTS Business, Sberbank, BSPB, Tochka and Kaspi. We focused on tables, filters, search, repeat payments and how quickly you can see the account balance. The most successful patterns became the basis of our hypotheses."
             },
             {
               "type": "stack",
@@ -577,7 +592,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "**Интервью и портрет пользователя**\nВыделили две главные роли, которые работают с одним и тем же экраном, но приходят туда за разным: собственник бизнеса, которому важно быстро оценить движение денег, и бухгалтер, который работает в потоке — платежи, документы, повторяющиеся операции.\n\nПровели 4 интервью (2 бухгалтера и 2 ИП, все пользуются разными банками) и собрали потребности обеих групп в формате job stories («*Когда пользуюсь интернет-банком, хочу выставлять необходимые фильтры для платежей, чтобы не тратить время на поиск и сортировку*», «*Когда перевожу деньги, хочу вводить минимум данных, чтобы случайно не ошибиться и не тратить время на ввод*»)."
+              "text_ru": "**Интервью и портрет пользователя**\nВыделили две главные роли, которые работают с одним и тем же экраном, но приходят туда за разным: собственник бизнеса, которому важно быстро оценить движение денег, и бухгалтер, который работает в потоке — платежи, документы, повторяющиеся операции.\n\nПровели 4 интервью (2 бухгалтера и 2 ИП, все пользуются разными банками) и собрали потребности обеих групп в формате job stories («*Когда пользуюсь интернет-банком, хочу выставлять необходимые фильтры для платежей, чтобы не тратить время на поиск и сортировку*», «*Когда перевожу деньги, хочу вводить минимум данных, чтобы случайно не ошибиться и не тратить время на ввод*»).",
+              "text_en": "**Interviews and user portrait**\nWe identified two main roles that work with the same screen but come to it for different reasons: a business owner who needs to quickly assess the movement of money, and an accountant who works in a flow of payments, documents and recurring operations.\n\nWe conducted 4 interviews (2 accountants and 2 sole proprietors, all using different banks) and captured the needs of both groups as job stories (“*When I use internet banking, I want to set the filters I need for payments, so that I don’t waste time on searching and sorting*”, “*When I transfer money, I want to enter as little data as possible, so that I don’t make a mistake or waste time on input*”)."
             },
             {
               "type": "img",
@@ -587,7 +603,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "**Ключевые выводы после общения:**"
+              "text_ru": "**Ключевые выводы после общения:**",
+              "text_en": "**Key takeaways from the conversations:**"
             },
             {
               "type": "list",
@@ -597,11 +614,19 @@ const SITE = {
                 "*Таблица — главный экран.* Навигация и второстепенные элементы не должны съедать полезное пространство, где люди проводят бо́льшую часть времени.",
                 "*Повторы надо ускорять.* Шаблоны и быстрый доступ к прошлым операциям спасают от ручного ввода одних и тех же данных.",
                 "*Не ломаем привычки.* Любые перестановки в меню и функциях важно проверять на живых людях, чтобы редизайн помогал, а не заставлял переучиваться."
+              ],
+              "items_en": [
+                "*Speed matters more than visual appeal.* In a B2B tool, what comes first is always how quickly a person gets their daily tasks done.",
+                "*Different goals, different scenarios.* An owner needs to quickly assess the state of the business and the movement of money, while an accountant needs to work comfortably with a large number of payments and documents.",
+                "*The table is the main screen.* Navigation and secondary elements shouldn’t eat up the useful space where people spend most of their time.",
+                "*Repeats need to be faster.* Templates and quick access to past operations save people from entering the same data by hand again and again.",
+                "*Don’t break habits.* Any rearrangement of the menu and functions should be tested with real people, so that the redesign helps rather than forces them to relearn."
               ]
             },
             {
               "type": "text",
-              "text_ru": "**Гипотезы**\nСтало понятно, на чём сфокусироваться: добавить быстрый поиск и сводку по счёту, очистить таблицу от технического шума и вынести шаблоны на главный экран."
+              "text_ru": "**Гипотезы**\nСтало понятно, на чём сфокусироваться: добавить быстрый поиск и сводку по счёту, очистить таблицу от технического шума и вынести шаблоны на главный экран.",
+              "text_en": "**Hypotheses**\nIt became clear what to focus on: add quick search and an account summary, clear the table of technical noise and bring templates to the main screen."
             },
             {
               "type": "box",
@@ -610,11 +635,18 @@ const SITE = {
                 "**2. Сводка по балансу, доходам и расходам поможет контролировать деньги на одном экране.** Если вывести остаток на счёте и движение средств прямо над таблицей платежей, собственники и бухгалтеры смогут сразу оценивать финансовую картину перед отправкой денег, не переключаясь в раздел выписок.",
                 "**3. Фокус на 4 главных параметрах ускорит сканирование таблицы.** Если убрать из таблицы технические столбцы (номер поручения, 20-значный счёт, точное время изменения) и оставить только дату, контрагента с назначением платежа, статус и сумму, пользователи смогут находить нужную операцию беглым взглядом, не проваливаясь внутрь каждой платёжки.",
                 "**4. Шаблоны упростят совершение повторяющихся платежей.** Если вынести шаблоны в отдельный таб прямо над таблицей и добавить быстрое создание шаблона на основной экран, пользователям будет проще отправлять повторяющиеся платежи (аренда, налоги, постоянные подрядчики) без риска ошибиться в цифрах."
+              ],
+              "paras_en": [
+                "**1. Quick search and tabs above the table will speed up navigation.** If we add a search bar for counterparties and amounts and split operations into clear tabs (incoming, outgoing, drafts), users won’t have to build complex filters just to find the payment they need.",
+                "**2. A summary of balance, income and expenses will help control money on one screen.** If we show the account balance and the movement of funds right above the payments table, owners and accountants can assess the financial picture before sending money, without switching to the statements section.",
+                "**3. Focusing on 4 key parameters will speed up scanning the table.** If we remove technical columns from the table (order number, 20-digit account, exact time of change) and leave only the date, the counterparty with the payment purpose, the status and the amount, users will be able to find the right operation at a glance, without diving into each payment.",
+                "**4. Templates will make recurring payments easier.** If we move templates into a separate tab right above the table and add quick template creation to the main screen, it will be easier for users to send recurring payments (rent, taxes, regular contractors) without the risk of mistyping the numbers."
               ]
             },
             {
               "type": "text",
-              "text_ru": "**Проектирование интерфейса и юзабилити-тестирование**\nСобрали интерактивный прототип и проверили его на 4 респондентах: найти черновики, шаблоны и выполненные платежи, создать новую операцию, скачать платёжку, отфильтровать операции по дате."
+              "text_ru": "**Проектирование интерфейса и юзабилити-тестирование**\nСобрали интерактивный прототип и проверили его на 4 респондентах: найти черновики, шаблоны и выполненные платежи, создать новую операцию, скачать платёжку, отфильтровать операции по дате.",
+              "text_en": "**Interface design and usability testing**\nWe built an interactive prototype and tested it with 4 respondents. Tasks: find drafts, templates and completed payments, create a new operation, download a payment, filter operations by date."
             },
             {
               "type": "img",
@@ -624,7 +656,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "Тестирование показало, что базовая навигация работает хорошо, к примеру, раздел «Черновики» все четверо нашли быстро. Но при этом всплыли неочевидные проблемы:"
+              "text_ru": "Тестирование показало, что базовая навигация работает хорошо, к примеру, раздел «Черновики» все четверо нашли быстро. Но при этом всплыли неочевидные проблемы:",
+              "text_en": "Testing showed that basic navigation works well: for example, all four respondents found the “Drafts” section quickly. But some non-obvious problems came up:"
             },
             {
               "type": "list",
@@ -633,86 +666,12 @@ const SITE = {
                 "**«Повторить платёж» важнее шаблонов.** Подтвердилось, что собственникам бизнеса и бухгалтерам нужны разные сценарии: первые почти не пользуются шаблонами и просят кнопку «Повторить платёж», чтобы просто поменять сумму, а вторые привыкли к шаблонам.",
                 "**Непонятный период в шапке.** Блок «Общее состояние счёта» вызвал вопросы: из него не было понятно, за какой именно период показаны поступления и расходы, и как посмотреть данные за другой месяц.",
                 "**Фильтрация по датам.** При попытке выбрать период почти все сначала кликали на заголовок столбца «Дата» в таблице, а не на иконку календаря."
-              ]
-            },
-            {
-              "type": "text",
-              "text_ru": "**Что доделали после теста**\nНа основе фидбека пересобрали проблемные места."
-            },
-            {
-              "type": "stack",
-              "big": true,
-              "items": [
-                {
-                  "type": "img",
-                  "src": "raif-08.jpg",
-                  "w": 902,
-                  "h": 470
-                },
-                {
-                  "type": "text",
-                  "text_ru": "**Переделали работу со статусами.** Вместо неудобной циклической сортировки добавили нормальный фильтр и теперь выполненные операции выбираются в один клик."
-                }
-              ]
-            },
-            {
-              "type": "stack",
-              "big": true,
-              "items": [
-                {
-                  "type": "img",
-                  "src": "raif-09.jpg",
-                  "w": 902,
-                  "h": 470
-                },
-              ]
-            },
-            {
-              "type": "stack",
-              "big": true,
-              "items": [
-                {
-                  "type": "img",
-                  "src": "raif-10.jpg",
-                  "w": 902,
-                  "h": 470
-                },
-                {
-                  "type": "text",
-                  "text_ru": "**Вынесли «Повторить платёж» на видное место и сделали скачивание очевиднее.** Разделили сценарии для разных ролей: бухгалтеры по-прежнему могут быстро работать через шаблоны, а собственники бизнеса — в один клик дублировать прошлые операции и просто менять сумму."
-                }
-              ]
-            },
-            {
-              "type": "stack",
-              "big": true,
-              "items": [
-                {
-                  "type": "img",
-                  "src": "raif-11.jpg",
-                  "w": 902,
-                  "h": 470
-                },
-                {
-                  "type": "text",
-                  "text_ru": "**Навели порядок в блоке «Общее состояние счёта».** Подписали точный период, за который отображаются поступления и расходы, чтобы не возникало вопросов «за какой месяц эти цифры» и как посмотреть другие даты."
-                }
-              ]
-            },
-            {
-              "type": "stack",
-              "big": true,
-              "items": [
-                {
-                  "type": "img",
-                  "src": "raif-12.jpg",
-                  "w": 902,
-                  "h": 470
-                },
-                {
-                  "type": "text",
-                  "text_ru": "**Привязали выбор периода к столбцу «Дата».** Так как почти все респонденты в первую очередь кликали именно в таблицу, а не на отдельную иконку календаря, мы сделали сценарий фильтрации по датам более интуитивным и поправили сам календарь."
-                }
+              ],
+              "items_en": [
+                "**Sorting instead of a filter.** In the task “Select only completed payments”, respondents went to the “Status” column and were surprised that it was not a filter but a cyclic sort: they had to click several times before the rows they needed rose to the top.",
+                "**“Repeat payment” matters more than templates.** It was confirmed that business owners and accountants need different scenarios: the former rarely use templates and ask for a “Repeat payment” button to simply change the amount, while the latter are used to templates.",
+                "**Unclear period in the header.** The “Account overview” block raised questions: it wasn’t clear for which period the income and expenses were shown, or how to see data for another month.",
+                "**Filtering by date.** When trying to choose a period, almost everyone first clicked the “Date” column header in the table rather than the calendar icon."
               ]
             }
           ]
@@ -722,16 +681,111 @@ const SITE = {
           "title_en": "Result",
           "blocks": [
             {
-              "type": "text",
-              "text_ru": "Из перегруженной таблицы и запутанного меню получилась нормальная рабочая страница платежей для бухгалтеров и предпринимателей."
+              "type": "stack",
+              "big": true,
+              "items": [
+                {
+                  "type": "img",
+                  "src": "raif-13.jpg",
+                  "w": 902,
+                  "h": 508
+                },
+                {
+                  "type": "text",
+                  "text_ru": "На основе фидбека пересобрали проблемные места. Действия в строках привязаны к статусу: для выполненных платежей доступны «Повторить» и «Скачать», для черновиков — редактирование и удаление, а для отклонённых — «Повторить» и информация от банка.",
+                  "text_en": "Based on the feedback, we reworked the problem areas. Row actions are tied to the status: completed payments offer “Repeat” and “Download”, drafts offer editing and deletion, and rejected payments offer “Repeat” and the bank’s message."
+                }
+              ]
             },
             {
-              "type": "list",
-              "items_ru": [
-                "Разделили операции на входящие, исходящие, черновики и шаблоны, заменили старую логику статусов фильтром и вынесли скачивание с быстрым повтором.",
-                "Добавили период в верхнем блоке состояния счёта, привязали выбор дат к клику в таблице.",
-                "Проверили всё на пользователях: провели аудит и интервью, а после юзабилити-теста довели интерфейс до ума."
+              "type": "stack",
+              "big": true,
+              "items": [
+                {
+                  "type": "img",
+                  "src": "raif-14.jpg",
+                  "w": 902,
+                  "h": 508
+                },
+                {
+                  "type": "text",
+                  "text_ru": "При фильтрации по статусу список сжимается до исполненных операций, а счётчик внизу сразу показывает объём выборки. Пользователь видит только выбранные платежи и может выгрузить или повторить нужный.",
+                  "text_en": "When filtering by status, the list narrows down to completed operations, and the counter at the bottom immediately shows the size of the selection. The user sees only the chosen payments and can export or repeat the one they need."
+                }
               ]
+            },
+            {
+              "type": "stack",
+              "big": true,
+              "items": [
+                {
+                  "type": "img",
+                  "src": "raif-15.jpg",
+                  "w": 902,
+                  "h": 508
+                },
+                {
+                  "type": "text",
+                  "text_ru": "Календарь объединяет быстрые пресеты и ручной ввод, задаёт период выписки и синхронно обновляет экран: фильтрует строки и пагинацию в таблице, а в верхнем блоке пересчитывает поступления и расходы.",
+                  "text_en": "The calendar combines quick presets and manual input, sets the statement period and updates the screen in sync: it filters the rows and pagination in the table and recalculates income and expenses in the top block."
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "big": true,
+              "items": [
+                {
+                  "type": "img",
+                  "src": "raif-16.jpg",
+                  "w": 902,
+                  "h": 508
+                },
+                {
+                  "type": "text",
+                  "text_ru": "Панель создания платежа открывается сбоку поверх таблицы. Счёт списания, НДС, срочность и очерёдность собраны в одном сценарии, чтобы платёж можно было сразу отправить на подпись.",
+                  "text_en": "The payment creation panel opens from the side over the table. The debit account, VAT, urgency and priority are gathered in a single scenario, so that a payment can be sent for signing right away."
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "big": true,
+              "items": [
+                {
+                  "type": "img",
+                  "src": "raif-17.jpg",
+                  "w": 902,
+                  "h": 508
+                },
+                {
+                  "type": "text",
+                  "text_ru": "Панель создания шаблона имеет тот же паттерн.",
+                  "text_en": "The template creation panel follows the same pattern."
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "big": true,
+              "items": [
+                {
+                  "type": "img",
+                  "src": "raif-18.jpg",
+                  "w": 902,
+                  "h": 506
+                },
+                {
+                  "type": "text",
+                  "text_ru": "Клик по строке открывает платёжное поручение с реквизитами, суммой, статусом и историей проводки. Действия вроде подписи, скачивания, печати или отклонения находятся рядом с документом.",
+                  "text_en": "Clicking a row opens the payment order with its details, amount, status and processing history. Actions such as signing, downloading, printing or rejecting are right next to the document."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text_ru": "Работа над одной страницей потребовала пересмотреть саму логику управления платежами. Исследование показало, насколько по-разному предприниматели и бухгалтеры используют один и тот же инструмент, а тестирование прототипа помогло выявить расхождения между нашими гипотезами и реальным поведением пользователей.\n\nВ результате мы превратили таблицу платёжных поручений в полноценное рабочее пространство, которое объединяет контроль движения средств, создание и обработку платежей, работу с документами и повторяющимися операциями. При этом удалось расширить функциональность страницы, сохранив высокую плотность данных и привычные пользователям сценарии работы.\n\nКлючевым результатом стало то, что теперь пользователь может пройти весь путь от оценки состояния счёта до отправки платежа и контроля его исполнения, не покидая одной страницы.",
+              "text_en": "Working on a single page required rethinking the very logic of payment management. The research showed how differently entrepreneurs and accountants use the same tool, and prototype testing helped reveal the gaps between our hypotheses and the real behavior of users.\n\nAs a result, we turned the payment orders table into a full-fledged workspace that combines control of cash flow, creation and processing of payments, work with documents and recurring operations. We managed to expand the page’s functionality while keeping high data density and the scenarios users are used to.\n\nThe key result is that a user can now go the whole way, from checking the account balance to sending a payment and tracking its execution, without leaving a single page."
             }
           ]
         }
