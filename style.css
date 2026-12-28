@@ -275,3 +275,6 @@ body.dn .totop{bottom:84px}
 /* линия-разделитель внутри блока (между блоками как между разделами) */
 .bhr{border:0;border-top:1px solid var(--line);margin:calc(24 * var(--u)) 0;width:100%}
 @media (max-width:800px){.bhr{margin:12px 0}}
+
+/* на весь экран: у картинок блока «Результат» та же тень (светлая тема) */
+:root:not([data-theme="dark"]) .zoom.res img{box-shadow:0 14px 44px rgba(0,0,0,.16),0 3px 10px rgba(0,0,0,.10)}

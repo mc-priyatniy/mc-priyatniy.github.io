@@ -260,7 +260,7 @@
     if (!im || !window.matchMedia("(min-width:801px)").matches) return;
     closeBig();
     big = document.createElement("div");
-    big.className = "zoom";
+    big.className = "zoom" + (im.closest(".stack.res") ? " res" : "");
     var row = im.closest(".imgs");
     var list = row ? [].slice.call(row.querySelectorAll("img")) : [im];
     big.style.setProperty("--n", list.length);
