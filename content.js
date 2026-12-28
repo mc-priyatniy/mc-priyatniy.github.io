@@ -578,12 +578,6 @@ const SITE = {
               "items": [
                 {
                   "type": "img",
-                  "src": "raif-04.png",
-                  "w": 902,
-                  "h": 364
-                },
-                {
-                  "type": "img",
                   "src": "raif-05.png",
                   "w": 902,
                   "h": 309
