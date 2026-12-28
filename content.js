@@ -478,7 +478,7 @@ const SITE = {
     {
       title_ru: "Редизайн страницы платежей для юридических лиц, Райффайзен Банк",
       title_en: "Payments page redesign for business clients, Raiffeisen Bank",
-      year: "2025", read_ru: "9 мин", read_en: "9 min",
+      year: "2024", read_ru: "9 мин", read_en: "9 min",
       cover: "cover-raif.png",
       images: ["cover-raif.png"],
       sections: [
