@@ -86,7 +86,7 @@
       '</section><div class="grid">' +
       SITE.cases.map(function (c, i) {
         var img = c.cover ? '<img src="' + src(c.cover) + '" alt="">' : "";
-        return '<a class="case" href="#case-' + (i + 1) + '"><div class="tile">' + img + "</div>" +
+        return '<a class="case" href="#case-' + (i + 1) + '"><div class="tile">' + img + '<span class="go">' + icon("M3 13L13 3M5 3h8v8", 26) + "</span></div>" +
           '<div class="caption"><h2>' + t(c, "title") + '</h2><span class="year">' + esc(c.year) + "</span></div></a>";
       }).join("") + "</div></main>" + contacts();
   }
