@@ -256,3 +256,9 @@ body.dn .totop{bottom:84px}
   .caption .tt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
   .caption .ca{display:inline-block;width:1em;height:1em;margin-left:calc(.3em - 1px);vertical-align:-.14em;position:relative;top:1px}
 }
+
+/* моб: стрелки у ссылок внизу такого же размера, как у названий кейсов */
+@media (max-width:800px){
+  .contacts a{gap:3px}
+  .contacts svg{width:14px;height:14px;position:relative;top:1px}
+}
