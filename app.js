@@ -55,7 +55,7 @@
   }
   // большое фото сначала нарисовано крупными пикселями, а после клика становится обычным
   var PIXELS = 12;        // сколько квадратиков по ширине: меньше число = крупнее пиксели
-  var HAND = '<svg class="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 13V5.5a1.5 1.5 0 0 1 3 0V11l.3-.05a1.4 1.4 0 0 1 1.7 1l.1.05a1.4 1.4 0 0 1 1.9.9 1.4 1.4 0 0 1 1.5 1.4V16c0 3-2 5.5-5 5.5H11c-1.7 0-2.6-.7-3.5-1.9L4.6 15.8a1.3 1.3 0 0 1 2-1.6L8.5 16z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+  var HAND = '<img class="cur cur-hand" src="cursor-hand.png" alt="" width="99" height="102"><img class="cur cur-arrow" src="cursor-arrow.png" alt="" width="86" height="116">';
   var revealed = false;   // после клика фото остается обычным, пока страницу не перезагрузят
   function pixelate() {
     var canvas = app.querySelector(".pix canvas");
