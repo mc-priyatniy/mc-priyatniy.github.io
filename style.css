@@ -242,8 +242,8 @@ body.dn .totop{bottom:84px}
 
 /* главная: названия кейсов (только десктоп) */
 @media (min-width:801px){
-  .caption h2{text-decoration:underline;text-decoration-thickness:0;text-underline-offset:.22em;transition:text-decoration-thickness .15s}
-  .case:hover .caption h2,.case:focus-visible .caption h2{text-decoration-thickness:3px}
+  .caption h2{text-decoration:none}
+  .case:hover .caption h2,.case:focus-visible .caption h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.22em}
 }
 /* картинки-подсказки рядом с фоткой: рука на мобиле, стрелка на десктопе; после клика пропадают */
 @media (min-width:801px){.pix .cur-arrow{display:block;left:80%;top:84%;width:22px;height:auto}}
@@ -252,4 +252,6 @@ body.dn .totop{bottom:84px}
 
 /* моб: квадрат со стрелкой в правом верхнем углу карточки */
 .tile .go{display:none}
-@media (max-width:800px){.tile .go{display:flex;position:absolute;top:0;right:0;width:44px;height:44px;align-items:center;justify-content:center;background:var(--dark);color:var(--on-dark)}}
+@media (max-width:800px){.tile .go{display:flex;position:absolute;top:0;right:0;width:32px;height:32px;align-items:center;justify-content:center;background:var(--dark);color:var(--on-dark)}}
+
+@media (max-width:800px){.tile .go svg{width:18px;height:18px}}
