@@ -261,11 +261,11 @@ const SITE = {
               { type: "img", src: "mfo-11.png", w: 310, h: 97, bleed: [24, 16, 32] },
               { type: "text", text_ru: "Если всё в порядке и заём одобрен, то деньги переводятся на банковскую карту, добавленную на этапе оформления,...", text_en: "If everything is fine and the loan is approved, the money is transferred to the bank card added during the application,..." }
             ] },
-            { type: "video", id: "1203274276" },
+            { type: "clip", src: "mfo-video2.mp4" },
             { type: "text", text_ru: "...а клиент попадает на главный экран, где есть вся инфа о займе, сроке погашения, графике платежей, виден объём допуслуг, история займов, доступны необходимые документы. С этого момента меняется основная задача пользователя: теперь ему важно не получить деньги, а контролировать задолженность и своевременно её погасить.", text_en: "...and the customer lands on the home screen, which has all the information about the loan, the repayment date and the payment schedule, shows the volume of additional services and the loan history, and gives access to the necessary documents. From this moment the user’s main task changes: now what matters is not getting the money but keeping track of the debt and repaying it on time." },
             { type: "img", src: "mfo-12.png", w: 292, h: 595, phone: true },
             { type: "text", text_ru: "Когда подходит срок погашения, система рассказывает, как продлить заём.", text_en: "When the repayment date approaches, the system explains how to extend the loan." },
-            { type: "video", id: "1203274809" },
+            { type: "clip", src: "mfo-video3.mp4" },
             { type: "text", text_ru: "Заявка может долго рассматриваться, могут быть запрошены дополнительные документы перед выдачей, наконец, она может быть не одобрена. На этапе выдачи может подключаться сценарий долимитирования, после выдачи при неуплате или длительной просрочке долг клиента могут продать, а при своевременном погашении могут возникнуть ошибки при списании средств или подтверждении платежа, платёж может не пройти или поступить с задержкой.", text_en: "An application can be under review for a long time, additional documents may be requested before issuing, and finally it may be rejected. At the issuing stage a limit-increase scenario may kick in; after issuing, in case of non-payment or a long delay the customer’s debt may be sold, and with timely repayment there may be errors when charging funds or confirming a payment, or a payment may fail or arrive with a delay." },
             { type: "img", src: "mfo-13.png", w: 924, h: 594, scroll: true },
             { type: "text", text_ru: "На всё это предусмотрены отдельные экраны, состояния системы, тексты и уведомления, которые помогают пользователю понимать, что происходит с его заявкой или активным займом и какие действия ему доступны на каждом этапе.", text_en: "Separate screens, system states, texts and notifications are provided for all of this; they help the user understand what is happening with their application or active loan and which actions are available at each stage." },
@@ -281,7 +281,6 @@ const SITE = {
             { type: "img", src: "mfo-18.png", w: 1240, h: 594, scroll: true },
             { type: "text", text_ru: "В «Ещё» живут история займов, документы, акции, новости, контакты и настройки. Есть возможность оценить приложение, дать обратную связь.", text_en: "“More” holds the loan history, documents, promotions, news, contacts and settings. You can rate the app and leave feedback." },
             { type: "img", src: "mfo-19.png", w: 902, h: 581 },
-            { type: "video", id: "1203278164" },
             { type: "text", text_ru: "Также был разработан редизайн десктопной версии сервиса и адаптивная мобильная веб-версия: пересмотрели сетку и структуру страниц, обновили блоки и меню, типографику, цветовую палитру и набор иконок. Особое внимание уделили текстам и иерархии информации: важные действия и данные стали заметнее, а расположение элементов — логичнее. На данный момент макеты переданы в разработку.", text_en: "The desktop version of the service was also redesigned, along with the development of a responsive mobile web version. The layout grid and page structure were reconsidered, while interface components, menus, typography, the color palette, and the icon set were updated. Particular attention was paid to interface copy and information hierarchy: key actions and information became more prominent, and the arrangement of interface elements became more intuitive. The designs have now been handed over to the development team." },
             { type: "img", src: "mfo-20.png", w: 902, h: 560 },
             { type: "links", items: [
@@ -296,7 +295,13 @@ const SITE = {
           blocks: [
             { type: "text", text_ru: "Задача начиналась с обновления интерфейса, но переросла в пересмотр архитектуры всего продукта: от логики оформления займа до навигации, текстов и запуска единого визуального языка на вебе и в приложении.", text_en: "The task began as an interface update but grew into a rethink of the architecture of the whole product: from the loan application logic to navigation, copy and the launch of a unified visual language on the web and in the app." },
             { type: "nlist", items_ru: [
-              "**Переработали ключевые разделы и сценарии приложения.** Обновили регистрацию и авторизацию, оформление займа, главный экран, профиль, платежи и продление, обращения, поддержку и раздел «Ещё». Проработали системные состояния: рассмотрение заявки, одобрение, отказ, подтверждение, другие нестандартные ситуации.",
+              "**Переработали ключевые разделы и сценарии приложения.** Обновили регистрацию и авторизацию, оформление займа, главный экран, профиль, платежи и продление, обращения, поддержку и раздел «Ещё». Проработали системные состояния: рассмотрение заявки, одобрение, отказ, подтверждение, другие нестандартные ситуации."
+            ],
+            items_en: [
+              "**Reworked the key sections and flows of the app.** Updated registration and authorisation, loan application, the home screen, profile, payments and extension, requests and support, and the “More” section. Worked through system states: application under review, approval, rejection, confirmation and other edge cases."
+            ] },
+            { type: "clip", src: "mfo-video4.mp4" },
+            { type: "nlist", start: 2, items_ru: [
               "**Пересмотрели структуру и навигацию приложения.** Вынесли ключевые действия (оформление, оплату и продление займа) в раздел «Мой заём», отдельно выделили «Профиль» и «Поддержку», а второстепенные настройки, документы и историю операций собрали в разделе «Ещё».",
               "**Пересмотрели tone of voice и избавились от канцеляризмов.** Упростили формулировки по всему приложению, заменили юридические термины на понятные условия, вывели на первый план сумму, дату платежа и статус заявки.",
               "**Разработали дополнительный инструмент взаимодействия с клиентами.** На главном экране появился канал коммуникации в формате сториз для публикации финансовых советов, новостей, акций и предложений партнёров. Также проработали раздел поддержки с FAQ, чатом с оператором и возможностью прикреплять файлы, а также систему официальных обращений с тематическими категориями и загрузкой документов.",
@@ -304,7 +309,6 @@ const SITE = {
               "**Расширили проект на другие платформы.** Параллельно с мобильным приложением разработали обновлённую десктопную версию личного кабинета и адаптивную мобильную веб-версию."
             ],
             items_en: [
-              "**Reworked the key sections and flows of the app.** Updated registration and authorisation, loan application, the home screen, profile, payments and extension, requests and support, and the “More” section. Worked through system states: application under review, approval, rejection, confirmation and other edge cases.",
               "**Rethought the app’s structure and navigation.** Moved the key actions (applying for, paying and extending a loan) into the “My loan” section, separated “Profile” and “Support”, and collected secondary settings, documents and operation history in the “More” section.",
               "**Reviewed the tone of voice and got rid of bureaucratic language.** Simplified wording across the app, replaced legal terms with plain conditions, and brought the amount, payment date and application status to the foreground.",
               "**Built additional tools for interacting with customers.** The home screen now has a communication channel in the form of stories for publishing financial tips, news, promotions and partner offers. We also designed a support section with an FAQ, an operator chat with the ability to attach files, and a system of official requests with thematic categories and document upload.",

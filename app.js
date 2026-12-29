@@ -118,7 +118,7 @@
     if (b.type === "hr") return '<hr class="bhr">';
     if (b.type === "text") return "<p>" + F(L(b, "text")) + "</p>";
     if (b.type === "list") return "<ul>" + items(L(b, "items")) + "</ul>";
-    if (b.type === "nlist") return "<ol" + (b.plain ? ' class="plain"' : "") + ">" + items(L(b, "items")) + "</ol>";
+    if (b.type === "nlist") return "<ol" + (b.plain ? ' class="plain"' : "") + (b.start ? ' start="' + Number(b.start) + '"' : "") + ">" + items(L(b, "items")) + "</ol>";
     if (b.type === "box") {
       return '<div class="box">' + (L(b, "title") ? "<p><strong>" + F(L(b, "title")) + "</strong></p>" : "") +
         (L(b, "paras") ? L(b, "paras").map(function (x) { return "<p>" + F(x) + "</p>"; }).join("") : "") +
