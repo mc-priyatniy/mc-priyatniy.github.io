@@ -128,8 +128,11 @@
     if (b.type === "h") return "<h3>" + F(L(b, "text")) + "</h3>";
     if (b.type === "img") return fig(b);
     if (b.type === "stack") return '<div class="stack' + (b.big ? " big" : "") + (b.cls ? " " + b.cls : "") + '">' + b.items.map(block).join("") + "</div>";
+    if (b.type === "clip") {
+      return '<div class="clip"><video src="' + esc(b.src) + '" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video></div>';
+    }
     if (b.type === "video") {
-      return '<div class="vid"><iframe data-vimeo src="https://player.vimeo.com/video/' + esc(b.id) + "?" + (b.hash ? "h=" + esc(b.hash) + "&amp;" : "") +
+      return '<div class="vid"' + (b.zoom ? ' style="--z:' + Number(b.zoom) + '"' : "") + '><iframe data-vimeo src="https://player.vimeo.com/video/' + esc(b.id) + "?" + (b.hash ? "h=" + esc(b.hash) + "&amp;" : "") +
         'muted=1&amp;loop=1&amp;playsinline=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" title="Video" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
     }
     if (b.type === "links") {
@@ -202,6 +205,7 @@
     app.innerHTML = isCase ? casePage(i) : home();
     pixelate();
     videos();
+    document.querySelectorAll(".clip video").forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
     document.documentElement.lang = lang;
     document.title = (isCase ? SITE.cases[i]["title_" + lang] + " · " : "") + SITE["name_" + lang];
   }

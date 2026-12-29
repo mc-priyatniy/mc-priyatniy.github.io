@@ -250,9 +250,10 @@ const SITE = {
             { type: "img", src: "mfo-07.png", w: 902, h: 476 },
             { type: "text", text_ru: "Основной сценарий — взятие денег и последующее погашение. Всё начинается с авторизации/регистрации, после чего клиент попадает на главный экран, откуда получает доступ к основным функциям управления займом и личной информации. Можно зарегистрироваться через проверенных провайдеров или просто загрузить фотографию паспорта, чтобы система сама распознала данные.", text_en: "The main scenario is taking the money and repaying it later. It all starts with authorisation / registration, after which the customer lands on the home screen, from where they get access to the main loan management functions and their personal information. You can register through trusted providers or simply upload a photo of your passport so the system recognises the data itself." },
             { type: "img", src: "mfo-08.png", w: 1241, h: 594, scroll: true },
-            { type: "text", text_ru: "Процесс оформления начинается с калькулятора, где выбирается сумма и срок займа, виден график платежей при выборе тех или иных параметров. Сразу после этого клиент видит основные условия: процентную ставку, дату возврата, может применить промокод.", text_en: "The application process starts with a calculator where the amount and term of the loan are chosen, and the payment schedule is visible as you change the parameters. Right after that the customer sees the main terms: the interest rate, the return date, and can apply a promo code." },
+            { type: "text", text_ru: "Процесс оформления начинается с калькулятора, где выбирается сумма и срок займа, виден график платежей при выборе тех или иных параметров.", text_en: "The application process starts with a calculator where the amount and term of the loan are chosen, and the payment schedule is visible as you change the parameters." },
             { type: "img", src: "mfo-09.png", w: 924, h: 594, scroll: true },
-            { type: "video", id: "1203273072" },
+            { type: "text", text_ru: "Сразу после этого клиент видит основные условия: процентную ставку, дату возврата, может применить промокод.", text_en: "Right after that the customer sees the main terms: the interest rate, the return date, and can apply a promo code." },
+            { type: "clip", src: "mfo-video.mp4" },
             { type: "text", text_ru: "Мы переработали блоки допуслуг на этапе оформления. Они должны быть подключены по умолчанию — такова позиция бизнеса. Смогли упростить отказ от услуг до одного клика, сделать кнопку однозначной и понятной, чтобы у клиента не было ощущения, что ему что-то навязывают или намеренно скрывают.", text_en: "We reworked the additional services blocks at the application stage. They have to be enabled by default, which is the business’s position. We managed to make declining services a one-click action and to make the button unambiguous and clear, so the customer doesn’t feel that something is being imposed on them or deliberately hidden." },
             { type: "img", src: "mfo-10.png", w: 292, h: 595, phone: true },
             { type: "stack", items: [
@@ -362,8 +363,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "Спроектировать MVP интерфейса модуля AntiFraud, где человек и модель работают в связке. Сложность была в поиске баланса. Интерфейс должен быть быстрым и простым для потоковой работы, но при этом давать оператору контекст для осознанного решения.",
-              "text_en": "Design the MVP interface of the AntiFraud module, where a human and a model work together. The difficulty was in finding a balance. The interface had to be fast and simple for high-volume work, while still giving the operator the context to make an informed decision."
+              "text_ru": "Спроектировать MVP интерфейса модуля AntiFraud, где человек и модель работают в связке. Сложность была в поиске баланса, ведь интерфейс должен быть быстрым и простым для потоковой работы, и при этом давать оператору контекст для осознанного решения. Работали в паре с продакт-менеджером.",
+              "text_en": "Design an MVP interface for the AntiFraud module, where a human and a model work together. The challenge was finding a balance: the interface had to be fast and simple for high-volume work, while still giving the operator the context to make an informed decision. I worked in a pair with a product manager."
             }
           ]
         },
@@ -527,8 +528,8 @@ const SITE = {
           "blocks": [
             {
               "type": "text",
-              "text_ru": "**Аудит старого интерфейса**\nСначала мы разобрали текущую страницу сервиса и поняли, что в нём:",
-              "text_en": "**Auditing the old interface**\nFirst, we went through the current page of the service and found that it had:"
+              "text_ru": "**Аудит старого интерфейса**\nСначала я разобрал текущую страницу сервиса и понял, что в ней:",
+              "text_en": "**Auditing the old interface**\nFirst, I went through the current page of the service and found that it had:"
             },
             {
               "type": "list",
@@ -559,8 +560,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "**Изучение отзывов**\nЧтобы не опираться только на свой взгляд, пошли читать реальные отзывы пользователей. Это подсветило проблемы, которые не видны при простом аудите: люди жаловались на сложный поиск, непонятные тексты ошибок и отсутствие подсказок, необходимость каждый раз заново вбивать реквизиты.",
-              "text_en": "**Studying user reviews**\nTo avoid relying only on our own view, we read real user reviews. They highlighted problems that a simple audit doesn’t reveal: people complained about hard-to-use search, unclear error messages and the lack of hints, and about having to re-enter bank details every time."
+              "text_ru": "**Изучение отзывов**\nЧтобы не опираться только на свой взгляд, я прочитал реальные отзывы пользователей. Это подсветило проблемы, которые не видны при простом аудите: люди жаловались на сложный поиск, непонятные тексты ошибок и отсутствие подсказок, необходимость каждый раз заново вбивать реквизиты.",
+              "text_en": "**Studying user reviews**\nTo avoid relying only on my own view, I read real user reviews. They highlighted problems that a simple audit doesn’t reveal: people complained about hard-to-use search, unclear error messages and the lack of hints, and about having to re-enter bank details every time."
             },
             {
               "type": "img",
@@ -570,8 +571,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "**Конкурентный анализ**\nПосмотрели, как те же задачи решают Альфа-банк, Т-банк, МТС Бизнес, Сбербанк, БСПБ, Точка, Kaspi. В фокусе были таблицы, фильтры, поиск, повторные платежи и то, как быстро можно увидеть остаток по счетам. Самые удачные паттерны забрали в основу гипотез.",
-              "text_en": "**Competitor analysis**\nWe looked at how the same tasks are solved by Alfa-Bank, T-Bank, MTS Business, Sberbank, BSPB, Tochka and Kaspi. We focused on tables, filters, search, repeat payments and how quickly you can see the account balance. The most successful patterns became the basis of our hypotheses."
+              "text_ru": "**Конкурентный анализ**\nЯ посмотрел, как те же задачи решают Альфа-банк, Т-банк, МТС Бизнес, Сбербанк, БСПБ, Точка, Kaspi. В фокусе были таблицы, фильтры, поиск, повторные платежи и то, как быстро можно увидеть остаток по счетам. Самые удачные паттерны я взял в основу гипотез.",
+              "text_en": "**Competitor analysis**\nI looked at how the same tasks are solved by Alfa-Bank, T-Bank, MTS Business, Sberbank, BSPB, Tochka and Kaspi. I focused on tables, filters, search, repeat payments and how quickly you can see the account balance. The most successful patterns became the basis of my hypotheses."
             },
             {
               "type": "stack",
@@ -586,8 +587,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "**Интервью и портрет пользователя**\nВыделили две главные роли, которые работают с одним и тем же экраном, но приходят туда за разным: собственник бизнеса, которому важно быстро оценить движение денег, и бухгалтер, который работает в потоке — платежи, документы, повторяющиеся операции.\n\nПровели 4 интервью (2 бухгалтера и 2 ИП, все пользуются разными банками) и собрали потребности обеих групп в формате job stories («*Когда пользуюсь интернет-банком, хочу выставлять необходимые фильтры для платежей, чтобы не тратить время на поиск и сортировку*», «*Когда перевожу деньги, хочу вводить минимум данных, чтобы случайно не ошибиться и не тратить время на ввод*»).",
-              "text_en": "**Interviews and user portrait**\nWe identified two main roles that work with the same screen but come to it for different reasons: a business owner who needs to quickly assess the movement of money, and an accountant who works in a flow of payments, documents and recurring operations.\n\nWe conducted 4 interviews (2 accountants and 2 sole proprietors, all using different banks) and captured the needs of both groups as job stories (“*When I use internet banking, I want to set the filters I need for payments, so that I don’t waste time on searching and sorting*”, “*When I transfer money, I want to enter as little data as possible, so that I don’t make a mistake or waste time on input*”)."
+              "text_ru": "**Интервью и портрет пользователя**\nЯ выделил две главные роли, которые работают с одним и тем же экраном, но приходят туда за разным: собственник бизнеса, которому важно быстро оценить движение денег, и бухгалтер, который работает в потоке — платежи, документы, повторяющиеся операции.\n\nЯ провёл 4 интервью (2 бухгалтера и 2 ИП, все пользуются разными банками) и собрал потребности обеих групп в формате job stories («*Когда пользуюсь интернет-банком, хочу выставлять необходимые фильтры для платежей, чтобы не тратить время на поиск и сортировку*», «*Когда перевожу деньги, хочу вводить минимум данных, чтобы случайно не ошибиться и не тратить время на ввод*»).",
+              "text_en": "**Interviews and user portrait**\nI identified two main roles that work with the same screen but come to it for different reasons: a business owner who needs to quickly assess the movement of money, and an accountant who works in a flow of payments, documents and recurring operations.\n\nI conducted 4 interviews (2 accountants and 2 sole proprietors, all using different banks) and captured the needs of both groups as job stories (“*When I use internet banking, I want to set the filters I need for payments, so that I don’t waste time on searching and sorting*”, “*When I transfer money, I want to enter as little data as possible, so that I don’t make a mistake or waste time on input*”)."
             },
             {
               "type": "img",
@@ -619,8 +620,8 @@ const SITE = {
             },
             {
               "type": "text",
-              "text_ru": "**Гипотезы**\nСтало понятно, на чём сфокусироваться: добавить быстрый поиск и сводку по счёту, очистить таблицу от технического шума и вынести шаблоны на главный экран.",
-              "text_en": "**Hypotheses**\nIt became clear what to focus on: add quick search and an account summary, clear the table of technical noise and bring templates to the main screen."
+              "text_ru": "**Гипотезы**\nЯ решил сфокусироваться на том, чтобы добавить быстрый поиск и сводку по счёту, очистить таблицу от технического шума и вынести шаблоны на главный экран.",
+              "text_en": "**Hypotheses**\nI decided to focus on adding quick search and an account summary, clearing the table of technical noise and bringing templates to the main screen."
             },
             {
               "type": "box",
@@ -631,16 +632,16 @@ const SITE = {
                 "**4. Шаблоны упростят совершение повторяющихся платежей.** Если вынести шаблоны в отдельный таб прямо над таблицей и добавить быстрое создание шаблона на основной экран, пользователям будет проще отправлять повторяющиеся платежи (аренда, налоги, постоянные подрядчики) без риска ошибиться в цифрах."
               ],
               "paras_en": [
-                "**1. Quick search and tabs above the table will speed up navigation.** If we add a search bar for counterparties and amounts and split operations into clear tabs (incoming, outgoing, drafts), users won’t have to build complex filters just to find the payment they need.",
-                "**2. A summary of balance, income and expenses will help control money on one screen.** If we show the account balance and the movement of funds right above the payments table, owners and accountants can assess the financial picture before sending money, without switching to the statements section.",
-                "**3. Focusing on 4 key parameters will speed up scanning the table.** If we remove technical columns from the table (order number, 20-digit account, exact time of change) and leave only the date, the counterparty with the payment purpose, the status and the amount, users will be able to find the right operation at a glance, without diving into each payment.",
-                "**4. Templates will make recurring payments easier.** If we move templates into a separate tab right above the table and add quick template creation to the main screen, it will be easier for users to send recurring payments (rent, taxes, regular contractors) without the risk of mistyping the numbers."
+                "**1. Quick search and tabs above the table will speed up navigation.** If I add a search bar for counterparties and amounts and split operations into clear tabs (incoming, outgoing, drafts), users won’t have to build complex filters just to find the payment they need.",
+                "**2. A summary of balance, income and expenses will help control money on one screen.** If I show the account balance and the movement of funds right above the payments table, owners and accountants can assess the financial picture before sending money, without switching to the statements section.",
+                "**3. Focusing on 4 key parameters will speed up scanning the table.** If I remove technical columns from the table (order number, 20-digit account, exact time of change) and leave only the date, the counterparty with the payment purpose, the status and the amount, users will be able to find the right operation at a glance, without diving into each payment.",
+                "**4. Templates will make recurring payments easier.** If I move templates into a separate tab right above the table and add quick template creation to the main screen, it will be easier for users to send recurring payments (rent, taxes, regular contractors) without the risk of mistyping the numbers."
               ]
             },
             {
               "type": "text",
-              "text_ru": "**Проектирование интерфейса и юзабилити-тестирование**\nСобрали интерактивный прототип и проверили его на 4 респондентах: найти черновики, шаблоны и выполненные платежи, создать новую операцию, скачать платёжку, отфильтровать операции по дате.",
-              "text_en": "**Interface design and usability testing**\nWe built an interactive prototype and tested it with 4 respondents. Tasks: find drafts, templates and completed payments, create a new operation, download a payment, filter operations by date."
+              "text_ru": "**Проектирование интерфейса и юзабилити-тестирование**\nЯ собрал интерактивный прототип и проверил его на 4 респондентах: найти черновики, шаблоны и выполненные платежи, создать новую операцию, скачать платёжку, отфильтровать операции по дате.",
+              "text_en": "**Interface design and usability testing**\nI built an interactive prototype and tested it with 4 respondents. Tasks: find drafts, templates and completed payments, create a new operation, download a payment, filter operations by date."
             },
             {
               "type": "img",
@@ -686,8 +687,8 @@ const SITE = {
                 },
                 {
                   "type": "text",
-                  "text_ru": "На основе фидбека пересобрали проблемные места. Действия в строках привязаны к статусу: для выполненных платежей доступны «Повторить» и «Скачать», для черновиков — редактирование и удаление, а для отклонённых — «Повторить» и информация от банка.",
-                  "text_en": "Based on the feedback, we reworked the problem areas. Row actions are tied to the status: completed payments offer “Repeat” and “Download”, drafts offer editing and deletion, and rejected payments offer “Repeat” and the bank’s message."
+                  "text_ru": "На основе фидбека я пересобрал проблемные места. Действия в строках привязаны к статусу: для выполненных платежей доступны «Повторить» и «Скачать», для черновиков — редактирование и удаление, а для отклонённых — «Повторить» и информация от банка.",
+                  "text_en": "Based on the feedback, I reworked the problem areas. Row actions are tied to the status: completed payments offer “Repeat” and “Download”, drafts offer editing and deletion, and rejected payments offer “Repeat” and the bank’s message."
                 }
               ]
             },
@@ -779,8 +780,8 @@ const SITE = {
             { "type": "hr" },
             {
               "type": "text",
-              "text_ru": "Работа над одной страницей потребовала пересмотреть логику управления платежами. Исследование показало, насколько по-разному предприниматели и бухгалтеры используют один и тот же инструмент, а тестирование помогло выявить расхождения между нашими гипотезами и реальным поведением.\n\nВ результате мы превратили таблицу в полноценное рабочее пространство, которое объединяет несколько разных функций, а ещё расширили функциональность страницы, сохранив высокую плотность данных и привычные сценарии работы.\n\nКлючевым результатом стало то, что теперь можно пройти весь путь от оценки состояния счёта до отправки платежа и контроля его исполнения, не покидая одной страницы.",
-              "text_en": "Redesigning a single page required rethinking the entire payment management experience. Research revealed how differently business owners and accountants use the same tool, while usability testing helped identify gaps between our hypotheses and actual user behavior.\n\nAs a result, we transformed a table into a fully functional workspace that brings together multiple features. We also expanded the page’s functionality while maintaining high data density and familiar workflows.\n\nThe key outcome is that users can now complete the entire journey — from reviewing their account status to submitting a payment and tracking its execution — without leaving a single page."
+              "text_ru": "Работа над одной страницей потребовала пересмотреть логику управления платежами. Исследование показало, насколько по-разному предприниматели и бухгалтеры используют один и тот же инструмент, а тестирование помогло выявить расхождения между моими гипотезами и реальным поведением.\n\nВ результате я превратил таблицу в полноценное рабочее пространство, которое объединяет несколько разных функций, а ещё расширил функциональность страницы, сохранив высокую плотность данных и привычные сценарии работы.\n\nКлючевым результатом стало то, что теперь можно пройти весь путь от оценки состояния счёта до отправки платежа и контроля его исполнения, не покидая одной страницы.",
+              "text_en": "Redesigning a single page required rethinking the entire payment management experience. Research revealed how differently business owners and accountants use the same tool, while usability testing helped identify gaps between my hypotheses and actual user behavior.\n\nAs a result, I transformed a table into a fully functional workspace that brings together multiple features. I also expanded the page’s functionality while maintaining high data density and familiar workflows.\n\nThe key outcome is that users can now complete the entire journey — from reviewing their account status to submitting a payment and tracking its execution — without leaving a single page."
             }
           ]
         }
