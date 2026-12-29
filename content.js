@@ -182,7 +182,7 @@ const SITE = {
             ] },
             { type: "metrics", items: [
               { value: "12 → 8,5", value_en: "12 → 8.5", unit_ru: "минут", unit_en: "min", label_ru: "Среднее время заполнения анкеты", label_en: "Average time to complete the form" },
-              { value: "−", label_ru: "Снижение отвала (drop-off) на этапе регистрации", label_en: "Drop-off reduction at the registration stage" },
+              { value: "−10%", label_ru: "Снижение отвала (drop-off) на этапе регистрации", label_en: "Drop-off reduction at the registration stage" },
               { value: "+3,8 п.п.", value_en: "+3.8 p.p.", label_ru: "Конверсия из регистрации в подачу заявки", label_en: "Conversion from registration to application" },
               { value: "+5%", label_ru: "Рост выручки в сегменте нерезидентов", label_en: "Revenue growth in the non-resident segment" }
             ] }
