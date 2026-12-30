@@ -50,7 +50,7 @@ const SITE = {
     {
       title_ru: "Оптимизация сценария регистрации",
       title_en: "Registration flow optimisation",
-      year: "2027", read_ru: "6 мин", read_en: "6 min",
+      year: "2027", read_ru: "6 мин", read_en: "6 min", topmetrics: true,
       summary_ru: "Коротко: что за продукт и чего удалось добиться.",
       summary_en: "In short: what the product is and what you achieved.",
       cover: "cover-reg.png",              // картинка на главной
@@ -181,10 +181,10 @@ const SITE = {
               "**Measurements 2 months after release.** The biggest effect came in the non-resident segment, where most errors used to happen when filling in the form. Fewer fields, autofill and clear hints when uploading documents reduced drop-off at the entry point and increased the number of applications. The final revenue is a combined result of the redesign, the work of scoring and traffic quality."
             ] },
             { type: "metrics", items: [
-              { value: "12 → 8,5", value_en: "12 → 8.5", unit_ru: "минут", unit_en: "min", label_ru: "Среднее время заполнения анкеты", label_en: "Average time to complete the form" },
-              { value: "−10%", label_ru: "Снижение отвала (drop-off) на этапе регистрации", label_en: "Drop-off reduction at the registration stage" },
-              { value: "+3,8 п.п.", value_en: "+3.8 p.p.", label_ru: "Конверсия из регистрации в подачу заявки", label_en: "Conversion from registration to application" },
-              { value: "+5%", label_ru: "Рост выручки в сегменте нерезидентов", label_en: "Revenue growth in the non-resident segment" }
+              { value: "12 → 8,5", value_en: "12 → 8.5", unit_ru: "минут", unit_en: "min", label_ru: "Среднее время заполнения анкеты", label_en: "Average time to complete the form", top_ru: "Среднее время заполнения\nанкеты", top_en: "Average time to complete\nthe form" },
+              { value: "−10%", label_ru: "Снижение отвала (drop-off) на этапе регистрации", label_en: "Drop-off reduction at the registration stage", top_ru: "Снижение отвала (drop-off)\nна этапе регистрации", top_en: "Drop-off reduction at the\nregistration stage" },
+              { value: "+3,8 п.п.", value_en: "+3.8 p.p.", label_ru: "Конверсия из регистрации в подачу заявки", label_en: "Conversion from registration to application", top_ru: "Конверсия из регистрации\nв подачу заявки", top_en: "Conversion from registration\nto application" },
+              { value: "+5%", label_ru: "Рост выручки в сегменте нерезидентов", label_en: "Revenue growth in the non-resident segment", top_ru: "Рост выручки в сегменте\nнерезидентов", top_en: "Revenue growth in the\nnon-resident segment" }
             ] }
           ]
         }

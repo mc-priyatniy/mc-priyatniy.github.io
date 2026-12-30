@@ -161,10 +161,7 @@
     var items = [];
     c.sections.forEach(function (s) { s.blocks.forEach(function (b) { if (b.type === "metrics") items = items.concat(b.items); }); });
     if (!items.length) return "";
-    return '<div class="kpis">' + items.map(function (m) {
-      var unit = L(m, "unit");
-      return "<p>" + arrows(esc(m["value_" + lang] || m.value)) + (unit ? " " + esc(unit) : "") + " " + F(L(m, "label")) + "</p>";
-    }).join("") + "</div>";
+    return '<div class="kpis">' + block({ type: "metrics", items: items.map(function (m) { var o = {}; for (var k in m) o[k] = m[k]; if (m.top_ru) { o.label_ru = m.top_ru; o.label_en = m.top_en || m.top_ru; o.label_m_ru = o.label_m_en = ""; } return o; }) }) + "</div>";
   }
   function sectionsPage(c, i) {
     var rd = L(c, "read");

@@ -228,10 +228,14 @@ figure picture{display:block}
 /* время чтения под названием кейса */
 .cp-title.hasread{margin-bottom:calc(24 * var(--u))}
 .read{display:flex;align-items:center;gap:6px;margin-bottom:calc(24 * var(--u));color:var(--text);font-size:max(14px,calc(10 * var(--u)));line-height:1.4}
-.kpis{margin-bottom:calc(40 * var(--u));font-size:var(--fs);font-weight:600;line-height:1.42}
-.kpis p+p{margin-top:.2em}
+.kpis{margin-bottom:calc(40 * var(--u))}
+.kpis .metrics{display:flex;flex-wrap:wrap;gap:16px;max-width:none;align-items:stretch}
+.kpis .metric{padding:8px;gap:4px;justify-content:center}
+.kpis .metric b{font-size:20px;line-height:24px}
+.kpis .metric b small{display:inline;font-size:14px;margin:0 0 0 .3em}
+.kpis .metric span{font-size:14px;line-height:18px;white-space:nowrap}
 .read svg{width:1.1em;height:1.1em;flex-shrink:0}
-@media (max-width:800px){.kpis{margin-bottom:28px}.kpis p+p{margin-top:.6em}.cp-title.hasread{margin-bottom:13px}.read{margin-bottom:16px;font-size:14px}}
+@media (max-width:800px){.kpis{margin-bottom:28px}.kpis .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}.kpis .metric span{white-space:normal}.kpis .metric span br{display:none}.kpis .metrics{gap:8px}.kpis .metric b small{display:inline}.cp-title.hasread{margin-bottom:13px}.read{margin-bottom:16px;font-size:14px}}
 
 /* когда видны обе стрелки: «вверх» стоит выше, «вниз» — под ней */
 .totop{transition:opacity .3s ease,visibility .3s,bottom .3s ease}
