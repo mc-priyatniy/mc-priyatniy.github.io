@@ -50,7 +50,7 @@ const SITE = {
     {
       title_ru: "Оптимизация сценария регистрации",
       title_en: "Registration flow optimisation",
-      year: "2027", read_ru: "6 мин", read_en: "6 min",
+      year: "2027", read_ru: "6 мин", read_en: "6 min", topmetrics: true,
       summary_ru: "Коротко: что за продукт и чего удалось добиться.",
       summary_en: "In short: what the product is and what you achieved.",
       cover: "cover-reg.png",              // картинка на главной

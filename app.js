@@ -155,11 +155,22 @@
     return '<footer class="foot"><div class="pair">' + (i > 0 ? '<a class="btn ghost" href="#case-' + i + '">' + arrows(UI[lang].prev) + "</a>" : "") +
       (i < SITE.cases.length - 1 ? '<a class="btn" href="#case-' + (next + 1) + '">' + arrows(UI[lang].next) + "</a>" : "") + "</div></footer>";
   }
+  // строки с метриками над первым разделом (включается флагом topmetrics: true у кейса)
+  function topMetrics(c) {
+    if (!c.topmetrics) return "";
+    var items = [];
+    c.sections.forEach(function (s) { s.blocks.forEach(function (b) { if (b.type === "metrics") items = items.concat(b.items); }); });
+    if (!items.length) return "";
+    return '<div class="kpis">' + items.map(function (m) {
+      var unit = L(m, "unit");
+      return "<p>" + arrows(esc(m["value_" + lang] || m.value)) + (unit ? " " + esc(unit) : "") + " " + F(L(m, "label")) + "</p>";
+    }).join("") + "</div>";
+  }
   function sectionsPage(c, i) {
     var rd = L(c, "read");
     var clock = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
     return header() + '<main class="cp"><div class="cp-title' + (rd ? " hasread" : "") + '"><h1>' + t(c, "title") + '</h1><span class="year">' + esc(c.year) + "</span></div>" +
-      (rd ? '<div class="read">' + clock + "<span>" + esc(rd) + "</span></div>" : "") +
+      (rd ? '<div class="read">' + clock + "<span>" + esc(rd) + "</span></div>" : "") + topMetrics(c) +
       c.sections.map(function (s) {
         return '<section class="sec' + (s.wide ? " wide" : "") + (s.nohr ? " nohr" : "") + '"><h2>' + esc(L(s, "title")) + '</h2><div class="sec-body">' + s.blocks.map(block).join("") + "</div></section>";
       }).join("") + "</main>" + pager(i);
