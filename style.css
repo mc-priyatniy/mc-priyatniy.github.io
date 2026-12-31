@@ -230,7 +230,7 @@ figure picture{display:block}
 .read{display:flex;align-items:center;gap:6px;margin-bottom:calc(24 * var(--u));color:var(--text);font-size:max(14px,calc(10 * var(--u)));line-height:1.4}
 .kpis{margin-bottom:calc(40 * var(--u))}
 .kpis .metrics{display:flex;flex-wrap:wrap;gap:16px;max-width:none;align-items:stretch}
-.kpis .metric{padding:8px 16px;gap:4px;justify-content:center}
+.kpis .metric{padding:8px 16px;gap:4px;justify-content:flex-start}
 .kpis .metric b{font-size:20px;line-height:24px}
 .kpis .metric b small{display:inline;font-size:14px;margin:0 0 0 .3em}
 .kpis .metric span{font-size:14px;line-height:18px;white-space:nowrap}
