@@ -86,7 +86,9 @@
       '<svg class="ca" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 13L13 3M5 3h8v8"/></svg></span>';
   }
   function home() {
-    return header() + '<main class="home"><section class="side">' +
+    var tg = [].concat(SITE["tagline_" + lang] || []);
+    var tagline = tg.length ? '<h1 class="tagline">' + tg.map(function (l, k) { return '<span' + (k ? ' class="hl"' : "") + ">" + esc(typo(l)) + "</span>"; }).join(" ") + "</h1>" : "";
+    return header() + '<main class="home">' + tagline + '<section class="side">' +
       '<div class="pix' + (revealed ? " on" : "") + '" tabindex="0"><img class="photo" src="' + src(SITE.photo) + '" alt="' + t(SITE, "name") + '">' +
       '<canvas aria-hidden="true"></canvas>' + HAND + '</div>' +
       '<div class="about">' + [].concat(SITE["about_" + lang]).map(function (p) { return "<p>" + icons(esc(typo(p))) + "</p>"; }).join("") + "</div>" +
@@ -210,6 +212,7 @@
     var m = route.match(/^#case-(\d+)$/);
     var i = m ? Number(m[1]) - 1 : -1;
     var isCase = !!SITE.cases[i];
+    document.documentElement.classList.toggle("is-home", !isCase);
     app.innerHTML = isCase ? casePage(i) : home();
     pixelate();
     videos();
