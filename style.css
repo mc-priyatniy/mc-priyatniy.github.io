@@ -235,7 +235,7 @@ figure picture{display:block}
 .kpis .metric b small{display:inline;font-size:14px;margin:0 0 0 .3em}
 .kpis .metric span{font-size:14px;line-height:18px;white-space:nowrap}
 .read svg{width:1.1em;height:1.1em;flex-shrink:0}
-@media (max-width:800px){.kpis{margin-bottom:28px}.kpis .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}.kpis .metric span{white-space:normal}.kpis .metric span br{display:none}.kpis .metrics{gap:8px}.kpis .metric b small{display:inline}.cp-title.hasread{margin-bottom:13px}.read{margin-bottom:16px;font-size:14px}}
+@media (max-width:800px){.kpis{margin-bottom:28px}.kpis .metrics{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}.kpis .metrics::-webkit-scrollbar{display:none}.kpis .metric{flex:0 0 42vw;padding:8px 12px}.kpis .metric span{white-space:normal}.kpis .metric span br{display:none}.kpis .metric b small{display:inline}}
 
 /* когда видны обе стрелки: «вверх» стоит выше, «вниз» — под ней */
 .totop{transition:opacity .3s ease,visibility .3s,bottom .3s ease}
